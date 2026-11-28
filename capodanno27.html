@@ -269,15 +269,18 @@
       background: rgba(212, 175, 55, 0.7);
     }
 
-    /* Sfumatura dinamica inferiore per suggerire lo scorrimento */
+    /* Sfumatura dinamica superiore e inferiore per suggerire lo scorrimento */
     .scroll-fade-container {
-      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 22px), transparent 100%);
-      mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 22px), transparent 100%);
-      transition: -webkit-mask-image 0.25s ease, mask-image 0.25s ease;
+      --fade-top: #000;
+      --fade-bottom: transparent;
+      -webkit-mask-image: linear-gradient(to bottom, var(--fade-top) 0%, #000 18px, #000 calc(100% - 22px), var(--fade-bottom) 100%);
+      mask-image: linear-gradient(to bottom, var(--fade-top) 0%, #000 18px, #000 calc(100% - 22px), var(--fade-bottom) 100%);
+    }
+    .scroll-fade-container.has-top-fade {
+      --fade-top: transparent;
     }
     .scroll-fade-container.is-at-bottom {
-      -webkit-mask-image: none;
-      mask-image: none;
+      --fade-bottom: #000;
     }
 
     @keyframes kenBurnsSlow {
@@ -918,16 +921,16 @@
       <div id="morph-body" class="morph-body flex-1 min-h-0 flex flex-col">
         <!-- Vista 0: Evento Cenone di Capodanno 2027 -->
         <div id="view-event" aria-hidden="false" class="modal-view-panel flex-1 min-h-0 flex flex-col">
-          <!-- Header Tipografico Evento Simmetrico (X bilanciata da padding orizzontale uguale su entrambi i lati) -->
-          <div class="popup-stagger popup-stagger-1 shrink-0 -mx-4 -mt-4 sm:-mx-7 sm:-mt-7 mb-2.5 sm:mb-3.5 relative overflow-hidden border-b border-platano-gold/35 bg-gradient-to-br from-[#2B161B] via-[#1C2130] to-[#0E192E]">
-            <div class="pt-3.5 pb-3 sm:pt-6 sm:pb-4 px-11 sm:px-14 text-center relative">
-              <span class="event-modal-kicker inline-flex items-center justify-center gap-1.5 uppercase tracking-[0.14em] sm:tracking-[0.26em] text-platano-goldLight mb-0.5 sm:mb-1 leading-tight whitespace-nowrap">
-                <span aria-hidden="true">✦</span>
-                <span>Pro Loco Santa Cristina e Bissone</span>
-                <span aria-hidden="true">✦</span>
+          <!-- Header Tipografico Evento Simmetrico con Angoli Superiori Arrotondati e Centratura Assoluta su Mobile -->
+          <div class="popup-stagger popup-stagger-1 shrink-0 -mx-4 -mt-4 sm:-mx-7 sm:-mt-7 mb-2.5 sm:mb-3.5 relative rounded-t-2xl overflow-hidden border-b border-platano-gold/35 bg-gradient-to-br from-[#2B161B] via-[#1C2130] to-[#0E192E]">
+            <div class="pt-4 pb-3 sm:pt-6 sm:pb-4 px-11 sm:px-14 flex flex-col items-center justify-center text-center relative w-full">
+              <span class="event-modal-kicker inline-flex items-center justify-center gap-1 sm:gap-1.5 uppercase tracking-[0.11em] sm:tracking-[0.26em] text-platano-goldLight mb-1 leading-tight max-w-full">
+                <span aria-hidden="true" class="shrink-0">✦</span>
+                <span class="truncate">Pro Loco Santa Cristina e Bissone</span>
+                <span aria-hidden="true" class="shrink-0">✦</span>
               </span>
-              <h2 id="view-event-title" class="event-modal-title font-serif tracking-wide text-white font-medium whitespace-nowrap">
-                CENONE DI CAPODANNO <span class="font-display font-bold tracking-[0.05em] bg-gradient-to-b from-[#FFF3C4] via-[#F3D982] to-[#C89B2B] bg-clip-text text-transparent drop-shadow-[0_2px_10px_rgba(212,175,55,0.45)]">2027</span>
+              <h2 id="view-event-title" class="event-modal-title font-serif tracking-normal sm:tracking-wide text-white font-medium text-center w-full">
+                CENONE DI CAPODANNO <span class="font-display font-bold tracking-[0.04em] bg-gradient-to-b from-[#FFF3C4] via-[#F3D982] to-[#C89B2B] bg-clip-text text-transparent drop-shadow-[0_2px_10px_rgba(212,175,55,0.45)]">2027</span>
               </h2>
             </div>
             <!-- Barra Info Adattiva: Data + Maps affiancati e Salva data centrato sotto su mobile; tutti su 1 riga da sm+ -->
@@ -2001,7 +2004,9 @@
     function updateScrollFadeMask(el) {
       if (!el) return;
       const isScrollable = el.scrollHeight > el.clientHeight + 4;
+      const hasTopFade = isScrollable && el.scrollTop > 8;
       const isAtBottom = !isScrollable || (el.scrollTop + el.clientHeight >= el.scrollHeight - 10);
+      el.classList.toggle('has-top-fade', hasTopFade);
       el.classList.toggle('is-at-bottom', isAtBottom);
     }
 
