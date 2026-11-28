@@ -2211,6 +2211,10 @@
         incoming.classList.add('is-entering');
         incoming.setAttribute('aria-hidden', 'false');
 
+        // Aggiorna subito le maschere di dissolvenza dello scroll prima della dissolvenza in ingresso
+        updateScrollFadeMask(document.getElementById('event-scroll-area'));
+        updateScrollFadeMask(document.getElementById('board-scroll-area'));
+
         const targetHeight = incoming.offsetHeight;
 
         requestAnimationFrame(() => {
