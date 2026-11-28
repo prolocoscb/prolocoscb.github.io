@@ -235,12 +235,29 @@
       background-position: center;
       background-repeat: no-repeat;
       opacity: 0;
-      filter: brightness(0.66) saturate(1.06);
+      filter: brightness(0.45) saturate(1.06);
       transform: scale3d(1.06, 1.06, 1);
       transition:
         opacity 2.2s cubic-bezier(0.22, 1, 0.36, 1),
         transform 9s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: opacity, transform;
+    }
+    .slide-bg.active {
+      opacity: 1;
+      transform: scale3d(1, 1, 1);
+      z-index: 2;
+    }
+    .slide-bg.exiting {
+      opacity: 0;
+      transform: scale3d(1.02, 1.02, 1);
+      z-index: 1;
+    }
+
+    /* Vignettatura blu notte ad alto contrasto con bagliore dorato invernale */
+    .cinematic-overlay {
+      background:
+        radial-gradient(circle at 50% 42%, rgba(212, 175, 55, 0.08) 0%, rgba(0, 12, 34, 0.72) 52%, rgba(0, 5, 16, 0.94) 100%),
+        linear-gradient(180deg, rgba(0, 6, 18, 0.84) 0%, rgba(0, 10, 28, 0.48) 45%, rgba(0, 6, 18, 0.90) 100%);
     }
     .slide-bg.active {
       opacity: 1;
