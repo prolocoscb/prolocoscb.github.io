@@ -133,14 +133,11 @@
   ]
   </script>
 
-  <!-- Preload Prima Immagine Carosello per Caricamento Istantaneo -->
-  <link rel="preload" as="image" href="IMG_0119.jpeg" fetchpriority="high" />
-
-  <!-- Bunny Fonts (Alternativa Europea GDPR-compliant senza tracciamento IP) -->
+  <!-- Bunny Fonts (Infrastruttura Europea GDPR-compliant, zero tracciamento IP) -->
   <link rel="preconnect" href="https://fonts.bunny.net" crossorigin />
-  <link href="https://fonts.bunny.net/css?family=cinzel:600,700,800|cormorant-garamond:400,500,600,700,400i,600i|montserrat:300,400,500,600,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.bunny.net/css?family=cormorant-garamond:400,400i,600,700|cinzel:600,700|inter:300,400,500,600,700,800&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS via CDN -->
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -148,288 +145,298 @@
         extend: {
           colors: {
             navy: {
-              DEFAULT: '#001C46',
+              DEFAULT: '#002868',
               dark: '#00112B',
-              light: '#0A2E66'
+              deep: '#000816'
             },
             platano: {
+              dark: '#1E7E34',
               light: '#34A853',
-              dark: '#0F9D58',
               gold: '#D4AF37',
               goldLight: '#F3D982'
             },
             festive: {
               crimson: '#8B1E24',
-              crimsonLight: '#B22A32',
-              frost: '#E8F2FF'
+              crimsonLight: '#C53030'
             }
           },
           fontFamily: {
             serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            display: ['Cinzel', 'Georgia', 'serif'],
-            sans: ['Montserrat', 'system-ui', 'sans-serif']
+            display: ['"Cinzel"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif']
           }
         }
       }
-    }
+    };
   </script>
 
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html {
-      color-scheme: dark;
-    }
     html, body {
-      min-height: 100vh;
-      min-height: 100dvh;
-      width: 100%;
-      overflow-x: hidden;
-      overflow-y: auto;
-      background-color: #00112B;
+      min-height: 100%;
+      margin: 0;
+      background-color: #000816;
+      color-scheme: dark;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
       color: #ffffff;
-      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
       -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
     }
 
     body.modal-open {
       overflow: hidden;
     }
 
-    /* Anello di focus globale accessibile (WCAG 2.2 AA) */
-    :focus-visible {
-      outline: 2px solid #F3D982;
-      outline-offset: 2px;
+    /* Contenitore principale full-viewport adattivo con safe-area iOS/Android */
+    .app-shell {
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding:
+        max(1rem, env(safe-area-inset-top))
+        max(1rem, env(safe-area-inset-right))
+        max(1rem, env(safe-area-inset-bottom))
+        max(1rem, env(safe-area-inset-left));
+    }
+    @media (min-width: 640px) {
+      .app-shell {
+        padding:
+          max(1.5rem, env(safe-area-inset-top))
+          max(2rem, env(safe-area-inset-right))
+          max(1.5rem, env(safe-area-inset-bottom))
+          max(2rem, env(safe-area-inset-left));
+      }
     }
 
-    /* Sottile filo luminoso dorato in cima allo schermo */
+    /* Filo luminoso natalizio in testa */
     .festive-top-garland {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
-      height: 2px;
+      height: 2.5px;
       z-index: 40;
-      background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.35) 20%, rgba(243, 217, 130, 0.9) 50%, rgba(212, 175, 55, 0.35) 80%, transparent 100%);
-      box-shadow: 0 0 14px rgba(243, 217, 130, 0.55);
       pointer-events: none;
+      background: linear-gradient(
+        90deg,
+        #1E7E34 0%,
+        #D4AF37 25%,
+        #C53030 50%,
+        #D4AF37 75%,
+        #34A853 100%
+      );
+      box-shadow: 0 1px 12px rgba(212, 175, 55, 0.45);
     }
 
-    .app-shell {
-      min-height: 100vh;
-      min-height: 100dvh;
-      padding-top: max(1.15rem, env(safe-area-inset-top));
-      padding-bottom: max(1.1rem, env(safe-area-inset-bottom));
-      padding-left: max(1.15rem, env(safe-area-inset-left));
-      padding-right: max(1.15rem, env(safe-area-inset-right));
+    /* Carosello fotografico aereo con Ken Burns morbido */
+    .slide-bg {
+      position: absolute;
+      inset: -3%;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0;
+      filter: brightness(0.66) saturate(1.06);
+      transform: scale3d(1.06, 1.06, 1);
+      transition:
+        opacity 2.2s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 9s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .slide-bg.active {
+      opacity: 1;
+      transform: scale3d(1, 1, 1);
+      z-index: 2;
+    }
+    .slide-bg.exiting {
+      opacity: 0;
+      transform: scale3d(1.02, 1.02, 1);
+      z-index: 1;
     }
 
-    @media (min-width: 640px) {
-      .app-shell {
-        padding-top: max(1.85rem, env(safe-area-inset-top));
-        padding-bottom: max(1.75rem, env(safe-area-inset-bottom));
-        padding-left: max(2.5rem, env(safe-area-inset-left));
-        padding-right: max(2.5rem, env(safe-area-inset-right));
-      }
+    /* Vignettatura blu notte ad alto contrasto con bagliore dorato invernale */
+    .cinematic-overlay {
+      background:
+        radial-gradient(circle at 50% 42%, rgba(212, 175, 55, 0.09) 0%, rgba(0, 14, 38, 0.56) 52%, rgba(0, 6, 18, 0.88) 100%),
+        linear-gradient(180deg, rgba(0, 8, 22, 0.72) 0%, rgba(0, 12, 32, 0.34) 45%, rgba(0, 8, 22, 0.84) 100%);
     }
 
+    /* Ombre tipografiche per leggibilità cristallina sulle foto */
+    .hero-text-shadow {
+      text-shadow: 0 4px 28px rgba(0, 6, 18, 0.88), 0 1px 4px rgba(0, 0, 0, 0.85);
+    }
+    .body-text-shadow {
+      text-shadow: 0 2px 14px rgba(0, 6, 18, 0.9), 0 1px 2px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Dimensioni fluide titolo & logo */
     .brand-logo-wrap {
-      width: 2.5rem;
-      height: 2.5rem;
-      min-width: 2.5rem;
-      min-height: 2.5rem;
+      width: 2.55rem;
+      height: 2.55rem;
     }
     @media (min-width: 640px) {
       .brand-logo-wrap {
-        width: 2.85rem;
-        height: 2.85rem;
-        min-width: 2.85rem;
-        min-height: 2.85rem;
+        width: 3rem;
+        height: 3rem;
       }
     }
 
-    /* Scrollbar discreta cross-browser (Firefox + WebKit) e blocco scroll chaining */
-    .custom-scroll {
-      scrollbar-width: thin;
-      scrollbar-color: rgba(255, 255, 255, 0.28) rgba(255, 255, 255, 0.04);
-      overscroll-behavior: contain;
-    }
-    .custom-scroll::-webkit-scrollbar {
-      width: 4px;
-    }
-    .custom-scroll::-webkit-scrollbar-track {
-      background: rgba(255, 255, 255, 0.04);
-      border-radius: 9999px;
-    }
-    .custom-scroll::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.28);
-      border-radius: 9999px;
-    }
-    .custom-scroll::-webkit-scrollbar-thumb:hover {
-      background: rgba(212, 175, 55, 0.7);
-    }
-
-    /* Sfumatura dinamica superiore e inferiore per suggerire lo scorrimento */
-    .scroll-fade-container {
-      --fade-top: #000;
-      --fade-bottom: transparent;
-      -webkit-mask-image: linear-gradient(to bottom, var(--fade-top) 0%, #000 18px, #000 calc(100% - 22px), var(--fade-bottom) 100%);
-      mask-image: linear-gradient(to bottom, var(--fade-top) 0%, #000 18px, #000 calc(100% - 22px), var(--fade-bottom) 100%);
-    }
-    .scroll-fade-container.has-top-fade {
-      --fade-top: transparent;
-    }
-    .scroll-fade-container.is-at-bottom {
-      --fade-bottom: #000;
-    }
-
-    @keyframes kenBurnsSlow {
-      0% { transform: scale3d(1.0, 1.0, 1) translate3d(0, 0, 0); }
-      50% { transform: scale3d(1.08, 1.08, 1) translate3d(-1%, -0.6%, 0); }
-      100% { transform: scale3d(1.14, 1.14, 1) translate3d(0.8%, -1.1%, 0); }
-    }
-
-    .slide-bg {
-      position: absolute;
-      inset: 0;
-      background-size: cover;
-      background-position: center;
-      filter: brightness(0.68) contrast(1.06);
-      opacity: 0;
-      z-index: 1;
-      transition: opacity 2.2s cubic-bezier(0.4, 0, 0.2, 1);
-      will-change: transform, opacity;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-    }
-
-    .slide-bg.active {
-      opacity: 1;
-      z-index: 2;
-      animation: kenBurnsSlow 16s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
-    }
-
-    .slide-bg.exiting {
-      opacity: 0;
-      z-index: 3;
-      animation: kenBurnsSlow 16s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
-    }
-
-    /* Atmosfera Invernale & Natalizia bilanciata: foto visibili e testi ad alto contrasto */
-    .cinematic-overlay {
-      background:
-        radial-gradient(circle at 50% 44%, rgba(0, 12, 34, 0.44) 0%, rgba(0, 10, 28, 0.76) 54%, rgba(0, 6, 18, 0.95) 100%),
-        linear-gradient(180deg, rgba(0, 8, 22, 0.86) 0%, rgba(1, 14, 38, 0.62) 48%, rgba(0, 6, 18, 0.95) 100%);
-    }
-
-    .hero-text-shadow {
-      text-shadow: 0 4px 28px rgba(0, 6, 18, 0.98), 0 2px 12px rgba(0, 0, 0, 0.96);
-    }
-
-    .body-text-shadow {
-      text-shadow: 0 2px 16px rgba(0, 6, 18, 0.98), 0 1px 6px rgba(0, 0, 0, 0.95);
-    }
-
     .hero-title-kicker {
-      font-size: clamp(1.6rem, 3.8vw, 2.7rem);
-      line-height: 1.15;
+      font-size: clamp(1.35rem, 3.4vw, 2.25rem);
+      line-height: 1.1;
     }
-
     .hero-title-main {
-      font-size: clamp(2.35rem, 7.2vw, 5.15rem);
-      line-height: 1.04;
-    }
-
-    /* Tipografia fluida anti-wrapping sgraziato per i modali su schermi stretti (360px - 430px) */
-    .event-modal-title {
-      font-size: clamp(1.22rem, 5.4vw, 2.15rem);
-      line-height: 1.12;
+      font-size: clamp(2.15rem, 6.2vw, 4.5rem);
+      line-height: 1.06;
     }
 
     .event-modal-kicker {
-      font-size: clamp(0.56rem, 2.5vw, 0.75rem);
+      font-size: clamp(0.58rem, 2.1vw, 0.6875rem);
+    }
+    .event-modal-title {
+      font-size: clamp(1.22rem, 4.5vw, 2.15rem);
+      line-height: 1.15;
     }
 
+    /* Pulsante Oro Evento & Micro-interazioni */
     .gold-event-btn {
-      background: linear-gradient(135deg, #B88E24 0%, #D4AF37 52%, #EED06B 100%);
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background: linear-gradient(135deg, #F5DF8D 0%, #DFB948 52%, #C69628 100%);
       color: #081226;
-      border: 1px solid rgba(255, 248, 220, 0.68);
-      box-shadow: 0 12px 34px rgba(212, 175, 55, 0.36), 0 0 22px rgba(243, 217, 130, 0.18), 0 4px 14px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 246, 204, 0.75);
+      box-shadow: 0 12px 30px -6px rgba(212, 175, 55, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.65);
     }
-    .gold-event-btn:hover {
-      filter: brightness(1.07);
-      box-shadow: 0 16px 40px rgba(212, 175, 55, 0.48), 0 0 28px rgba(243, 217, 130, 0.25), 0 6px 16px rgba(0, 0, 0, 0.55);
+    /* Coreografia di ingresso Apple-style (curva spring fluida + scala morbida, senza artefatti blur sui bordi) */
+    @keyframes appleHeroRise {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 16px, 0) scale3d(0.985, 0.985, 1);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+      }
+    }
+
+    @keyframes appleHeaderDrop {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, -10px, 0);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    @keyframes appleTitleFloat {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 20px, 0) scale3d(0.98, 0.98, 1);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+      }
+    }
+
+    .apple-enter-header {
+      animation: appleHeaderDrop 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
+    }
+
+    .animate-fade-up {
+      animation: appleHeroRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .delay-120 { animation-delay: 0.14s; }
+    .delay-340 { animation-delay: 0.44s; }
+    .delay-460 { animation-delay: 0.56s; }
+    .delay-footer { animation-delay: 0.66s; }
+
+    .title-mask {
+      overflow: visible;
+      padding-bottom: 0.06em;
+    }
+    .title-reveal-1 {
+      display: block;
+      animation: appleTitleFloat 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+    }
+    .title-reveal-2 {
+      display: block;
+      animation: appleTitleFloat 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both;
     }
 
     .cta-btn {
-      position: relative;
-      overflow: hidden;
-      user-select: none;
-      -webkit-user-select: none;
-      transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.28s ease, filter 0.28s ease, background-color 0.28s ease, border-color 0.28s ease;
-    }
-    .cta-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
     .cta-btn:active {
-      transform: translateY(0) scale(0.97);
+      transform: scale(0.97);
     }
 
-    @keyframes btnShimmer {
-      0%, 68% { transform: translate3d(-160%, 0, 0) skewX(-20deg); }
-      100% { transform: translate3d(340%, 0, 0) skewX(-20deg); }
-    }
-    .btn-shimmer::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 45%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.44), transparent);
-      animation: btnShimmer 4.8s ease-in-out infinite;
-      pointer-events: none;
-      will-change: transform;
-    }
-
-    @keyframes starTwinkle {
-      0%, 100% { opacity: 0.72; transform: scale(1) rotate(0deg); }
-      50% { opacity: 1; transform: scale(1.16) rotate(12deg); }
-    }
-    .festive-star {
-      animation: starTwinkle 3.8s ease-in-out infinite;
-    }
-
-    @keyframes pulseRing {
-      0% { transform: scale(0.9); opacity: 0.95; }
-      75% { transform: scale(2.4); opacity: 0; }
-      100% { transform: scale(2.4); opacity: 0; }
-    }
-    .status-dot::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: 9999px;
-      background-color: #34A853;
-      animation: pulseRing 2.2s infinite;
-    }
-
-    @keyframes goldGlowPulse {
-      0%, 100% { box-shadow: 0 0 8px rgba(243, 217, 130, 0.65); }
-      50% { box-shadow: 0 0 18px rgba(243, 217, 130, 1), 0 0 28px rgba(212, 175, 55, 0.55); }
+    @keyframes goldPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.45); }
+      50% { box-shadow: 0 0 14px 3px rgba(243, 217, 130, 0.65); }
     }
     .gold-glow-pulse {
-      animation: goldGlowPulse 3.4s ease-in-out infinite;
+      animation: goldPulse 3.2s ease-in-out infinite;
     }
 
-    /* Backdrop e Modali stile iOS Sheet ottimizzati su GPU */
+    /* Anello di focus accessibile WCAG 2.2 */
+    :focus-visible {
+      outline: 2px solid #F3D982;
+      outline-offset: 2px;
+    }
+
+    /* Scrollbar custom cross-browser (Chrome/Safari/Edge + Firefox) */
+    .custom-scroll {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(212, 175, 55, 0.38) rgba(255, 255, 255, 0.05);
+      overscroll-behavior: contain;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.38);
+      border-radius: 999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(243, 217, 130, 0.6);
+    }
+
+    /* Dissolvenza dinamica superiore/inferiore sui contenitori scorrevoli */
+    .scroll-fade-container {
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 18px), transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 18px), transparent 100%);
+    }
+    .scroll-fade-container.has-top-fade {
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18px, #000 calc(100% - 18px), transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 18px, #000 calc(100% - 18px), transparent 100%);
+    }
+    .scroll-fade-container.is-at-bottom {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    .scroll-fade-container.has-top-fade.is-at-bottom {
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18px, #000 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 18px, #000 100%);
+    }
+
+    /* Backdrop e Modali stile iOS Sheet ottimizzati su GPU e liberi allo zoom */
     .apple-backdrop {
       background:
         radial-gradient(circle at 50% 42%, rgba(8, 26, 62, 0.82) 0%, rgba(0, 8, 22, 0.93) 100%);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       overscroll-behavior: contain;
       will-change: opacity;
       transition:
@@ -442,8 +449,33 @@
       visibility: visible;
       pointer-events: auto;
       transition:
-        opacity 0.32s cubic-bezier(0.32, 0.72, 0, 1),
+        opacity 0.30s cubic-bezier(0.32, 0.72, 0, 1),
         visibility 0s linear 0s;
+    }
+
+    .apple-backdrop.is-closing {
+      opacity: 0;
+      visibility: visible;
+      pointer-events: none;
+      transition:
+        opacity 0.24s cubic-bezier(0.32, 0.72, 0, 1),
+        visibility 0s linear 0.24s;
+    }
+    /* Backdrop e Modali stile iOS Sheet ottimizzati su GPU */
+    .apple-backdrop {
+      background:
+        radial-gradient(circle at 50% 42%, rgba(8, 26, 62, 0.82) 0%, rgba(0, 8, 22, 0.93) 100%);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      will-change: opacity;
+      transition:
+        opacity 0.30s cubic-bezier(0.32, 0.72, 0, 1),
+        visibility 0s linear 0.30s;
     }
 
     .apple-popup-card {
@@ -910,26 +942,26 @@
   <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
   <!-- Modale Unificato "Evento Capodanno" / "Chi Siamo" / "Organi Sociali" / "Scrivici" -->
-  <div id="main-popup" class="apple-backdrop fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 overflow-hidden" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="view-about-title">
-    <div id="main-popup-card" tabindex="-1" class="apple-popup-card rounded-2xl max-w-lg w-full max-h-[90dvh] flex flex-col overflow-hidden p-4 sm:p-7 relative text-white my-auto text-left">
+  <div id="main-popup" class="apple-backdrop fixed inset-0 z-50 flex items-start sm:items-center justify-center p-2.5 sm:p-4" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="view-about-title">
+    <div id="main-popup-card" tabindex="-1" class="apple-popup-card rounded-2xl max-w-lg w-full flex flex-col overflow-hidden relative text-white my-auto text-left">
       <button type="button" onclick="closeMainPopup()" class="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 text-white/90 hover:text-white bg-black/50 hover:bg-black/70 p-2 rounded-full active:scale-90 transition cursor-pointer" aria-label="Chiudi finestra">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
         </svg>
       </button>
 
-      <div id="morph-body" class="morph-body flex-1 min-h-0 flex flex-col">
+      <div id="morph-body" class="morph-body flex flex-col">
         <!-- Vista 0: Evento Cenone di Capodanno 2027 -->
-        <div id="view-event" aria-hidden="false" class="modal-view-panel flex-1 min-h-0 flex flex-col">
-          <!-- Header Tipografico Evento Simmetrico con Angoli Superiori Arrotondati e Centratura Assoluta su Mobile -->
-          <div class="popup-stagger popup-stagger-1 shrink-0 -mx-4 -mt-4 sm:-mx-7 sm:-mt-7 mb-2.5 sm:mb-3.5 relative rounded-t-2xl overflow-hidden border-b border-platano-gold/35 bg-gradient-to-br from-[#2B161B] via-[#1C2130] to-[#0E192E]">
-            <div class="pt-4 pb-3 sm:pt-6 sm:pb-4 px-11 sm:px-14 flex flex-col items-center justify-center text-center relative w-full">
-              <span class="event-modal-kicker inline-flex items-center justify-center gap-1 sm:gap-1.5 uppercase tracking-[0.11em] sm:tracking-[0.26em] text-platano-goldLight mb-1 leading-tight max-w-full">
+        <div id="view-event" aria-hidden="false" class="modal-view-panel flex flex-col">
+          <!-- Header Tipografico Evento Intero, Centrato e con Bordo Arrotondato Naturale -->
+          <div class="popup-stagger popup-stagger-1 shrink-0 relative border-b border-platano-gold/35 bg-gradient-to-br from-[#2B161B] via-[#1C2130] to-[#0E192E]">
+            <div class="pt-4 pb-3.5 sm:pt-5 sm:pb-4 px-11 sm:px-14 flex flex-col items-center justify-center gap-1 sm:gap-1.5 text-center relative w-full">
+              <span class="event-modal-kicker inline-flex items-center justify-center gap-1 sm:gap-1.5 uppercase tracking-[0.11em] sm:tracking-[0.26em] text-platano-goldLight leading-none max-w-full">
                 <span aria-hidden="true" class="shrink-0">✦</span>
                 <span class="truncate">Pro Loco Santa Cristina e Bissone</span>
                 <span aria-hidden="true" class="shrink-0">✦</span>
               </span>
-              <h2 id="view-event-title" class="event-modal-title font-serif tracking-normal sm:tracking-wide text-white font-medium text-center w-full">
+              <h2 id="view-event-title" class="event-modal-title font-serif tracking-normal sm:tracking-wide text-white font-medium text-center w-full m-0">
                 CENONE DI CAPODANNO <span class="font-display font-bold tracking-[0.04em] bg-gradient-to-b from-[#FFF3C4] via-[#F3D982] to-[#C89B2B] bg-clip-text text-transparent drop-shadow-[0_2px_10px_rgba(212,175,55,0.45)]">2027</span>
               </h2>
             </div>
@@ -969,11 +1001,12 @@
             </div>
           </div>
 
-          <!-- Singolo Contenitore Scorrevole Pulito (flex-1 min-h-0 su mobile/tablet, 2 colonne su lg+) -->
-          <div id="event-scroll-area" class="popup-stagger popup-stagger-2 scroll-fade-container flex-1 min-h-0 overflow-y-auto custom-scroll pr-1 pb-2 lg:pb-0">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-3.5 lg:gap-4 items-stretch text-xs">
-              <!-- COLONNA SINISTRA (lg: 7 col): MENÙ DETTAGLIATO CON QUOTA ADULTI E BAMBINI -->
-              <section aria-labelledby="capodanno-menu-heading" class="lg:col-span-7 flex flex-col justify-between rounded-xl bg-gradient-to-b from-platano-gold/[0.12] to-white/[0.03] border border-platano-gold/40 p-3 sm:p-4 space-y-2.5 sm:space-y-3">
+          <!-- Corpo Scheda Evento con Padding Dedicati -->
+          <div class="p-4 sm:p-6 flex flex-col">
+            <!-- Contenitore Menù & Extra (scorrevole su schermi bassi e libero allo zoom) -->
+            <div id="event-scroll-area" class="popup-stagger popup-stagger-2 scroll-fade-container max-h-[54vh] lg:max-h-[62vh] overflow-y-auto custom-scroll pr-0.5 pb-2 grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 items-stretch">
+              <!-- COLONNA SINISTRA (lg: 7 col): MENÙ DELLA SERATA -->
+              <section aria-labelledby="capodanno-menu-heading" class="lg:col-span-7 flex flex-col justify-between rounded-xl bg-white/[0.045] border border-platano-gold/30 p-3 sm:p-4 space-y-2.5 sm:space-y-3">
                 <div class="space-y-2.5 sm:space-y-3">
                   <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2 min-w-0">
@@ -1160,35 +1193,35 @@
                 </div>
               </div>
             </div>
-          </div>
 
-          <!-- Footer Scheda Evento Sempre Fissato in Basso -->
-          <div class="popup-stagger popup-stagger-3 shrink-0 mt-2.5 sm:mt-4 pt-2.5 sm:pt-3.5 pb-0.5 border-t border-white/15 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
-            <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
-              <button type="button" onclick="shareCapodanno27()" id="share-capodanno-btn"
-                      class="cta-btn bg-white/10 hover:bg-white/20 border border-white/20 text-white font-medium text-xs px-3 py-2.5 rounded-full inline-flex items-center justify-center gap-1.5 transition cursor-pointer whitespace-nowrap">
-                <svg class="w-3.5 h-3.5 text-platano-light shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
-                </svg>
-                <span id="share-capodanno-label">Condividi</span>
-              </button>
-              <button type="button" onclick="morphPopupView('write', 'Informazioni Cenone di Capodanno 2027', 'event')"
-                      class="cta-btn bg-white/10 hover:bg-white/20 border border-white/20 text-white font-medium text-xs px-3 py-2.5 rounded-full inline-flex items-center justify-center gap-1.5 transition cursor-pointer whitespace-nowrap">
-                <svg class="w-3.5 h-3.5 text-platano-goldLight shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-                <span>Chiedi info</span>
+            <!-- Footer Scheda Evento Sempre Raggiungibile -->
+            <div class="popup-stagger popup-stagger-3 shrink-0 mt-3 sm:mt-4 pt-3 sm:pt-3.5 pb-0.5 border-t border-white/15 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
+              <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+                <button type="button" onclick="shareCapodanno27()" id="share-capodanno-btn"
+                        class="cta-btn bg-white/10 hover:bg-white/20 border border-white/20 text-white font-medium text-xs px-3 py-2.5 rounded-full inline-flex items-center justify-center gap-1.5 transition cursor-pointer whitespace-nowrap">
+                  <svg class="w-3.5 h-3.5 text-platano-light shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+                  </svg>
+                  <span id="share-capodanno-label">Condividi</span>
+                </button>
+                <button type="button" onclick="morphPopupView('write', 'Informazioni Cenone di Capodanno 2027', 'event')"
+                        class="cta-btn bg-white/10 hover:bg-white/20 border border-white/20 text-white font-medium text-xs px-3 py-2.5 rounded-full inline-flex items-center justify-center gap-1.5 transition cursor-pointer whitespace-nowrap">
+                  <svg class="w-3.5 h-3.5 text-platano-goldLight shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <span>Chiedi info</span>
+                </button>
+              </div>
+              <button type="button" onclick="closeMainPopup()"
+                      class="cta-btn gold-event-btn font-bold text-xs px-6 py-2.5 rounded-full inline-flex items-center justify-center transition cursor-pointer w-full sm:w-auto whitespace-nowrap">
+                Chiudi
               </button>
             </div>
-            <button type="button" onclick="closeMainPopup()"
-                    class="cta-btn gold-event-btn font-bold text-xs px-6 py-2.5 rounded-full inline-flex items-center justify-center transition cursor-pointer w-full sm:w-auto whitespace-nowrap">
-              Chiudi
-            </button>
           </div>
         </div>
 
         <!-- Vista 1: Chi Siamo & Dati Ufficiali -->
-        <div id="view-about" aria-hidden="true" class="modal-view-panel hidden flex-1 min-h-0 flex flex-col">
+        <div id="view-about" aria-hidden="true" class="modal-view-panel hidden flex flex-col p-4 sm:p-7">
           <div class="popup-stagger popup-stagger-1 shrink-0 flex items-center gap-3 sm:gap-3.5 mb-3.5 pr-9 sm:pr-10">
             <div class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-full overflow-hidden border border-white/25 bg-[#0012B8] flex items-center justify-center shadow-md">
               <img src="logo.png" onerror="this.onerror=null;this.src='logo.jpg';" alt="Stemma Pro Loco" class="w-full h-full object-contain p-0.5 block" />
@@ -1293,7 +1326,7 @@
         </div>
 
         <!-- Vista 2: Organi Sociali Statutari -->
-        <div id="view-board" aria-hidden="true" class="modal-view-panel hidden flex-1 min-h-0 flex flex-col">
+        <div id="view-board" aria-hidden="true" class="modal-view-panel hidden flex flex-col p-4 sm:p-7">
           <div class="popup-stagger popup-stagger-1 shrink-0">
             <div class="flex items-center gap-2.5 pr-10">
               <button type="button" onclick="morphPopupView('about')"
@@ -1448,7 +1481,7 @@
         </div>
 
         <!-- Vista 3: Modulo Contatti "Parla con il Direttivo" -->
-        <div id="view-write" aria-hidden="true" class="modal-view-panel hidden flex-1 min-h-0 flex flex-col">
+        <div id="view-write" aria-hidden="true" class="modal-view-panel hidden flex flex-col p-4 sm:p-7">
           <div class="popup-stagger popup-stagger-1 shrink-0">
             <div class="flex items-center gap-2.5 pr-10">
               <button id="back-to-prev-btn" type="button" onclick="goBackFromWrite()"
@@ -1539,8 +1572,8 @@
   </div>
 
   <!-- Popup Informativa Privacy (Art. 13 GDPR) -->
-  <div id="privacy-popup" class="apple-backdrop fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="privacy-title">
-    <div id="privacy-popup-card" tabindex="-1" class="apple-popup-card rounded-2xl max-w-xl w-full max-h-[90dvh] flex flex-col p-5 sm:p-7 relative text-white my-auto text-left">
+  <div id="privacy-popup" class="apple-backdrop fixed inset-0 z-[60] flex items-start sm:items-center justify-center p-3 sm:p-4" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="privacy-title">
+    <div id="privacy-popup-card" tabindex="-1" class="apple-popup-card rounded-2xl max-w-xl w-full flex flex-col p-5 sm:p-7 relative text-white my-auto text-left">
       <button type="button" onclick="togglePrivacyPopup(false)" class="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 text-white/85 hover:text-white p-2 rounded-full hover:bg-white/10 active:scale-90 transition cursor-pointer" aria-label="Chiudi informativa">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
@@ -1560,18 +1593,28 @@
           Questo sito <strong>non installa cookie</strong> di alcun tipo (né tecnici, né analitici, né di profilazione) e non utilizza Google Fonts: i caratteri tipografici sono erogati tramite <em>Bunny Fonts</em> (infrastruttura europea conforme al GDPR senza tracciamento degli indirizzi IP). Il portale statico è ospitato sull’infrastruttura <em>GitHub Pages</em> fornita da <strong>GitHub Inc. (Microsoft Corporation)</strong>, i cui server possono registrare tecnicamente nei log di sicurezza l’indirizzo IP e i metadati della richiesta HTTP per garantire continuità e protezione del servizio (legittimo interesse, art. 6, par. 1, lett. f GDPR). Per il caricamento tecnico dei fogli di stile il sito utilizza la rete CDN di <em>Tailwind CSS</em> (Tailwind CDN), esclusivamente per l’erogazione delle risorse grafiche statiche. Attraverso il modulo <em>“Scrivici”</em> vengono raccolti esclusivamente i dati volontariamente inseriti dall’utente (nome e cognome, indirizzo email, motivo del contatto e messaggio) al solo fine di rispondere alle richieste, valutare proposte o gestire la disponibilità dei volontari.
         </p>
         <p>
-          <strong class="font-semibold text-white">3. Base giuridica, natura del conferimento, revoca e trasferimenti extra-UE:</strong><br />
-          Il trattamento dei dati inviati tramite il modulo si basa sul consenso esplicito dell’interessato (art. 6, par. 1, lett. a del Regolamento UE 2016/679). Il conferimento dei dati è facoltativo, ma necessario per consentire al Direttivo di rispondere alla richiesta (art. 13, par. 2, lett. e GDPR). Il consenso prestato può essere revocato in qualsiasi momento scrivendo ai recapiti del Titolare, senza pregiudicare la liceità del trattamento effettuato prima della revoca (art. 7, par. 3 GDPR). I dati non vengono diffusi né ceduti a terzi per finalità commerciali. Per l’erogazione tecnica del sito (<em>GitHub Pages</em>) e l’instradamento dei messaggi verso la casella email della Pro Loco (<em>FormSubmit</em>), l’Associazione si avvale di fornitori tecnici con infrastruttura negli Stati Uniti; tali trasferimenti avvengono nel rispetto delle garanzie previste dal Capo V del GDPR (Decisione di adeguatezza <em>EU-US Data Privacy Framework</em> e/o Clausole Contrattuali Standard).
+          <strong class="font-semibold text-white">3. Base giuridica, natura del conferimento e revoca del consenso:</strong><br />
+          Il trattamento si fonda sul consenso esplicito dell’interessato (art. 6, par. 1, lett. a GDPR), espresso selezionando l’apposita casella prima dell’invio del modulo. Il conferimento dei dati nel modulo è facoltativo, ma il mancato inserimento o il mancato consenso comportano l’impossibilità di trasmettere la richiesta e ricevere risposta dal direttivo (art. 13, par. 2, lett. e GDPR). Il consenso prestato è revocabile in qualsiasi momento scrivendo al Titolare, senza pregiudicare la liceità del trattamento basata sul consenso prima della revoca (art. 7, par. 3 GDPR).
         </p>
         <p>
-          <strong class="font-semibold text-white">4. Conservazione e diritti dell’interessato:</strong><br />
-          I dati inviati tramite il modulo di contatto vengono conservati per il tempo strettamente necessario a evadere la richiesta e comunque <strong>non oltre 12 mesi dall’ultimo contatto</strong>, salvo obblighi di legge o instaurazione di un rapporto associativo. In qualsiasi momento è possibile esercitare i diritti previsti dagli artt. 15–22 del GDPR (accesso, rettifica, cancellazione, limitazione, opposizione) scrivendo a <span id="privacy-email-slot-2" class="text-emerald-300 font-medium"></span> o alla PEC <span id="privacy-pec-slot-2" class="text-white font-medium"></span>, fatto salvo il diritto di proporre reclamo all’Autorità Garante per la protezione dei dati personali.
+          <strong class="font-semibold text-white">4. Modalità di inoltro e destinatari dei dati:</strong><br />
+          Le comunicazioni inviate tramite il modulo vengono inoltrate attraverso il servizio tecnico di recapito moduli <em>FormSubmit</em> esclusivamente alla casella istituzionale <span id="privacy-email-slot-2" class="text-emerald-300 font-medium"></span>. I dati non vengono ceduti a terzi per finalità commerciali né diffusi.
+        </p>
+        <p>
+          <strong class="font-semibold text-white">5. Periodo di conservazione:</strong><br />
+          I dati raccolti tramite il modulo vengono conservati per il tempo strettamente necessario a fornire riscontro alla richiesta o a gestire la collaborazione proposta, e comunque per un periodo non superiore a <strong>12 mesi</strong> dall’ultimo contatto, salvo ulteriori obblighi di legge o l’instaurazione di un rapporto associativo.
+        </p>
+        <p>
+          <strong class="font-semibold text-white">6. Diritti dell’interessato (artt. 15–22 GDPR):</strong><br />
+          In qualsiasi momento è possibile richiedere l’accesso, la rettifica, la cancellazione o la limitazione del trattamento dei propri dati personali, nonché proporre reclamo al Garante per la Protezione dei Dati Personali (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener noreferrer" class="text-emerald-300 underline hover:text-white">www.garanteprivacy.it</a>), scrivendo al Titolare all’indirizzo <span id="privacy-pec-slot-2" class="text-white font-medium"></span>.
+        </p>
+        <p class="text-[11px] text-white/75 pt-1">
+          Ultimo aggiornamento: Novembre 2026.
         </p>
       </div>
 
-      <div class="mt-5 pt-3.5 border-t border-white/15 flex flex-wrap items-center justify-between gap-2">
-        <span class="text-[11px] text-white/75">Ultimo aggiornamento: Novembre 2026</span>
-        <button type="button" onclick="togglePrivacyPopup(false)" class="cta-btn bg-white/15 hover:bg-white/25 text-white font-medium text-xs px-5 py-2 rounded-full transition cursor-pointer">
+      <div class="mt-5 pt-3 border-t border-white/15 flex justify-end">
+        <button type="button" onclick="togglePrivacyPopup(false)" class="cta-btn bg-white/15 hover:bg-white/25 text-white font-medium text-xs px-5 py-2.5 rounded-full transition cursor-pointer">
           Ho capito
         </button>
       </div>
@@ -1579,13 +1622,11 @@
   </div>
 
   <script>
-    function announceSR(message) {
-      const el = document.getElementById('sr-announcer');
-      if (!el) return;
-      el.textContent = '';
-      requestAnimationFrame(() => {
-        el.textContent = message;
-      });
+    function announceSR(text) {
+      const announcer = document.getElementById('sr-announcer');
+      if (!announcer) return;
+      announcer.textContent = '';
+      requestAnimationFrame(() => { announcer.textContent = text; });
     }
 
     // 1. Ricostruzione dinamica degli indirizzi Email e PEC per protezione antispam
@@ -1795,6 +1836,8 @@
     let snowEnabled = !prefersReducedMotion;
     let snowPausedByModal = false;
     let lastSnowTime = 0;
+    let lastSnowViewportW = 0;
+    let lastSnowViewportH = 0;
 
     function syncSnowToggleUI() {
       const btn = document.getElementById('snow-toggle-btn');
@@ -1804,16 +1847,22 @@
       if (snowCanvas) snowCanvas.style.opacity = snowEnabled ? '1' : '0';
     }
 
-    function resizeSnowCanvas() {
+    function resizeSnowCanvas(forceReinit = false) {
       if (!snowCanvas || !snowCtx) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       const width = window.innerWidth;
       const height = window.innerHeight;
+      if (!forceReinit && Math.abs(width - lastSnowViewportW) < 40 && Math.abs(height - lastSnowViewportH) < 40) {
+        return;
+      }
+      lastSnowViewportW = width;
+      lastSnowViewportH = height;
       snowCanvas.width = Math.floor(width * dpr);
       snowCanvas.height = Math.floor(height * dpr);
       snowCanvas.style.width = `${width}px`;
       snowCanvas.style.height = `${height}px`;
       snowCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      initSnowflakes();
     }
 
     function initSnowflakes() {
@@ -1905,8 +1954,7 @@
       announceSR(snowEnabled ? 'Effetto neve attivato' : 'Effetto neve disattivato');
       if (snowEnabled) {
         if (!snowflakes.length) {
-          resizeSnowCanvas();
-          initSnowflakes();
+          resizeSnowCanvas(true);
         }
         startSnowLoop();
       } else {
@@ -1919,14 +1967,12 @@
 
     syncSnowToggleUI();
     if (snowCanvas && snowCtx) {
-      resizeSnowCanvas();
-      initSnowflakes();
+      resizeSnowCanvas(true);
       if (snowEnabled) {
         startSnowLoop();
       }
       window.addEventListener('resize', () => {
-        resizeSnowCanvas();
-        initSnowflakes();
+        resizeSnowCanvas(false);
       }, { passive: true });
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) {
@@ -1937,20 +1983,37 @@
       });
     }
 
-    // 4. Supporto Swipe Touch su iPad/Smartphone (ignorato quando un modale è aperto)
+    // 4. Supporto Swipe Touch su iPad/Smartphone (ignora gesti multi-touch pinch-to-zoom e pagine zoomate)
     let touchStartX = 0;
+    let touchStartY = 0;
+    let isMultiTouchGesture = false;
     const swipeArea = document.getElementById('swipe-area');
 
+    function isPageZoomed() {
+      return Boolean(window.visualViewport && window.visualViewport.scale > 1.03);
+    }
+
     swipeArea.addEventListener('touchstart', (e) => {
-      if (isModalOpen('main-popup') || isModalOpen('privacy-popup')) return;
+      if (e.touches && e.touches.length > 1) {
+        isMultiTouchGesture = true;
+        return;
+      }
+      isMultiTouchGesture = false;
+      if (isModalOpen('main-popup') || isModalOpen('privacy-popup') || isPageZoomed()) return;
       touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
     }, { passive: true });
 
     swipeArea.addEventListener('touchend', (e) => {
-      if (isModalOpen('main-popup') || isModalOpen('privacy-popup')) return;
-      const diff = touchStartX - e.changedTouches[0].screenX;
-      if (Math.abs(diff) > 55) {
-        goToSlide(diff > 0 ? currentIndex + 1 : currentIndex - 1, true);
+      if (isMultiTouchGesture || (e.touches && e.touches.length > 0)) {
+        if (!e.touches || e.touches.length === 0) isMultiTouchGesture = false;
+        return;
+      }
+      if (isModalOpen('main-popup') || isModalOpen('privacy-popup') || isPageZoomed()) return;
+      const diffX = touchStartX - e.changedTouches[0].screenX;
+      const diffY = touchStartY - e.changedTouches[0].screenY;
+      if (Math.abs(diffX) > 60 && Math.abs(diffX) > Math.abs(diffY) * 1.4) {
+        goToSlide(diffX > 0 ? currentIndex + 1 : currentIndex - 1, true);
       }
     }, { passive: true });
 
@@ -2164,6 +2227,7 @@
 
       // Tempo 1 (130ms): blocca l'altezza iniziale e dissolve rapidamente il pannello in uscita su GPU
       const startHeight = morphBody.offsetHeight;
+      morphBody.classList.add('is-morphing-height');
       morphBody.style.height = `${startHeight}px`;
       outgoing.classList.add('is-fading-out');
 
@@ -2206,6 +2270,7 @@
         morphTimerPhase2 = setTimeout(() => {
           morphTimerPhase2 = null;
           morphBody.style.height = '';
+          morphBody.classList.remove('is-morphing-height');
           isMorphing = false;
           refreshAllScrollFades();
           focusMainModalTarget(targetView);
@@ -2236,7 +2301,9 @@
 
       modalTimers['main-popup'] = setTimeout(() => {
         popup.classList.remove('is-closing');
-        document.getElementById('morph-body').style.height = '';
+        const morphBody = document.getElementById('morph-body');
+        morphBody.style.height = '';
+        morphBody.classList.remove('is-morphing-height');
         Object.values(VIEW_IDS).forEach((id) => {
           const el = document.getElementById(id);
           if (el) el.classList.remove('is-fading-out', 'is-entering');
