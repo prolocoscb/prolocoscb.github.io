@@ -225,6 +225,8 @@
         #34A853 100%
       );
       box-shadow: 0 1px 12px rgba(212, 175, 55, 0.45);
+      transform-origin: center;
+      animation: expandLine 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.02s both;
     }
 
     /* Carosello fotografico aereo con Ken Burns morbido */
@@ -241,23 +243,6 @@
         opacity 2.2s cubic-bezier(0.22, 1, 0.36, 1),
         transform 9s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: opacity, transform;
-    }
-    .slide-bg.active {
-      opacity: 1;
-      transform: scale3d(1, 1, 1);
-      z-index: 2;
-    }
-    .slide-bg.exiting {
-      opacity: 0;
-      transform: scale3d(1.02, 1.02, 1);
-      z-index: 1;
-    }
-
-    /* Vignettatura blu notte ad alto contrasto con bagliore dorato invernale */
-    .cinematic-overlay {
-      background:
-        radial-gradient(circle at 50% 42%, rgba(212, 175, 55, 0.08) 0%, rgba(0, 12, 34, 0.72) 52%, rgba(0, 5, 16, 0.94) 100%),
-        linear-gradient(180deg, rgba(0, 6, 18, 0.84) 0%, rgba(0, 10, 28, 0.48) 45%, rgba(0, 6, 18, 0.90) 100%);
     }
     .slide-bg.active {
       opacity: 1;
@@ -323,64 +308,6 @@
       color: #081226;
       border: 1px solid rgba(255, 246, 204, 0.75);
       box-shadow: 0 12px 30px -6px rgba(212, 175, 55, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.65);
-    }
-    /* Coreografia di ingresso Apple-style (curva spring fluida + scala morbida, senza artefatti blur sui bordi) */
-    @keyframes appleHeroRise {
-      0% {
-        opacity: 0;
-        transform: translate3d(0, 16px, 0) scale3d(0.985, 0.985, 1);
-      }
-      100% {
-        opacity: 1;
-        transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
-      }
-    }
-
-    @keyframes appleHeaderDrop {
-      0% {
-        opacity: 0;
-        transform: translate3d(0, -10px, 0);
-      }
-      100% {
-        opacity: 1;
-        transform: translate3d(0, 0, 0);
-      }
-    }
-
-    @keyframes appleTitleFloat {
-      0% {
-        opacity: 0;
-        transform: translate3d(0, 20px, 0) scale3d(0.98, 0.98, 1);
-      }
-      100% {
-        opacity: 1;
-        transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
-      }
-    }
-
-    .apple-enter-header {
-      animation: appleHeaderDrop 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
-    }
-
-    .animate-fade-up {
-      animation: appleHeroRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .delay-120 { animation-delay: 0.14s; }
-    .delay-340 { animation-delay: 0.44s; }
-    .delay-460 { animation-delay: 0.56s; }
-    .delay-footer { animation-delay: 0.66s; }
-
-    .title-mask {
-      overflow: visible;
-      padding-bottom: 0.06em;
-    }
-    .title-reveal-1 {
-      display: block;
-      animation: appleTitleFloat 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
-    }
-    .title-reveal-2 {
-      display: block;
-      animation: appleTitleFloat 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both;
     }
 
     .cta-btn {
@@ -477,22 +404,6 @@
       transition:
         opacity 0.24s cubic-bezier(0.32, 0.72, 0, 1),
         visibility 0s linear 0.24s;
-    }
-    /* Backdrop e Modali stile iOS Sheet ottimizzati su GPU */
-    .apple-backdrop {
-      background:
-        radial-gradient(circle at 50% 42%, rgba(8, 26, 62, 0.82) 0%, rgba(0, 8, 22, 0.93) 100%);
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      overflow-x: hidden;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      overscroll-behavior: contain;
-      will-change: opacity;
-      transition:
-        opacity 0.30s cubic-bezier(0.32, 0.72, 0, 1),
-        visibility 0s linear 0.30s;
     }
 
     .apple-popup-card {
@@ -601,17 +512,15 @@
       box-shadow: 0 0 0 3px rgba(52, 168, 83, 0.26);
     }
 
-    /* Coreografia di ingresso Apple-style (curva spring fluida + micro-blur + scala morbida) */
+    /* Coreografia di ingresso Apple-style (curva spring fluida + scala morbida) */
     @keyframes appleHeroRise {
       0% {
         opacity: 0;
-        transform: translate3d(0, 18px, 0) scale3d(0.985, 0.985, 1);
-        filter: blur(8px);
+        transform: translate3d(0, 16px, 0) scale3d(0.985, 0.985, 1);
       }
       100% {
         opacity: 1;
         transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
-        filter: blur(0);
       }
     }
 
@@ -619,36 +528,32 @@
       0% {
         opacity: 0;
         transform: translate3d(0, -10px, 0);
-        filter: blur(6px);
       }
       100% {
         opacity: 1;
         transform: translate3d(0, 0, 0);
-        filter: blur(0);
       }
     }
 
     @keyframes appleTitleFloat {
       0% {
         opacity: 0;
-        transform: translate3d(0, 22px, 0) scale3d(0.975, 0.975, 1);
-        filter: blur(10px);
+        transform: translate3d(0, 20px, 0) scale3d(0.98, 0.98, 1);
       }
       100% {
         opacity: 1;
         transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
-        filter: blur(0);
       }
     }
 
     .apple-enter-header {
       animation: appleHeaderDrop 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
-      will-change: transform, opacity, filter;
+      will-change: transform, opacity;
     }
 
     .animate-fade-up {
       animation: appleHeroRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-      will-change: transform, opacity, filter;
+      will-change: transform, opacity;
     }
     .delay-120 { animation-delay: 0.14s; }
     .delay-340 { animation-delay: 0.44s; }
@@ -662,22 +567,38 @@
     .title-reveal-1 {
       display: block;
       animation: appleTitleFloat 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
-      will-change: transform, opacity, filter;
+      will-change: transform, opacity;
     }
     .title-reveal-2 {
       display: block;
       animation: appleTitleFloat 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both;
-      will-change: transform, opacity, filter;
+      will-change: transform, opacity;
     }
 
+    /* Animazioni ingresso divisore centrale (lineette verdi, pallini cremisi, rombo dorato e lineette augurio) */
     @keyframes expandLine {
       from { transform: scaleX(0); opacity: 0; }
       to { transform: scaleX(1); opacity: 1; }
     }
-    @keyframes spinDiamond {
-      from { opacity: 0; transform: rotate(0deg) scale(0.4); }
-      to { opacity: 1; transform: rotate(45deg) scale(1); }
+    @keyframes popDot {
+      0% { opacity: 0; transform: scale3d(0.2, 0.2, 1); }
+      70% { opacity: 1; transform: scale3d(1.18, 1.18, 1); }
+      100% { opacity: 1; transform: scale3d(1, 1, 1); }
     }
+    @keyframes spinDiamond {
+      0% { opacity: 0; transform: rotate(0deg) scale3d(0.35, 0.35, 1); }
+      100% { opacity: 1; transform: rotate(45deg) scale3d(1, 1, 1); }
+    }
+
+    .kicker-line-left {
+      transform-origin: right center;
+      animation: expandLine 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+    }
+    .kicker-line-right {
+      transform-origin: left center;
+      animation: expandLine 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+    }
+
     .divider-line-left {
       transform-origin: right center;
       animation: expandLine 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.42s both;
@@ -686,8 +607,25 @@
       transform-origin: left center;
       animation: expandLine 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.42s both;
     }
+    .divider-dot-left {
+      animation: popDot 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.40s both;
+    }
+    .divider-dot-right {
+      animation: popDot 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.40s both;
+    }
     .divider-diamond {
-      animation: spinDiamond 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both;
+      animation: spinDiamond 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both, goldPulse 3.2s ease-in-out 1.1s infinite;
+    }
+
+    /* Animazioni ingresso discrete per gli elementi interni del footer e header */
+    .footer-meta-enter {
+      animation: appleHeroRise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.72s both;
+    }
+    .footer-controls-enter {
+      animation: appleHeroRise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.78s both;
+    }
+    .footer-legal-enter {
+      animation: appleHeroRise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.84s both;
     }
 
     @keyframes dotProgress {
@@ -844,7 +782,7 @@
     <main class="my-auto text-center w-full max-w-4xl mx-auto px-1 sm:px-4 pt-3 pb-2">
       <!-- Augurio Natalizio Simmetrico con Doppie Stelline Dorate -->
       <div class="animate-fade-up delay-120 inline-flex items-center justify-center gap-2.5 mb-5 sm:mb-7 body-text-shadow">
-        <span class="h-[1px] w-4 sm:w-6 bg-platano-gold/75" aria-hidden="true"></span>
+        <span class="kicker-line-left h-[1px] w-4 sm:w-6 bg-platano-gold/75" aria-hidden="true"></span>
         <span class="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.26em] text-platano-goldLight whitespace-nowrap">
           <svg class="w-3 h-3 text-platano-gold festive-star shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 1l2.4 7.4L22 10.8l-7.6 2.4L12 20.6l-2.4-7.4L2 10.8l7.6-2.4L12 1z"/>
@@ -854,7 +792,7 @@
             <path d="M12 1l2.4 7.4L22 10.8l-7.6 2.4L12 20.6l-2.4-7.4L2 10.8l7.6-2.4L12 1z"/>
           </svg>
         </span>
-        <span class="h-[1px] w-4 sm:w-6 bg-platano-gold/75" aria-hidden="true"></span>
+        <span class="kicker-line-right h-[1px] w-4 sm:w-6 bg-platano-gold/75" aria-hidden="true"></span>
       </div>
 
       <!-- Gerarchia Tipografica del Titolo -->
@@ -874,9 +812,9 @@
       <!-- Divisore Centrale Raffinato con Richiamo Festivo (Verde Platano, Oro & Rosso Cremisi) -->
       <div class="flex items-center justify-center gap-2.5 my-4 sm:my-5" aria-hidden="true">
         <span class="divider-line-left h-[1px] w-12 sm:w-24 bg-gradient-to-r from-transparent via-platano-light/70 to-platano-light"></span>
-        <span class="w-1.5 h-1.5 rounded-full bg-festive-crimsonLight ring-1 ring-platano-gold/50 shrink-0"></span>
-        <span class="divider-diamond gold-glow-pulse w-2.5 h-2.5 bg-platano-gold shrink-0"></span>
-        <span class="w-1.5 h-1.5 rounded-full bg-festive-crimsonLight ring-1 ring-platano-gold/50 shrink-0"></span>
+        <span class="divider-dot-left w-1.5 h-1.5 rounded-full bg-festive-crimsonLight ring-1 ring-platano-gold/50 shrink-0"></span>
+        <span class="divider-diamond w-2.5 h-2.5 bg-platano-gold shrink-0"></span>
+        <span class="divider-dot-right w-1.5 h-1.5 rounded-full bg-festive-crimsonLight ring-1 ring-platano-gold/50 shrink-0"></span>
         <span class="divider-line-right h-[1px] w-12 sm:w-24 bg-gradient-to-l from-transparent via-platano-light/70 to-platano-light"></span>
       </div>
 
@@ -917,7 +855,7 @@
     <footer class="flex flex-col gap-3.5 pt-3.5 sm:pt-4 border-t border-white/15 animate-fade-up delay-footer body-text-shadow">
       <div class="flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
         <!-- Didascalia Luogo -->
-        <div class="flex items-center gap-2.5 sm:gap-3 text-center sm:text-left">
+        <div class="footer-meta-enter flex items-center gap-2.5 sm:gap-3 text-center sm:text-left">
           <svg class="w-4 h-4 text-platano-light shrink-0 hidden sm:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
@@ -929,7 +867,7 @@
         </div>
 
         <!-- Indicatori Carosello, Toggle Neve & Privacy -->
-        <div class="flex flex-wrap items-center justify-center sm:justify-end gap-2.5 sm:gap-3.5">
+        <div class="footer-controls-enter flex flex-wrap items-center justify-center sm:justify-end gap-2.5 sm:gap-3.5">
           <div id="slide-dots" class="flex items-center" role="tablist" aria-label="Seleziona foto panoramica"></div>
           <span class="text-[11px] text-white/50 hidden sm:inline" aria-hidden="true">•</span>
           <button type="button" id="snow-toggle-btn" onclick="toggleSnowEffect()" aria-pressed="true"
@@ -948,7 +886,7 @@
       </div>
 
       <!-- Riga Dati Istituzionali e Fiscali (Art. 35 D.P.R. 633/1972) -->
-      <div class="pt-2.5 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-1.5 text-[11px] text-white/75 tracking-wide text-center md:text-left">
+      <div class="footer-legal-enter pt-2.5 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-1.5 text-[11px] text-white/75 tracking-wide text-center md:text-left">
         <span>© 2026 <strong class="font-medium text-white/95">Pro Loco di Santa Cristina e Bissone</strong> — <span class="inline-block">Via Vittorio Veneto 5, 27010 Santa Cristina e Bissone (PV)</span></span>
         <span class="whitespace-nowrap">C.F. <span class="text-white/95">90010240183</span> • P.IVA <span class="text-white/95">03048290187</span></span>
       </div>
