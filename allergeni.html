@@ -2914,7 +2914,7 @@
           : allergenAudienceFilter === 'adults'
             ? 'nel Menù Adulti'
             : 'nel menù';
-        summaryEl.innerHTML = `<span class="text-platano-goldLight font-semibold">Analisi AI (${labels}):</span> trovate <strong class="text-emerald-300">${safeCount} portate compatibili</strong> e <strong class="text-rose-300">${avoidCount} da evitare o adattare</strong> ${scopeLabel}.`;
+        summaryEl.innerHTML = `<span class="text-platano-goldLight font-semibold">Analisi AI (${labels}):</span> trovate <strong class="text-emerald-300">${safeCount} portate compatibilmente sicure</strong> e <strong class="text-rose-300">${avoidCount} da evitare o adattare</strong> ${scopeLabel}.`;
       }
 
       listEl.innerHTML = '';
@@ -2947,7 +2947,7 @@
           badge.className = dish.hasConflict
             ? 'px-2 py-0.5 rounded-full bg-rose-500/25 border border-rose-400/50 text-rose-200 text-[10px] font-bold shrink-0 whitespace-nowrap'
             : 'px-2 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-400/50 text-emerald-200 text-[10px] font-bold shrink-0 whitespace-nowrap';
-          badge.textContent = dish.hasConflict ? '⚠ Da evitare' : '✓ Compatibile';
+          badge.textContent = dish.hasConflict ? '⚠ Da evitare' : '✓ Compatibilmente sicuro';
           header.appendChild(badge);
         }
 
