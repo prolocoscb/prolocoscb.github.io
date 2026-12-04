@@ -445,8 +445,47 @@
     .divider-dot-right {
       animation: popDot 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both;
     }
+
+    @keyframes goldPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.45); }
+      50% { box-shadow: 0 0 14px 4px rgba(243, 217, 130, 0.72); }
+    }
     .divider-diamond {
-      animation: spinDiamond 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both;
+      animation:
+        spinDiamond 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both,
+        goldPulse 3.2s ease-in-out 1.15s infinite;
+    }
+
+    @keyframes starTwinkle {
+      0%, 100% { opacity: 0.85; transform: scale(1) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.22) rotate(12deg); }
+    }
+    .festive-star {
+      animation: starTwinkle 2.8s ease-in-out infinite;
+    }
+
+    @keyframes statusPing {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(52, 168, 83, 0.65); }
+      60% { box-shadow: 0 0 0 5px rgba(52, 168, 83, 0); }
+    }
+    .status-dot > span {
+      animation: statusPing 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    @keyframes btnShimmerSweep {
+      0%, 72% { transform: translateX(-140%) skewX(-22deg); }
+      100% { transform: translateX(260%) skewX(-22deg); }
+    }
+    .btn-shimmer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.28) 50%, transparent 100%);
+      transform: translateX(-140%) skewX(-22deg);
+      pointer-events: none;
+      z-index: 1;
+      animation: btnShimmerSweep 5.5s ease-in-out 1.2s infinite;
     }
 
     .cta-btn {
@@ -454,14 +493,6 @@
     }
     .cta-btn:active {
       transform: scale(0.97);
-    }
-
-    @keyframes goldPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.45); }
-      50% { box-shadow: 0 0 14px 3px rgba(243, 217, 130, 0.65); }
-    }
-    .gold-glow-pulse {
-      animation: goldPulse 3.2s ease-in-out infinite;
     }
 
     /* Anello di focus accessibile WCAG 2.2 */
