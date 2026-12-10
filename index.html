@@ -14,6 +14,7 @@
   <link rel="shortcut icon" type="image/png" href="logo.png?v=2" />
   <link rel="icon" type="image/png" href="logo.png?v=2" />
   <link rel="apple-touch-icon" href="logo.png?v=2" />
+  <link rel="preload" as="image" href="IMG_0119.jpeg" fetchpriority="high" />
 
   <!-- Open Graph / Anteprima Social, WhatsApp & Telegram -->
   <meta property="og:type" content="website" />
@@ -107,7 +108,7 @@
           "addressCountry": "IT"
         }
       },
-      "description": "Gran Cenone di Capodanno 2027 organizzato dalla Pro Loco di Santa Cristina e Bissone con il patrocinio del Comune (max 170 posti): menù fisso con antipasti, lasagne al ragù, risotto con limone e rosmarino, arrosto di vitello in salsa bruna con patate al forno, salamino cotto con lenticchie dopo mezzanotte, dolce, mandarini e frutta secca, bevande, caffè e brindisi; balli di gruppo, animazione e musica pop dagli anni ’70 ad oggi, Grande Tombola prima di mezzanotte e angolo bar.",
+      "description": "Gran Cenone di Capodanno 2027 organizzato dalla Pro Loco di Santa Cristina e Bissone con il patrocinio del Comune (max 170 posti): menù fisso con antipasti, lasagne al ragù, risotto con pasta di salame, arrosto di vitello in salsa bruna con patate al forno, salamino cotto con lenticchie dopo mezzanotte, pandoro e panettone, mandarini e frutta secca, bevande, caffè e brindisi; balli di gruppo, animazione e musica pop dagli anni ’70 ad oggi, Grande Tombola prima di mezzanotte e angolo bar.",
       "offers": [
         {
           "@type": "Offer",
@@ -164,40 +165,21 @@
   <link rel="preconnect" href="https://fonts.bunny.net" crossorigin />
   <link href="https://fonts.bunny.net/css?family=cormorant-garamond:400,400i,600,700|cinzel:600,700|inter:300,400,500,600,700,800&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            navy: {
-              DEFAULT: '#002868',
-              dark: '#00112B',
-              deep: '#000816'
-            },
-            platano: {
-              dark: '#1E7E34',
-              light: '#34A853',
-              gold: '#D4AF37',
-              goldLight: '#F3D982'
-            },
-            festive: {
-              crimson: '#8B1E24',
-              crimsonLight: '#C53030'
-            }
-          },
-          fontFamily: {
-            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            display: ['"Cinzel"', 'Georgia', 'serif'],
-            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif']
-          }
-        }
-      }
-    };
-  </script>
-
+  <!-- CSS Statico Compilato (Zero dipendenze CDN JS esterne, rendering istantaneo e zero layout shift) -->
   <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      border-width: 0;
+      border-style: solid;
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    html {
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+      tab-size: 4;
+    }
+
     html, body {
       min-height: 100%;
       margin: 0;
@@ -210,10 +192,681 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    h1, h2, h3, h4, h5, h6, p, ul, ol, figure, blockquote {
+      margin: 0;
+      padding: 0;
+    }
+
+    ul, ol {
+      list-style: none;
+    }
+
+    img, svg, video, canvas {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 100%;
+      font-weight: inherit;
+      line-height: inherit;
+      color: inherit;
+      margin: 0;
+      padding: 0;
+    }
+
+    button, [type='button'], [type='submit'] {
+      -webkit-appearance: button;
+      background-color: transparent;
+      background-image: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: inherit;
+    }
+
     body.modal-open {
       overflow: hidden;
     }
 
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border-width: 0;
+    }
+
+    /* Layout & Positioning */
+    .fixed { position: fixed; }
+    .absolute { position: absolute; }
+    .relative { position: relative; }
+    .inset-0 { inset: 0; }
+    .inset-x-0 { left: 0; right: 0; }
+    .top-0 { top: 0; }
+    .top-3 { top: 0.75rem; }
+    .top-3\.5 { top: 0.875rem; }
+    .top-1\/2 { top: 50%; }
+    .-top-\[18px\] { top: -18px; }
+    .right-2 { right: 0.5rem; }
+    .right-3 { right: 0.75rem; }
+    .right-3\.5 { right: 0.875rem; }
+    .left-3 { left: 0.75rem; }
+    .left-1\/2 { left: 50%; }
+    .z-0 { z-index: 0; }
+    .z-10 { z-index: 10; }
+    .z-\[15\] { z-index: 15; }
+    .z-20 { z-index: 20; }
+    .z-50 { z-index: 50; }
+    .z-\[60\] { z-index: 60; }
+
+    /* Display & Flex/Grid */
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .grid { display: grid; }
+    .hidden { display: none !important; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-start { align-items: flex-start; }
+    .items-center { align-items: center; }
+    .items-baseline { align-items: baseline; }
+    .items-stretch { align-items: stretch; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-end { justify-content: flex-end; }
+    .self-start { align-self: flex-start; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .col-span-2 { grid-column: span 2 / span 2; }
+
+    /* Gaps & Spacing */
+    .gap-0\.5 { gap: 0.125rem; }
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-3\.5 { gap: 0.875rem; }
+    .gap-6 { gap: 1.5rem; }
+    .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+    .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+    .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+    .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+    .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+    .space-y-3\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.875rem; }
+    .divide-y > :not([hidden]) ~ :not([hidden]) { border-top-width: 1px; }
+    .divide-white\/10 > :not([hidden]) ~ :not([hidden]) { border-color: rgba(255, 255, 255, 0.1); }
+
+    /* Sizing */
+    .w-full { width: 100%; }
+    .w-\[1px\] { width: 1px; }
+    .w-1\.5 { width: 0.375rem; }
+    .w-2 { width: 0.5rem; }
+    .w-2\.5 { width: 0.625rem; }
+    .w-3 { width: 0.75rem; }
+    .w-3\.5 { width: 0.875rem; }
+    .w-4 { width: 1rem; }
+    .w-5 { width: 1.25rem; }
+    .w-6 { width: 1.5rem; }
+    .w-7 { width: 1.75rem; }
+    .w-8 { width: 2rem; }
+    .w-10 { width: 2.5rem; }
+    .w-11 { width: 2.75rem; }
+    .w-12 { width: 3rem; }
+    .w-\[46px\] { width: 46px; }
+    .max-w-full { max-width: 100%; }
+    .max-w-lg { max-width: 32rem; }
+    .max-w-xl { max-width: 36rem; }
+    .max-w-2xl { max-width: 42rem; }
+    .max-w-4xl { max-width: 56rem; }
+    .max-w-7xl { max-width: 80rem; }
+    .max-w-\[360px\] { max-width: 360px; }
+    .min-w-0 { min-width: 0; }
+    .h-full { height: 100%; }
+    .h-\[1px\] { height: 1px; }
+    .h-\[2px\] { height: 2px; }
+    .h-1 { height: 0.25rem; }
+    .h-1\.5 { height: 0.375rem; }
+    .h-2 { height: 0.5rem; }
+    .h-2\.5 { height: 0.625rem; }
+    .h-3 { height: 0.75rem; }
+    .h-3\.5 { height: 0.875rem; }
+    .h-4 { height: 1rem; }
+    .h-5 { height: 1.25rem; }
+    .h-6 { height: 1.5rem; }
+    .h-7 { height: 1.75rem; }
+    .h-10 { height: 2.5rem; }
+    .h-11 { height: 2.75rem; }
+    .h-12 { height: 3rem; }
+    .h-\[36px\] { height: 36px; }
+    .min-h-0 { min-height: 0; }
+    .max-h-none { max-height: none; }
+    .max-h-\[34vh\] { max-height: 34vh; }
+    .max-h-\[48vh\] { max-height: 48vh; }
+    .max-h-\[58vh\] { max-height: 58vh; }
+
+    /* Margins & Paddings */
+    .m-0 { margin: 0; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .mx-0\.5 { margin-left: 0.125rem; margin-right: 0.125rem; }
+    .my-auto { margin-top: auto; margin-bottom: auto; }
+    .my-4 { margin-top: 1rem; margin-bottom: 1rem; }
+    .-my-3 { margin-top: -0.75rem; margin-bottom: -0.75rem; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-\[2px\] { margin-top: 2px; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-1\.5 { margin-top: 0.375rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-3 { margin-top: 0.75rem; }
+    .mt-4 { margin-top: 1rem; }
+    .mt-5 { margin-top: 1.25rem; }
+    .mt-6 { margin-top: 1.5rem; }
+    .mb-0\.5 { margin-bottom: 0.125rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-1\.5 { margin-bottom: 0.375rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-3 { margin-bottom: 0.75rem; }
+    .mb-3\.5 { margin-bottom: 0.875rem; }
+    .mb-4 { margin-bottom: 1rem; }
+    .mb-5 { margin-bottom: 1.25rem; }
+    .ml-1 { margin-left: 0.25rem; }
+    .p-0\.5 { padding: 0.125rem; }
+    .p-1 { padding: 0.25rem; }
+    .p-1\.5 { padding: 0.375rem; }
+    .p-2 { padding: 0.5rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .px-11 { padding-left: 2.75rem; padding-right: 2.75rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .pt-0\.5 { padding-top: 0.125rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pt-2\.5 { padding-top: 0.625rem; }
+    .pt-3 { padding-top: 0.75rem; }
+    .pt-3\.5 { padding-top: 0.875rem; }
+    .pt-4 { padding-top: 1rem; }
+    .pb-0\.5 { padding-bottom: 0.125rem; }
+    .pb-2 { padding-bottom: 0.5rem; }
+    .pb-3 { padding-bottom: 0.75rem; }
+    .pb-3\.5 { padding-bottom: 0.875rem; }
+    .pl-1\.5 { padding-left: 0.375rem; }
+    .pl-8 { padding-left: 2rem; }
+    .pl-\[0\.16em\] { padding-left: 0.16em; }
+    .pr-0\.5 { padding-right: 0.125rem; }
+    .pr-1 { padding-right: 0.25rem; }
+    .pr-4 { padding-right: 1rem; }
+    .pr-9 { padding-right: 2.25rem; }
+    .pr-10 { padding-right: 2.5rem; }
+
+    /* Typography */
+    .font-sans { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .font-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .font-display { font-family: 'Cinzel', Georgia, serif; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .text-\[9px\] { font-size: 9px; }
+    .text-\[9\.5px\] { font-size: 9.5px; }
+    .text-\[10px\] { font-size: 10px; }
+    .text-\[10\.5px\] { font-size: 10.5px; }
+    .text-\[11px\] { font-size: 11px; }
+    .text-\[11\.5px\] { font-size: 11.5px; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-\[12px\] { font-size: 12px; }
+    .text-\[13px\] { font-size: 13px; }
+    .text-\[13\.5px\] { font-size: 13.5px; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-\[15px\] { font-size: 15px; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-\[19px\] { font-size: 19px; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .font-light { font-weight: 300; }
+    .font-normal { font-weight: 400; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .italic { font-style: italic; }
+    .uppercase { text-transform: uppercase; }
+    .leading-none { line-height: 1; }
+    .leading-tight { line-height: 1.25; }
+    .leading-snug { line-height: 1.375; }
+    .leading-relaxed { line-height: 1.625; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .tracking-normal { letter-spacing: 0em; }
+    .tracking-wide { letter-spacing: 0.025em; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .tracking-\[0\.04em\] { letter-spacing: 0.04em; }
+    .tracking-\[0\.05em\] { letter-spacing: 0.05em; }
+    .tracking-\[0\.06em\] { letter-spacing: 0.06em; }
+    .tracking-\[0\.11em\] { letter-spacing: 0.11em; }
+    .tracking-\[0\.12em\] { letter-spacing: 0.12em; }
+    .tracking-\[0\.16em\] { letter-spacing: 0.16em; }
+    .tracking-\[0\.22em\] { letter-spacing: 0.22em; }
+    .tracking-\[0\.26em\] { letter-spacing: 0.26em; }
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .select-none { user-select: none; -webkit-user-select: none; }
+    .select-all { user-select: all; -webkit-user-select: all; }
+    .align-\[-2px\] { vertical-align: -2px; }
+
+    /* Colors & Backgrounds */
+    .text-white { color: #ffffff; }
+    .text-white\/95 { color: rgba(255, 255, 255, 0.95); }
+    .text-white\/90 { color: rgba(255, 255, 255, 0.9); }
+    .text-white\/85 { color: rgba(255, 255, 255, 0.85); }
+    .text-white\/80 { color: rgba(255, 255, 255, 0.8); }
+    .text-white\/75 { color: rgba(255, 255, 255, 0.75); }
+    .text-white\/70 { color: rgba(255, 255, 255, 0.7); }
+    .text-white\/50 { color: rgba(255, 255, 255, 0.5); }
+    .text-\[\#081226\] { color: #081226; }
+    .text-\[\#081226\]\/80 { color: rgba(8, 18, 38, 0.8); }
+    .text-platano-light { color: #34A853; }
+    .text-platano-gold { color: #D4AF37; }
+    .text-platano-goldLight { color: #F3D982; }
+    .text-emerald-200 { color: #a7f3d0; }
+    .text-emerald-300 { color: #6ee7b7; }
+    .text-amber-300 { color: #fcd34d; }
+    .text-rose-200 { color: #fecdd3; }
+    .text-rose-300 { color: #fda4af; }
+    .text-\[\#25D366\] { color: #25D366; }
+    .text-transparent { color: transparent; }
+
+    .bg-\[\#0012B8\] { background-color: #0012B8; }
+    .bg-\[\#081226\] { background-color: #081226; }
+    .bg-\[\#00112B\]\/80 { background-color: rgba(0, 17, 43, 0.8); }
+    .bg-\[\#00112B\]\/\[0\.72\] { background-color: rgba(0, 17, 43, 0.72); }
+    .bg-navy-dark { background-color: #00112B; }
+    .bg-navy-dark\/55 { background-color: rgba(0, 17, 43, 0.55); }
+    .bg-navy-dark\/65 { background-color: rgba(0, 17, 43, 0.65); }
+    .bg-navy-dark\/70 { background-color: rgba(0, 17, 43, 0.7); }
+    .bg-navy-dark\/75 { background-color: rgba(0, 17, 43, 0.75); }
+    .bg-navy-dark\/85 { background-color: rgba(0, 17, 43, 0.85); }
+    .bg-navy-dark\/90 { background-color: rgba(0, 17, 43, 0.9); }
+    .bg-black\/50 { background-color: rgba(0, 0, 0, 0.5); }
+    .bg-white\/\[0\.045\] { background-color: rgba(255, 255, 255, 0.045); }
+    .bg-white\/\[0\.06\] { background-color: rgba(255, 255, 255, 0.06); }
+    .bg-white\/10 { background-color: rgba(255, 255, 255, 0.1); }
+    .bg-white\/15 { background-color: rgba(255, 255, 255, 0.15); }
+    .bg-white\/30 { background-color: rgba(255, 255, 255, 0.3); }
+    .bg-white\/45 { background-color: rgba(255, 255, 255, 0.45); }
+    .bg-platano-dark\/30 { background-color: rgba(30, 126, 52, 0.3); }
+    .bg-platano-dark\/35 { background-color: rgba(30, 126, 52, 0.35); }
+    .bg-platano-dark\/40 { background-color: rgba(30, 126, 52, 0.4); }
+    .bg-platano-dark\/65 { background-color: rgba(30, 126, 52, 0.65); }
+    .bg-platano-light { background-color: #34A853; }
+    .bg-platano-light\/\[0\.08\] { background-color: rgba(52, 168, 83, 0.08); }
+    .bg-platano-light\/\[0\.11\] { background-color: rgba(52, 168, 83, 0.11); }
+    .bg-platano-light\/15 { background-color: rgba(52, 168, 83, 0.15); }
+    .bg-platano-light\/20 { background-color: rgba(52, 168, 83, 0.2); }
+    .bg-platano-gold { background-color: #D4AF37; }
+    .bg-platano-gold\/15 { background-color: rgba(212, 175, 55, 0.15); }
+    .bg-platano-gold\/20 { background-color: rgba(212, 175, 55, 0.2); }
+    .bg-platano-gold\/25 { background-color: rgba(212, 175, 55, 0.25); }
+    .bg-platano-gold\/75 { background-color: rgba(212, 175, 55, 0.75); }
+    .bg-festive-crimson\/35 { background-color: rgba(139, 30, 36, 0.35); }
+    .bg-festive-crimson\/40 { background-color: rgba(139, 30, 36, 0.4); }
+    .bg-festive-crimsonLight { background-color: #C53030; }
+    .bg-festive-crimsonLight\/30 { background-color: rgba(197, 48, 48, 0.3); }
+    .bg-festive-crimsonLight\/35 { background-color: rgba(197, 48, 48, 0.35); }
+    .bg-\[\#25D366\]\/\[0\.08\] { background-color: rgba(37, 211, 102, 0.08); }
+    .bg-emerald-500\/20 { background-color: rgba(16, 185, 129, 0.2); }
+    .bg-emerald-500\/25 { background-color: rgba(16, 185, 129, 0.25); }
+    .bg-emerald-950\/30 { background-color: rgba(2, 44, 34, 0.3); }
+    .bg-rose-500\/25 { background-color: rgba(244, 63, 94, 0.25); }
+    .bg-rose-500\/30 { background-color: rgba(244, 63, 94, 0.3); }
+    .bg-rose-950\/35 { background-color: rgba(76, 5, 25, 0.35); }
+    .bg-red-950\/75 { background-color: rgba(69, 10, 10, 0.75); }
+
+    /* Gradients */
+    .bg-gradient-to-r { background-image: linear-gradient(to right, var(--tw-gradient-stops)); }
+    .bg-gradient-to-l { background-image: linear-gradient(to left, var(--tw-gradient-stops)); }
+    .bg-gradient-to-b { background-image: linear-gradient(to bottom, var(--tw-gradient-stops)); }
+    .bg-gradient-to-br { background-image: linear-gradient(to bottom right, var(--tw-gradient-stops)); }
+    .bg-clip-text { -webkit-background-clip: text; background-clip: text; }
+
+    .from-transparent { --tw-gradient-from: transparent; --tw-gradient-to: transparent; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+    .via-platano-light\/70 { --tw-gradient-stops: var(--tw-gradient-from), rgba(52, 168, 83, 0.7), var(--tw-gradient-to); }
+    .to-platano-light { --tw-gradient-to: #34A853; }
+    .from-\[\#FFF3C4\] { --tw-gradient-from: #FFF3C4; --tw-gradient-to: rgba(255, 243, 196, 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+    .via-\[\#F3D982\] { --tw-gradient-stops: var(--tw-gradient-from), #F3D982, var(--tw-gradient-to); }
+    .to-\[\#C89B2B\] { --tw-gradient-to: #C89B2B; }
+    .from-\[\#2B161B\] { --tw-gradient-from: #2B161B; --tw-gradient-to: rgba(43, 22, 27, 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+    .via-\[\#1C2130\] { --tw-gradient-stops: var(--tw-gradient-from), #1C2130, var(--tw-gradient-to); }
+    .to-\[\#0E192E\] { --tw-gradient-to: #0E192E; }
+    .from-\[\#421017\] { --tw-gradient-from: #421017; --tw-gradient-to: rgba(66, 16, 23, 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+    .via-\[\#271825\] { --tw-gradient-stops: var(--tw-gradient-from), #271825, var(--tw-gradient-to); }
+    .from-amber-500\/30 { --tw-gradient-from: rgba(245, 158, 11, 0.3); --tw-gradient-to: rgba(245, 158, 11, 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+    .via-platano-gold\/35 { --tw-gradient-stops: var(--tw-gradient-from), rgba(212, 175, 55, 0.35), var(--tw-gradient-to); }
+    .to-emerald-500\/30 { --tw-gradient-to: rgba(16, 185, 129, 0.3); }
+    .from-\[\#FFF0B3\] { --tw-gradient-from: #FFF0B3; --tw-gradient-to: rgba(255, 240, 179, 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+    .via-\[\#F3D266\] { --tw-gradient-stops: var(--tw-gradient-from), #F3D266, var(--tw-gradient-to); }
+    .to-\[\#D9A72E\] { --tw-gradient-to: #D9A72E; }
+    .from-festive-crimson\/35 { --tw-gradient-from: rgba(139, 30, 36, 0.35); --tw-gradient-to: rgba(139, 30, 36, 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+    .via-\[\#172342\] { --tw-gradient-stops: var(--tw-gradient-from), #172342, var(--tw-gradient-to); }
+    .to-platano-gold\/\[0\.16\] { --tw-gradient-to: rgba(212, 175, 55, 0.16); }
+    .from-festive-crimson { --tw-gradient-from: #8B1E24; --tw-gradient-to: rgba(139, 30, 36, 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+    .via-festive-crimsonLight { --tw-gradient-stops: var(--tw-gradient-from), #C53030, var(--tw-gradient-to); }
+    .to-platano-gold\/75 { --tw-gradient-to: rgba(212, 175, 55, 0.75); }
+    .from-platano-gold\/70 { --tw-gradient-from: rgba(212, 175, 55, 0.7); --tw-gradient-to: rgba(212, 175, 55, 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+    .via-platano-gold { --tw-gradient-stops: var(--tw-gradient-from), #D4AF37, var(--tw-gradient-to); }
+    .to-platano-goldLight { --tw-gradient-to: #F3D982; }
+    .from-platano-dark { --tw-gradient-from: #1E7E34; --tw-gradient-to: rgba(30, 126, 52, 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+    .to-emerald-300\/80 { --tw-gradient-to: rgba(110, 231, 183, 0.8); }
+    .from-platano-gold\/15 { --tw-gradient-from: rgba(212, 175, 55, 0.15); --tw-gradient-to: rgba(212, 175, 55, 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+    .via-navy-dark\/90 { --tw-gradient-stops: var(--tw-gradient-from), rgba(0, 17, 43, 0.9), var(--tw-gradient-to); }
+    .to-emerald-950\/40 { --tw-gradient-to: rgba(2, 44, 34, 0.4); }
+    .from-platano-dark\/25 { --tw-gradient-from: rgba(30, 126, 52, 0.25); --tw-gradient-to: rgba(30, 126, 52, 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+    .via-navy-dark\/80 { --tw-gradient-stops: var(--tw-gradient-from), rgba(0, 17, 43, 0.8), var(--tw-gradient-to); }
+    .to-platano-gold\/15 { --tw-gradient-to: rgba(212, 175, 55, 0.15); }
+
+    /* Borders, Radius, Shadows & Effects */
+    .border { border-width: 1px; }
+    .border-t { border-top-width: 1px; }
+    .border-b { border-bottom-width: 1px; }
+    .border-l { border-left-width: 1px; }
+    .border-white\/10 { border-color: rgba(255, 255, 255, 0.1); }
+    .border-white\/15 { border-color: rgba(255, 255, 255, 0.15); }
+    .border-white\/20 { border-color: rgba(255, 255, 255, 0.2); }
+    .border-white\/25 { border-color: rgba(255, 255, 255, 0.25); }
+    .border-white\/30 { border-color: rgba(255, 255, 255, 0.3); }
+    .border-white\/35 { border-color: rgba(255, 255, 255, 0.35); }
+    .border-white\/80 { border-color: rgba(255, 255, 255, 0.8); }
+    .border-platano-light\/35 { border-color: rgba(52, 168, 83, 0.35); }
+    .border-platano-light\/40 { border-color: rgba(52, 168, 83, 0.4); }
+    .border-platano-light\/45 { border-color: rgba(52, 168, 83, 0.45); }
+    .border-platano-light\/50 { border-color: rgba(52, 168, 83, 0.5); }
+    .border-platano-light\/55 { border-color: rgba(52, 168, 83, 0.55); }
+    .border-platano-light\/60 { border-color: rgba(52, 168, 83, 0.6); }
+    .border-platano-light\/70 { border-color: rgba(52, 168, 83, 0.7); }
+    .border-platano-gold\/30 { border-color: rgba(212, 175, 55, 0.3); }
+    .border-platano-gold\/35 { border-color: rgba(212, 175, 55, 0.35); }
+    .border-platano-gold\/40 { border-color: rgba(212, 175, 55, 0.4); }
+    .border-platano-gold\/45 { border-color: rgba(212, 175, 55, 0.45); }
+    .border-platano-gold\/50 { border-color: rgba(212, 175, 55, 0.5); }
+    .border-platano-gold\/55 { border-color: rgba(212, 175, 55, 0.55); }
+    .border-platano-gold\/65 { border-color: rgba(212, 175, 55, 0.65); }
+    .border-platano-gold\/80 { border-color: rgba(212, 175, 55, 0.8); }
+    .border-platano-goldLight { border-color: #F3D982; }
+    .border-festive-crimsonLight\/50 { border-color: rgba(197, 48, 48, 0.5); }
+    .border-festive-crimsonLight\/55 { border-color: rgba(197, 48, 48, 0.55); }
+    .border-festive-crimsonLight\/60 { border-color: rgba(197, 48, 48, 0.6); }
+    .border-\[\#25D366\]\/35 { border-color: rgba(37, 211, 102, 0.35); }
+    .border-\[\#25D366\]\/45 { border-color: rgba(37, 211, 102, 0.45); }
+    .border-\[\#25D366\]\/55 { border-color: rgba(37, 211, 102, 0.55); }
+    .border-emerald-400\/40 { border-color: rgba(52, 211, 153, 0.4); }
+    .border-emerald-400\/50 { border-color: rgba(52, 211, 153, 0.5); }
+    .border-rose-300\/60 { border-color: rgba(253, 164, 175, 0.6); }
+    .border-rose-400\/40 { border-color: rgba(251, 113, 133, 0.4); }
+    .border-rose-400\/50 { border-color: rgba(251, 113, 133, 0.5); }
+    .border-red-400\/50 { border-color: rgba(248, 113, 113, 0.5); }
+
+    .ring-1 { box-shadow: 0 0 0 1px var(--tw-ring-color, rgba(255, 255, 255, 0.2)); }
+    .ring-platano-gold\/50 { --tw-ring-color: rgba(212, 175, 55, 0.5); }
+    .ring-platano-gold\/80 { --tw-ring-color: rgba(212, 175, 55, 0.8); }
+
+    .rounded { border-radius: 0.25rem; }
+    .rounded-md { border-radius: 0.375rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+
+    .shadow-sm { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
+    .shadow-md { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1); }
+    .shadow-black\/30 { --tw-shadow-color: rgba(0, 0, 0, 0.3); }
+    .shadow-\[0_8px_22px_rgba\(0\,0\,0\,0\.55\)\,0_0_14px_rgba\(212\,175\,55\,0\.28\)\] { box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55), 0 0 14px rgba(212, 175, 55, 0.28); }
+    .shadow-\[0_8px_20px_rgba\(0\,0\,0\,0\.4\)\] { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4); }
+    .shadow-\[0_8px_20px_rgba\(0\,0\,0\,0\.35\)\] { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35); }
+    .shadow-\[0_4px_14px_rgba\(212\,175\,55\,0\.32\)\] { box-shadow: 0 4px 14px rgba(212, 175, 55, 0.32); }
+    .shadow-\[0_6px_18px_rgba\(212\,175\,55\,0\.42\)\] { box-shadow: 0 6px 18px rgba(212, 175, 55, 0.42); }
+    .shadow-\[0_12px_32px_rgba\(0\,0\,0\,0\.42\)\] { box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42); }
+    .shadow-\[0_6px_18px_rgba\(0\,0\,0\,0\.34\)\,inset_0_1px_0_rgba\(255\,255\,255\,0\.08\)\] { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.08); }
+    .drop-shadow-\[0_2px_10px_rgba\(212\,175\,55\,0\.45\)\] { filter: drop-shadow(0 2px 10px rgba(212, 175, 55, 0.45)); }
+
+    .backdrop-blur-md { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-visible { overflow: visible; }
+    .overflow-y-auto { overflow-y: auto; }
+    .object-contain { object-fit: contain; }
+    .resize-y { resize: vertical; }
+    .appearance-none { -webkit-appearance: none; appearance: none; }
+    .pointer-events-none { pointer-events: none; }
+    .cursor-pointer { cursor: pointer; }
+    .accent-platano-light { accent-color: #34A853; }
+    .underline { text-decoration-line: underline; }
+    .no-underline { text-decoration-line: none; }
+    .decoration-white\/45 { text-decoration-color: rgba(255, 255, 255, 0.45); }
+    .decoration-platano-light\/75 { text-decoration-color: rgba(52, 168, 83, 0.75); }
+    .underline-offset-\[3px\] { text-underline-offset: 3px; }
+    .origin-bottom { transform-origin: bottom; }
+    .-translate-x-\[53\%\] { transform: translateX(-53%); }
+    .-translate-y-1\/2 { transform: translateY(-50%); }
+
+    .transition { transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+    .transition-all { transition-property: all; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+    .transition-colors { transition-property: color, background-color, border-color, text-decoration-color, fill, stroke; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+    .transition-transform { transition-property: transform; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+    .transition-opacity { transition-property: opacity; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+    .duration-200 { transition-duration: 200ms; }
+    .duration-300 { transition-duration: 300ms; }
+    .duration-500 { transition-duration: 500ms; }
+
+    /* Hover, Group-Hover & Active States */
+    .hover\:text-white:hover { color: #ffffff; }
+    .hover\:text-platano-light:hover { color: #34A853; }
+    .hover\:text-platano-goldLight:hover { color: #F3D982; }
+    .hover\:text-emerald-200:hover { color: #a7f3d0; }
+    .hover\:decoration-platano-light:hover { text-decoration-color: #34A853; }
+    .hover\:bg-navy-dark\/85:hover { background-color: rgba(0, 17, 43, 0.85); }
+    .hover\:bg-navy-dark\/90:hover { background-color: rgba(0, 17, 43, 0.9); }
+    .hover\:bg-platano-dark:hover { background-color: #1E7E34; }
+    .hover\:bg-platano-dark\/35:hover { background-color: rgba(30, 126, 52, 0.35); }
+    .hover\:bg-platano-light\/20:hover { background-color: rgba(52, 168, 83, 0.2); }
+    .hover\:bg-platano-light\/25:hover { background-color: rgba(52, 168, 83, 0.25); }
+    .hover\:bg-platano-gold\/20:hover { background-color: rgba(212, 175, 55, 0.2); }
+    .hover\:bg-platano-gold\/35:hover { background-color: rgba(212, 175, 55, 0.35); }
+    .hover\:bg-festive-crimson\/55:hover { background-color: rgba(139, 30, 36, 0.55); }
+    .hover\:bg-\[\#25D366\]\/15:hover { background-color: rgba(37, 211, 102, 0.15); }
+    .hover\:bg-\[\#25D366\]\/20:hover { background-color: rgba(37, 211, 102, 0.2); }
+    .hover\:bg-black\/70:hover { background-color: rgba(0, 0, 0, 0.7); }
+    .hover\:bg-white\/10:hover { background-color: rgba(255, 255, 255, 0.1); }
+    .hover\:bg-white\/20:hover { background-color: rgba(255, 255, 255, 0.2); }
+    .hover\:bg-white\/25:hover { background-color: rgba(255, 255, 255, 0.25); }
+    .hover\:from-amber-500\/50:hover { --tw-gradient-from: rgba(245, 158, 11, 0.5); --tw-gradient-to: rgba(245, 158, 11, 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+    .hover\:to-emerald-500\/45:hover { --tw-gradient-to: rgba(16, 185, 129, 0.45); }
+    .hover\:border-platano-light:hover { border-color: #34A853; }
+    .hover\:border-platano-light\/50:hover { border-color: rgba(52, 168, 83, 0.5); }
+    .hover\:border-platano-gold\/50:hover { border-color: rgba(212, 175, 55, 0.5); }
+    .hover\:border-platano-gold\/60:hover { border-color: rgba(212, 175, 55, 0.6); }
+    .hover\:brightness-110:hover { filter: brightness(1.1); }
+
+    /* Stato Evento Concluso / Archivio Automatico */
+    .event-concluded-btn {
+      opacity: 0.78;
+      filter: saturate(0.72);
+    }
+    .event-concluded-btn:hover {
+      opacity: 0.96;
+      filter: saturate(0.92);
+    }
+    .concluded-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 9999px;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(8, 18, 38, 0.88);
+      color: #F3D982;
+      border: 1px solid rgba(243, 217, 130, 0.55);
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .group:hover .group-hover\:scale-105 { transform: scale(1.05); }
+    .group:hover .group-hover\:scale-110 { transform: scale(1.1); }
+    .group:hover .group-hover\:translate-x-0\.5 { transform: translateX(0.125rem); }
+    .group:hover .group-hover\:translate-x-1 { transform: translateX(0.25rem); }
+    .group:hover .group-hover\:-translate-y-0\.5 { transform: translateY(-0.125rem); }
+    .group:hover .group-hover\:hat-tilt { transform: translateX(-53%) translateY(-2px) rotate(-3deg); }
+    .group:hover .group-hover\:text-white { color: #ffffff; }
+    .group:hover .group-hover\:text-platano-goldLight { color: #F3D982; }
+    .group:hover .group-hover\:decoration-platano-light { text-decoration-color: #34A853; }
+    .group:hover .group-hover\:bg-white\/80 { background-color: rgba(255, 255, 255, 0.8); }
+    .group:hover .group-hover\:ring-platano-goldLight { box-shadow: 0 0 0 1px #F3D982; }
+
+    .active\:scale-90:active { transform: scale(0.9); }
+    .active\:scale-95:active { transform: scale(0.95); }
+    .active\:scale-\[0\.98\]:active { transform: scale(0.98); }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 420px) {
+      .min-\[420px\]\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (min-width: 640px) {
+      .sm\:inline { display: inline; }
+      .sm\:inline-block { display: inline-block; }
+      .sm\:block { display: block; }
+      .sm\:flex { display: flex; }
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:flex-wrap { flex-wrap: wrap; }
+      .sm\:items-center { align-items: center; }
+      .sm\:justify-between { justify-content: space-between; }
+      .sm\:justify-end { justify-content: flex-end; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .sm\:col-span-1 { grid-column: span 1 / span 1; }
+      .sm\:w-auto { width: auto; }
+      .sm\:w-3\.5 { width: 0.875rem; }
+      .sm\:w-5 { width: 1.25rem; }
+      .sm\:w-6 { width: 1.5rem; }
+      .sm\:w-12 { width: 3rem; }
+      .sm\:w-\[54px\] { width: 54px; }
+      .sm\:h-3\.5 { height: 0.875rem; }
+      .sm\:h-5 { height: 1.25rem; }
+      .sm\:h-12 { height: 3rem; }
+      .sm\:h-\[42px\] { height: 42px; }
+      .sm\:max-h-\[40vh\] { max-height: 40vh; }
+      .sm\:-top-\[21px\] { top: -21px; }
+      .sm\:top-4 { top: 1rem; }
+      .sm\:right-4 { right: 1rem; }
+      .sm\:gap-1\.5 { gap: 0.375rem; }
+      .sm\:gap-2 { gap: 0.5rem; }
+      .sm\:gap-2\.5 { gap: 0.625rem; }
+      .sm\:gap-3 { gap: 0.75rem; }
+      .sm\:gap-3\.5 { gap: 0.875rem; }
+      .sm\:gap-4 { gap: 1rem; }
+      .sm\:mt-1 { margin-top: 0.25rem; }
+      .sm\:mt-4 { margin-top: 1rem; }
+      .sm\:mt-8 { margin-top: 2rem; }
+      .sm\:mb-7 { margin-bottom: 1.75rem; }
+      .sm\:my-5 { margin-top: 1.25rem; margin-bottom: 1.25rem; }
+      .sm\:p-2 { padding: 0.5rem; }
+      .sm\:p-3 { padding: 0.75rem; }
+      .sm\:p-3\.5 { padding: 0.875rem; }
+      .sm\:p-4 { padding: 1rem; }
+      .sm\:p-5 { padding: 1.25rem; }
+      .sm\:p-6 { padding: 1.5rem; }
+      .sm\:p-7 { padding: 1.75rem; }
+      .sm\:px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+      .sm\:px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+      .sm\:px-4 { padding-left: 1rem; padding-right: 1rem; }
+      .sm\:px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .sm\:px-7 { padding-left: 1.75rem; padding-right: 1.75rem; }
+      .sm\:px-14 { padding-left: 3.5rem; padding-right: 3.5rem; }
+      .sm\:py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+      .sm\:pt-3\.5 { padding-top: 0.875rem; }
+      .sm\:pt-4 { padding-top: 1rem; }
+      .sm\:pt-5 { padding-top: 1.25rem; }
+      .sm\:pb-4 { padding-bottom: 1rem; }
+      .sm\:pr-5 { padding-right: 1.25rem; }
+      .sm\:pr-10 { padding-right: 2.5rem; }
+      .sm\:rounded-full { border-radius: 9999px; }
+      .sm\:text-left { text-align: left; }
+      .sm\:text-\[9\.5px\] { font-size: 9.5px; }
+      .sm\:text-\[10\.5px\] { font-size: 10.5px; }
+      .sm\:text-\[11px\] { font-size: 11px; }
+      .sm\:text-xs { font-size: 0.75rem; line-height: 1rem; }
+      .sm\:text-\[13px\] { font-size: 13px; }
+      .sm\:text-\[13\.5px\] { font-size: 13.5px; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+      .sm\:text-\[15px\] { font-size: 15px; }
+      .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+      .sm\:text-\[22px\] { font-size: 22px; }
+      .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+      .sm\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+      .sm\:tracking-wide { letter-spacing: 0.025em; }
+      .sm\:tracking-\[0\.12em\] { letter-spacing: 0.12em; }
+      .sm\:tracking-\[0\.2em\] { letter-spacing: 0.2em; }
+      .sm\:tracking-\[0\.22em\] { letter-spacing: 0.22em; }
+      .sm\:tracking-\[0\.26em\] { letter-spacing: 0.26em; }
+      .sm\:space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+      .sm\:space-y-3\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.875rem; }
+      .sm\:gap-y-0 { row-gap: 0; }
+    }
+
+    @media (min-width: 768px) {
+      .md\:inline { display: inline; }
+      .md\:flex-row { flex-direction: row; }
+      .md\:text-left { text-align: left; }
+      .md\:text-\[27px\] { font-size: 27px; }
+    }
+
+    @media (min-width: 1024px) {
+      .lg\:flex-row { flex-direction: row; }
+      .lg\:items-center { align-items: center; }
+      .lg\:items-stretch { align-items: stretch; }
+      .lg\:grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+      .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .lg\:col-span-5 { grid-column: span 5 / span 5; }
+      .lg\:col-span-7 { grid-column: span 7 / span 7; }
+      .lg\:col-span-12 { grid-column: span 12 / span 12; }
+      .lg\:w-\[360px\] { width: 360px; }
+      .lg\:max-w-md { max-width: 28rem; }
+      .lg\:max-w-5xl { max-width: 64rem; }
+      .lg\:gap-4 { gap: 1rem; }
+    }
+
+    @media (min-width: 1280px) {
+      .xl\:max-w-6xl { max-width: 72rem; }
+    }
+  </style>
+
+  <style>
     /* Contenitore principale full-viewport adattivo con safe-area iOS/Android */
     .app-shell {
       min-height: 100vh;
@@ -423,6 +1076,23 @@
       0% { opacity: 0; transform: rotate(0deg) scale(0.35); }
       100% { opacity: 1; transform: rotate(45deg) scale(1); }
     }
+    @keyframes goldPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.48); }
+      50% { box-shadow: 0 0 14px 3px rgba(243, 217, 130, 0.72); }
+    }
+    @keyframes starShimmer {
+      0%, 100% { opacity: 0.85; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.16); filter: drop-shadow(0 0 5px rgba(243, 217, 130, 0.75)); }
+    }
+    @keyframes statusPing {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(52, 168, 83, 0.65); }
+      50% { box-shadow: 0 0 0 5px rgba(52, 168, 83, 0); }
+    }
+    @keyframes shimmerSweep {
+      0%, 72% { transform: translateX(-140%) skewX(-20deg); }
+      100% { transform: translateX(260%) skewX(-20deg); }
+    }
+
     .kicker-line-left {
       transform-origin: right center;
       animation: expandLine 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
@@ -430,6 +1100,16 @@
     .kicker-line-right {
       transform-origin: left center;
       animation: expandLine 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+    }
+    .festive-star {
+      animation: starShimmer 3.6s ease-in-out infinite;
+    }
+    .festive-star:last-child {
+      animation-delay: 1.8s;
+    }
+    .status-dot {
+      border-radius: 9999px;
+      animation: statusPing 2.8s ease-in-out infinite;
     }
     .divider-line-left {
       transform-origin: right center;
@@ -445,47 +1125,20 @@
     .divider-dot-right {
       animation: popDot 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both;
     }
-
-    @keyframes goldPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.45); }
-      50% { box-shadow: 0 0 14px 4px rgba(243, 217, 130, 0.72); }
-    }
     .divider-diamond {
       animation:
         spinDiamond 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both,
         goldPulse 3.2s ease-in-out 1.15s infinite;
     }
 
-    @keyframes starTwinkle {
-      0%, 100% { opacity: 0.85; transform: scale(1) rotate(0deg); }
-      50% { opacity: 1; transform: scale(1.22) rotate(12deg); }
-    }
-    .festive-star {
-      animation: starTwinkle 2.8s ease-in-out infinite;
-    }
-
-    @keyframes statusPing {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(52, 168, 83, 0.65); }
-      60% { box-shadow: 0 0 0 5px rgba(52, 168, 83, 0); }
-    }
-    .status-dot > span {
-      animation: statusPing 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-    }
-
-    @keyframes btnShimmerSweep {
-      0%, 72% { transform: translateX(-140%) skewX(-22deg); }
-      100% { transform: translateX(260%) skewX(-22deg); }
-    }
     .btn-shimmer::after {
       content: '';
       position: absolute;
       inset: 0;
-      width: 45%;
-      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.28) 50%, transparent 100%);
-      transform: translateX(-140%) skewX(-22deg);
+      width: 42%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
       pointer-events: none;
-      z-index: 1;
-      animation: btnShimmerSweep 5.5s ease-in-out 1.2s infinite;
+      animation: shimmerSweep 5.5s ease-in-out infinite;
     }
 
     .cta-btn {
@@ -741,7 +1394,7 @@
           </span>
 
           <!-- Cappello di Babbo Natale Calzato in Testa al Logo Circolare (Punta e Pompon a Sinistra) -->
-          <svg class="pointer-events-none select-none absolute -top-[18px] sm:-top-[21px] left-1/2 -translate-x-[53%] w-[46px] h-[36px] sm:w-[54px] sm:h-[42px] z-10 origin-bottom transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:-rotate-[3deg]"
+          <svg class="pointer-events-none select-none absolute -top-[18px] sm:-top-[21px] left-1/2 -translate-x-[53%] w-[46px] h-[36px] sm:w-[54px] sm:h-[42px] z-10 origin-bottom transition-transform duration-300 group-hover:hat-tilt"
                style="filter: drop-shadow(0 3px 4px rgba(0, 8, 22, 0.72));"
                viewBox="0 0 80 62" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <defs>
@@ -803,8 +1456,8 @@
         </span>
       </button>
 
-      <!-- Angolo in alto a dx: Barra Editoriale Aperta con Social Rotondi + Tasto Scrivici Rotondo -->
-      <nav aria-label="Contatti e canali social" class="inline-flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+      <!-- Angolo in alto a dx: Barra Editoriale Aperta con Social Rotondi + Archivio + Tasto Scrivici -->
+      <nav aria-label="Contatti, archivio e canali social" class="inline-flex items-center gap-1.5 sm:gap-2.5 shrink-0">
         <a href="https://www.instagram.com/prolocoscb" target="_blank" rel="noopener noreferrer"
            aria-label="Seguici su Instagram (si apre in una nuova scheda)" title="Instagram @prolocoscb"
            class="w-10 h-10 rounded-full bg-navy-dark/55 hover:bg-navy-dark/85 border border-white/20 hover:border-platano-gold/60 flex items-center justify-center text-white/90 hover:text-white active:scale-95 transition group">
@@ -821,10 +1474,19 @@
           </svg>
         </a>
 
+        <button type="button" onclick="openMainPopup('archive')"
+                aria-label="Apri archivio eventi della Pro Loco" title="Archivio Eventi"
+                class="h-10 bg-navy-dark/65 hover:bg-navy-dark/90 active:scale-95 text-white/95 hover:text-platano-goldLight border border-white/20 hover:border-platano-gold/60 px-2.5 sm:px-4 rounded-full inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-medium tracking-wide shadow-[0_8px_20px_rgba(0,0,0,0.35)] transition cursor-pointer group whitespace-nowrap">
+          <svg class="w-3.5 h-3.5 text-platano-gold shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+          </svg>
+          <span class="hidden sm:inline">Archivio</span>
+        </button>
+
         <span class="w-[1px] h-5 bg-white/25 mx-0.5 hidden sm:block" aria-hidden="true"></span>
 
         <button type="button" onclick="openMainPopup('write')"
-                class="h-10 bg-navy-dark/75 hover:bg-platano-dark/35 active:scale-95 text-white border border-platano-light/60 hover:border-platano-light px-3.5 sm:px-5 rounded-full inline-flex items-center gap-2 text-xs sm:text-[13px] font-medium tracking-wide shadow-[0_8px_20px_rgba(0,0,0,0.4)] transition cursor-pointer group whitespace-nowrap">
+                class="h-10 bg-navy-dark/75 hover:bg-platano-dark/35 active:scale-95 text-white border border-platano-light/60 hover:border-platano-light px-3 sm:px-5 rounded-full inline-flex items-center gap-2 text-xs sm:text-[13px] font-medium tracking-wide shadow-[0_8px_20px_rgba(0,0,0,0.4)] transition cursor-pointer group whitespace-nowrap">
           <span class="relative flex h-2 w-2 shrink-0 status-dot" aria-hidden="true">
             <span class="relative inline-flex rounded-full h-2 w-2 bg-platano-light"></span>
           </span>
@@ -868,7 +1530,7 @@
       <div class="flex items-center justify-center gap-2.5 my-4 sm:my-5" aria-hidden="true">
         <span class="divider-line-left h-[1px] w-12 sm:w-24 bg-gradient-to-r from-transparent via-platano-light/70 to-platano-light"></span>
         <span class="divider-dot-left w-1.5 h-1.5 rounded-full bg-festive-crimsonLight ring-1 ring-platano-gold/50 shrink-0"></span>
-        <span class="divider-diamond gold-glow-pulse w-2.5 h-2.5 bg-platano-gold shrink-0"></span>
+        <span class="divider-diamond w-2.5 h-2.5 bg-platano-gold shrink-0"></span>
         <span class="divider-dot-right w-1.5 h-1.5 rounded-full bg-festive-crimsonLight ring-1 ring-platano-gold/50 shrink-0"></span>
         <span class="divider-line-right h-[1px] w-12 sm:w-24 bg-gradient-to-l from-transparent via-platano-light/70 to-platano-light"></span>
       </div>
@@ -881,7 +1543,7 @@
       <!-- Call to Action Centrale: Ordine Cronologico — Natale in Piazza (13 Dic, Rosso) poi Capodanno 2027 (31 Dic, Oro) -->
       <div class="animate-fade-up delay-460 mt-6 sm:mt-8 flex flex-col lg:flex-row items-center lg:items-stretch justify-center gap-3 sm:gap-3.5">
         <!-- 1. Pulsante Rosso: Natale in Piazza (13 Dicembre) — Sopra su mobile / A sinistra su desktop -->
-        <button type="button" onclick="openMainPopup('event')"
+        <button id="hero-btn-natale" type="button" onclick="openMainPopup('event')"
                 class="cta-btn btn-shimmer crimson-event-btn p-1.5 pr-4 sm:p-2 sm:pr-5 rounded-2xl sm:rounded-full flex items-center justify-between gap-3 cursor-pointer group w-full max-w-[360px] lg:w-[360px] text-left">
           <!-- Blocco Data Calendario -->
           <span class="relative w-11 h-11 sm:w-12 sm:h-12 rounded-xl sm:rounded-full bg-[#081226] text-white inline-flex flex-col items-center justify-center text-center shrink-0 shadow-md border border-platano-gold/55 overflow-hidden">
@@ -892,10 +1554,13 @@
 
           <!-- Titolo & Sottotitolo Natale in Piazza -->
           <span class="flex flex-col flex-1 min-w-0">
-            <span class="text-[13.5px] sm:text-[15px] font-extrabold tracking-tight text-white leading-tight truncate">
-              Natale in Piazza
+            <span class="flex items-center gap-1.5 min-w-0">
+              <span class="text-[13.5px] sm:text-[15px] font-extrabold tracking-tight text-white leading-tight truncate">
+                Natale in Piazza
+              </span>
+              <span id="hero-badge-natale" class="hidden concluded-pill shrink-0">Concluso</span>
             </span>
-            <span class="text-[11px] sm:text-xs font-medium text-white/85 leading-tight mt-0.5 truncate">
+            <span id="hero-sub-natale" class="text-[11px] sm:text-xs font-medium text-white/85 leading-tight mt-0.5 truncate">
               Piazza S. Giovanni Paolo II • Programma
             </span>
           </span>
@@ -906,7 +1571,7 @@
         </button>
 
         <!-- 2. Pulsante Oro: Gran Cenone di Capodanno 2027 (31 Dicembre) — Sotto su mobile / A destra su desktop -->
-        <button type="button" onclick="openMainPopup('capodanno')"
+        <button id="hero-btn-capodanno" type="button" onclick="openMainPopup('capodanno')"
                 class="cta-btn btn-shimmer gold-event-btn p-1.5 pr-4 sm:p-2 sm:pr-5 rounded-2xl sm:rounded-full flex items-center justify-between gap-3 cursor-pointer group w-full max-w-[360px] lg:w-[360px] text-left">
           <!-- Blocco Data Calendario -->
           <span class="relative w-11 h-11 sm:w-12 sm:h-12 rounded-xl sm:rounded-full bg-[#081226] text-white inline-flex flex-col items-center justify-center text-center shrink-0 shadow-md border border-platano-gold/45 overflow-hidden">
@@ -917,10 +1582,13 @@
 
           <!-- Titolo & Sottotitolo Evento Capodanno -->
           <span class="flex flex-col flex-1 min-w-0">
-            <span class="text-[13.5px] sm:text-[15px] font-extrabold tracking-tight text-[#081226] leading-tight truncate">
-              Gran Cenone di Capodanno 2027
+            <span class="flex items-center gap-1.5 min-w-0">
+              <span class="text-[13.5px] sm:text-[15px] font-extrabold tracking-tight text-[#081226] leading-tight truncate">
+                Gran Cenone di Capodanno 2027
+              </span>
+              <span id="hero-badge-capodanno" class="hidden concluded-pill shrink-0">Concluso</span>
             </span>
-            <span class="text-[11px] sm:text-xs font-semibold text-[#081226]/80 leading-tight mt-0.5 truncate">
+            <span id="hero-sub-capodanno" class="text-[11px] sm:text-xs font-semibold text-[#081226]/80 leading-tight mt-0.5 truncate">
               Palestra Comunale • Menù &amp; Info
             </span>
           </span>
@@ -977,7 +1645,7 @@
   <!-- Regione Live per Screen Reader -->
   <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
-  <!-- Modale Unificato "Natale in Piazza" / "Capodanno 2027" / "Allergeni" / "Chi Siamo" / "Organi Sociali" / "Scrivici" -->
+  <!-- Modale Unificato "Natale in Piazza" / "Capodanno 2027" / "Allergeni" / "Chi Siamo" / "Organi Sociali" / "Archivio" / "Scrivici" -->
   <div id="main-popup" class="apple-backdrop fixed inset-0 z-50 flex items-start sm:items-center justify-center p-2.5 sm:p-4" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="view-capodanno-title">
     <div id="main-popup-card" tabindex="-1" class="apple-popup-card rounded-2xl max-w-lg w-full flex flex-col overflow-hidden relative text-white my-auto text-left">
       <button type="button" onclick="closeMainPopup()" class="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 text-white/90 hover:text-white bg-black/50 hover:bg-black/70 p-2 rounded-full active:scale-90 transition cursor-pointer" aria-label="Chiudi finestra">
@@ -1007,6 +1675,9 @@
               <div class="flex items-center justify-center gap-1.5 sm:gap-2 flex-wrap">
                 <span class="inline-flex items-center justify-center gap-1 text-[10px] sm:text-[11px] uppercase tracking-[0.05em] sm:tracking-[0.12em] font-bold px-2.5 py-1 rounded-full bg-platano-gold/20 text-platano-goldLight border border-platano-gold/45 whitespace-nowrap">
                   31 Dic 2026 • Ore 20:00
+                </span>
+                <span id="modal-status-capodanno" class="hidden inline-flex items-center justify-center gap-1 text-[10px] uppercase tracking-[0.1em] font-bold px-2.5 py-1 rounded-full bg-white/15 text-platano-goldLight border border-platano-gold/50 whitespace-nowrap">
+                  ✓ Evento Concluso • Archivio
                 </span>
 
                 <a href="https://www.google.com/maps/search/?api=1&query=Via+Gradi%2C+27010+Santa+Cristina+e+Bissone+PV"
@@ -1038,13 +1709,13 @@
             </div>
           </div>
 
-          <!-- Corpo Scheda Capodanno 2027 -->
-          <div class="p-4 sm:p-5 flex flex-col">
+          <!-- Corpo Scheda Capodanno 2027 (Senza doppio scroll su smartphone: scorre direttamente il foglio esterno) -->
+          <div class="p-3.5 sm:p-5 flex flex-col">
             <div id="capodanno-scroll-area" class="popup-stagger popup-stagger-2 max-h-none overflow-visible grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-3.5 items-stretch">
               <!-- COLONNA SINISTRA (lg: 7 col): MENÙ DELLA SERATA -->
               <section aria-labelledby="capodanno-menu-heading" class="lg:col-span-7 flex flex-col justify-between rounded-xl bg-white/[0.045] border border-platano-gold/30 p-3 sm:p-4 space-y-2.5 sm:space-y-3">
                 <div class="space-y-2.5 sm:space-y-3">
-                  <div class="flex items-start sm:items-center justify-between gap-2">
+                  <div class="flex items-start justify-between gap-2">
                     <div class="flex items-start gap-2 min-w-0">
                       <span class="w-6 h-6 rounded-lg bg-platano-gold/20 border border-platano-gold/40 flex items-center justify-center text-platano-gold shrink-0 mt-0.5">
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
@@ -1058,15 +1729,15 @@
                         <span class="block text-[10.5px] sm:text-[11px] text-white/80 leading-snug mt-0.5">Acqua, 1 bottiglia di vino ogni 2 persone, caffè e brindisi inclusi</span>
                       </div>
                     </div>
-                    <div class="flex items-center justify-end gap-2 shrink-0">
+                    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
                       <button type="button" onclick="morphPopupView('allergens')"
-                              class="hidden cta-btn items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-gradient-to-r from-amber-500/30 via-platano-gold/35 to-emerald-500/30 hover:from-amber-500/50 hover:to-emerald-500/45 border border-platano-gold/80 text-platano-goldLight hover:text-white text-[10.5px] sm:text-[11px] font-bold tracking-wide shadow-[0_4px_14px_rgba(212,175,55,0.32)] cursor-pointer whitespace-nowrap group">
+                              class="cta-btn inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-gradient-to-r from-amber-500/30 via-platano-gold/35 to-emerald-500/30 hover:from-amber-500/50 hover:to-emerald-500/45 border border-platano-gold/80 text-platano-goldLight hover:text-white text-[10.5px] sm:text-[11px] font-bold tracking-wide shadow-[0_4px_14px_rgba(212,175,55,0.32)] cursor-pointer whitespace-nowrap group">
                         <span aria-hidden="true">✦</span>
                         <span>Allergeni AI</span>
                       </button>
-                      <div class="flex items-baseline gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#F5DF8D] via-[#DFB948] to-[#C69628] text-[#081226] border border-[#FFF6CC]/80 shadow-[0_6px_18px_rgba(212,175,55,0.38)] shrink-0 whitespace-nowrap">
-                        <span class="font-sans text-[11px] sm:text-xs uppercase tracking-wider font-extrabold text-[#081226]">Adulti</span>
-                        <span class="font-sans text-base sm:text-lg font-extrabold text-[#081226] leading-none">€ 45</span>
+                      <div class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#FFF0B3] via-[#F3D266] to-[#D9A72E] border border-white/80 shadow-[0_6px_18px_rgba(212,175,55,0.42)] shrink-0 whitespace-nowrap">
+                        <span class="text-[10.5px] sm:text-[11px] uppercase tracking-wider text-[#081226] font-extrabold leading-none">Adulti</span>
+                        <span class="font-sans text-[15px] sm:text-base font-extrabold text-[#081226] tracking-tight leading-none">€ 45</span>
                       </div>
                     </div>
                   </div>
@@ -1087,7 +1758,7 @@
                       <span class="block text-[10.5px] sm:text-[11px] uppercase tracking-wider text-platano-goldLight font-semibold mb-1.5">Primi Piatti</span>
                       <ul class="text-white/95 space-y-1 leading-snug text-[11.5px] sm:text-xs">
                         <li>• Lasagne al ragù</li>
-                        <li>• Risotto con limone e rosmarino</li>
+                        <li>• Risotto con pasta di salame</li>
                       </ul>
                     </div>
 
@@ -1103,7 +1774,7 @@
                     <div class="event-card-stagger event-card-d4 rounded-lg bg-navy-dark/70 border border-white/15 p-2.5 sm:p-3">
                       <span class="block text-[10.5px] sm:text-[11px] uppercase tracking-wider text-platano-goldLight font-semibold mb-1.5">Dolce, Bevande &amp; Brindisi</span>
                       <ul class="text-white/95 space-y-1 leading-snug text-[11.5px] sm:text-xs">
-                        <li>• Dolce della tradizione e 1 caffè</li>
+                        <li>• Pandoro, panettone e 1 caffè</li>
                         <li>• Mandarini e frutta secca</li>
                         <li>• Acqua e brindisi inclusi</li>
                         <li>• 1 bottiglia di vino ogni 2 persone</li>
@@ -1116,9 +1787,9 @@
                 <div class="event-card-stagger event-card-d5 rounded-lg bg-white/[0.06] border border-white/15 p-2.5 sm:p-3 flex items-center justify-between gap-2.5 text-xs">
                   <div class="min-w-0">
                     <span class="block text-[10.5px] sm:text-[11px] uppercase tracking-wider text-platano-goldLight font-semibold">Menù Bambini (fino a 12 anni)</span>
-                    <span class="text-white/95 font-medium text-[11.5px] sm:text-xs leading-snug block mt-0.5">Lasagne al ragù, risotto al limone e rosmarino, cotoletta di pollo con patate e dolce della tradizione. <span class="text-emerald-300 font-semibold">Acqua e bibite analcoliche incluse.</span></span>
+                    <span class="text-white/95 font-medium text-[11.5px] sm:text-xs leading-snug block mt-0.5">Lasagne al ragù, risotto con pasta di salame, cotoletta di pollo con patate, pandoro e panettone. <span class="text-emerald-300 font-semibold">Acqua e bibite analcoliche incluse.</span></span>
                   </div>
-                  <span class="font-sans text-[15px] sm:text-base font-extrabold text-white px-3 sm:px-3.5 py-1.5 rounded-full bg-white/15 border border-white/30 shrink-0 leading-none tracking-tight whitespace-nowrap">
+                  <span class="font-sans text-[15px] sm:text-base font-extrabold text-white px-3 sm:px-3.5 py-1.5 rounded-full bg-white/15 border border-white/30 shrink-0 leading-none whitespace-nowrap">
                     € 20
                   </span>
                 </div>
@@ -1221,46 +1892,44 @@
                     </span>
                     <div class="min-w-0 flex-1">
                       <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
-                        <span class="text-[11px] uppercase tracking-wider text-emerald-300 font-bold leading-tight whitespace-nowrap">Prenotazioni &amp; Saldo Quota</span>
-                        <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-platano-gold/25 border border-platano-gold/55 text-platano-goldLight text-[10.5px] font-bold leading-none whitespace-nowrap">
+                        <span id="capodanno-booking-heading" class="text-[11px] uppercase tracking-wider text-emerald-300 font-bold leading-tight whitespace-nowrap">Prenotazioni &amp; Saldo Quota</span>
+                        <span id="capodanno-capacity-pill" class="inline-flex items-center px-2 py-0.5 rounded-full bg-platano-gold/25 border border-platano-gold/55 text-platano-goldLight text-[10.5px] font-bold leading-none whitespace-nowrap">
                           Max 170 posti
                         </span>
                       </div>
-                      <span class="block text-[11px] text-white/95 leading-snug">
-                        Entro il <strong class="text-platano-goldLight font-semibold">28 dicembre ore 12:30</strong> presso:
+                      <span id="capodanno-booking-sub" class="block text-[11px] text-white/95 leading-snug">
+                        Entro il <strong class="text-platano-goldLight font-semibold">28 dicembre ore 12:30</strong> presso (tocca per mappa):
                       </span>
                     </div>
                   </div>
 
-                  <!-- Punti vendita + Contatti telefonici su riga bilanciata -->
+                  <!-- Punti vendita con Google Maps + Contatti WhatsApp precompilati -->
                   <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 flex-1">
-                    <a href="https://www.google.com/maps/search/?api=1&query=Alimentari+Casella+Santa+Cristina+e+Bissone+PV"
+                    <a href="https://www.google.com/maps/search/?api=1&query=Alimentari+Casella%2C+27010+Santa+Cristina+e+Bissone+PV"
                        target="_blank" rel="noopener noreferrer"
+                       aria-label="Alimentari Casella a Santa Cristina e Bissone — Apri su Google Maps"
                        title="Apri Alimentari Casella su Google Maps"
-                       class="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-navy-dark/85 hover:bg-platano-light/15 border border-platano-light/30 hover:border-platano-light/60 text-white hover:text-emerald-200 text-[11px] sm:text-xs font-semibold transition text-center leading-tight group">
-                      <span class="w-1.5 h-1.5 rounded-full bg-platano-light shrink-0" aria-hidden="true"></span>
-                      <span>Alimentari Casella</span>
-                      <span class="text-[9px] uppercase tracking-wider text-platano-goldLight font-bold inline-flex items-center gap-0.5 shrink-0">
-                        Maps
-                        <svg class="w-2.5 h-2.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
-                          <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
-                        </svg>
-                      </span>
+                       class="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-navy-dark/85 hover:bg-platano-light/20 border border-platano-light/35 hover:border-platano-light text-white text-[11px] sm:text-xs font-semibold text-center leading-tight transition group">
+                      <svg class="w-3.5 h-3.5 text-platano-light shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                      </svg>
+                      <span class="truncate">Alimentari Casella</span>
+                      <span class="text-[9px] uppercase tracking-wider text-platano-goldLight font-bold shrink-0">↗</span>
                     </a>
-                    <a href="https://www.google.com/maps/search/?api=1&query=Il+Punto+Santa+Cristina+e+Bissone+PV"
+                    <a href="https://www.google.com/maps/search/?api=1&query=Il+Punto%2C+27010+Santa+Cristina+e+Bissone+PV"
                        target="_blank" rel="noopener noreferrer"
+                       aria-label="Il Punto a Santa Cristina e Bissone — Apri su Google Maps"
                        title="Apri Il Punto su Google Maps"
-                       class="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-navy-dark/85 hover:bg-platano-light/15 border border-platano-light/30 hover:border-platano-light/60 text-white hover:text-emerald-200 text-[11px] sm:text-xs font-semibold transition text-center leading-tight group">
-                      <span class="w-1.5 h-1.5 rounded-full bg-platano-light shrink-0" aria-hidden="true"></span>
-                      <span>Il Punto</span>
-                      <span class="text-[9px] uppercase tracking-wider text-platano-goldLight font-bold inline-flex items-center gap-0.5 shrink-0">
-                        Maps
-                        <svg class="w-2.5 h-2.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
-                          <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
-                        </svg>
-                      </span>
+                       class="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-navy-dark/85 hover:bg-platano-light/20 border border-platano-light/35 hover:border-platano-light text-white text-[11px] sm:text-xs font-semibold text-center leading-tight transition group">
+                      <svg class="w-3.5 h-3.5 text-platano-light shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                      </svg>
+                      <span class="truncate">Il Punto</span>
+                      <span class="text-[9px] uppercase tracking-wider text-platano-goldLight font-bold shrink-0">↗</span>
                     </a>
-                    <a href="https://wa.me/393383633147?text=Ciao%20Donovan%2C%20vorrei%20informazioni%20per%20il%20Gran%20Cenone%20di%20Capodanno%202027%20della%20Pro%20Loco." target="_blank" rel="noopener noreferrer"
+                    <a href="https://wa.me/393383633147?text=Ciao%20Donovan%2C%20vorrei%20informazioni%20per%20prenotare%20al%20Gran%20Cenone%20di%20Capodanno%202027%20della%20Pro%20Loco." target="_blank" rel="noopener noreferrer"
                        aria-label="Scrivi su WhatsApp a Donovan per informazioni sul Gran Cenone: 338 363 3147"
                        class="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-navy-dark/85 hover:bg-[#25D366]/15 border border-[#25D366]/45 text-white hover:text-emerald-200 text-[11px] transition text-center leading-tight whitespace-nowrap group">
                       <svg class="w-3.5 h-3.5 text-[#25D366] shrink-0 transition-transform duration-200 group-hover:scale-110" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -1268,7 +1937,7 @@
                       </svg>
                       <span><strong class="font-extrabold text-platano-goldLight tracking-wide">Donovan</strong> <span class="font-medium text-white/95">338 363 3147</span></span>
                     </a>
-                    <a href="https://wa.me/393475766456?text=Ciao%20Pieralba%2C%20vorrei%20informazioni%20per%20il%20Gran%20Cenone%20di%20Capodanno%202027%20della%20Pro%20Loco." target="_blank" rel="noopener noreferrer"
+                    <a href="https://wa.me/393475766456?text=Ciao%20Pieralba%2C%20vorrei%20informazioni%20per%20prenotare%20al%20Gran%20Cenone%20di%20Capodanno%202027%20della%20Pro%20Loco." target="_blank" rel="noopener noreferrer"
                        aria-label="Scrivi su WhatsApp a Pieralba per informazioni sul Gran Cenone: 347 576 6456"
                        class="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-navy-dark/85 hover:bg-[#25D366]/15 border border-[#25D366]/45 text-white hover:text-emerald-200 text-[11px] transition text-center leading-tight whitespace-nowrap group">
                       <svg class="w-3.5 h-3.5 text-[#25D366] shrink-0 transition-transform duration-200 group-hover:scale-110" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -1285,7 +1954,7 @@
                     Eventuali allergie o intolleranze alimentari vanno segnalate al momento della prenotazione (Reg. UE 1169/2011).
                   </p>
                   <button type="button" onclick="morphPopupView('allergens')"
-                          class="hidden cta-btn self-start sm:self-auto items-center gap-1.5 px-3 py-1 rounded-full bg-platano-gold/20 hover:bg-platano-gold/35 border border-platano-gold/65 text-platano-goldLight hover:text-white text-[10.5px] sm:text-[11px] font-bold tracking-wide transition cursor-pointer whitespace-nowrap shrink-0">
+                          class="cta-btn self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-platano-gold/20 hover:bg-platano-gold/35 border border-platano-gold/65 text-platano-goldLight hover:text-white text-[10.5px] sm:text-[11px] font-bold tracking-wide transition cursor-pointer whitespace-nowrap shrink-0">
                     <span aria-hidden="true">✦</span>
                     <span>Allergeni &amp; Assistente AI</span>
                   </button>
@@ -1311,7 +1980,7 @@
                   <span>Chiedi info</span>
                 </button>
                 <button type="button" onclick="morphPopupView('event')"
-                        class="col-span-2 sm:col-span-1 cta-btn bg-festive-crimson/35 hover:bg-festive-crimson/55 border border-festive-crimsonLight/50 text-platano-goldLight hover:text-white font-medium text-xs px-3 py-2.5 rounded-full inline-flex items-center justify-center gap-1.5 transition cursor-pointer whitespace-nowrap">
+                        class="col-span-2 sm:col-span-1 cta-btn bg-festive-crimson/35 hover:bg-festive-crimson/55 border border-platano-gold/45 text-platano-goldLight hover:text-white font-medium text-xs px-3.5 py-2.5 rounded-full inline-flex items-center justify-center gap-1.5 transition cursor-pointer whitespace-nowrap">
                   <span>← Natale 13 Dic</span>
                 </button>
               </div>
@@ -1369,40 +2038,58 @@
           <!-- Elenco Scorrevole Portate Analizzate -->
           <div id="allergens-scroll-area" class="popup-stagger popup-stagger-3 scroll-fade-container max-h-[34vh] sm:max-h-[40vh] overflow-y-auto custom-scroll pr-1 pb-2 space-y-2"></div>
 
-          <!-- Footer Guida Allergeni -->
-          <div class="popup-stagger popup-stagger-4 shrink-0 mt-3 pt-3 border-t border-white/15 flex flex-col gap-2.5">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <p class="text-[10.5px] text-white/75 leading-snug">
-                Indicazioni orientative: comunica eventuali allergie o intolleranze al direttivo prima della serata.
-              </p>
+          <!-- Footer Guida Allergeni con WhatsApp Dedicato + Email Direttivo -->
+          <div class="popup-stagger popup-stagger-4 shrink-0 mt-3 pt-3 border-t border-white/15 space-y-2.5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl bg-[#25D366]/[0.08] border border-[#25D366]/35 px-3 py-2">
+              <div class="min-w-0">
+                <span class="block text-[10.5px] uppercase tracking-wider text-[#25D366] font-bold">Segnalazione rapida su WhatsApp</span>
+                <span class="block text-[11px] text-white/85 leading-snug">Invia subito la tua intolleranza/allergia al direttivo:</span>
+              </div>
               <div class="grid grid-cols-2 sm:flex items-center gap-1.5 shrink-0">
-                <a id="allergen-wa-donovan" href="https://wa.me/393383633147?text=Ciao%20Donovan%2C%20vorrei%20segnalare%20un%27allergia%2Fintolleranza%20alimentare%20per%20il%20Gran%20Cenone%20di%20Capodanno%202027."
+                <a id="wa-allergen-donovan"
+                   href="https://wa.me/393383633147?text=Ciao%20Donovan%2C%20vorrei%20segnalare%20un%27allergia%2Fintolleranza%20alimentare%20per%20il%20Gran%20Cenone%20di%20Capodanno%202027."
                    target="_blank" rel="noopener noreferrer"
-                   class="cta-btn inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-full bg-navy-dark/90 hover:bg-[#25D366]/20 border border-[#25D366]/50 text-white hover:text-emerald-200 text-[10.5px] font-semibold transition whitespace-nowrap">
-                  <svg class="w-3 h-3 text-[#25D366] shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                   aria-label="Segnala allergie su WhatsApp a Donovan"
+                   class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-full bg-navy-dark/90 hover:bg-[#25D366]/20 border border-[#25D366]/55 text-white text-[11px] transition whitespace-nowrap">
+                  <svg class="w-3.5 h-3.5 text-[#25D366] shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.458 3.475 1.331 4.988L2 22l5.188-1.359a9.927 9.927 0 004.843 1.234h.004c5.515 0 9.969-4.453 9.969-9.969A9.936 9.936 0 0019.08 4.92 9.914 9.914 0 0012.031 2zm5.822 14.234c-.246.691-1.43 1.32-1.977 1.402-.504.075-1.141.106-1.84-.116-.426-.135-.973-.316-1.672-.618-2.941-1.27-4.863-4.23-5.012-4.426-.145-.195-1.195-1.59-1.195-3.035 0-1.445.758-2.156 1.027-2.449.27-.293.586-.367.781-.367.195 0 .391.002.562.01.18.009.422-.068.66.504.246.586.832 2.027.906 2.176.074.148.121.32.023.516-.098.195-.148.32-.293.492-.148.172-.309.383-.441.516-.148.148-.301.309-.129.602.172.293.766 1.262 1.645 2.043 1.129 1.008 2.082 1.32 2.375 1.469.293.148.465.125.637-.074.172-.195.734-.855.93-1.148.195-.293.391-.246.66-.148.27.098 1.711.809 2.004.953.293.148.488.223.562.344.074.125.074.711-.172 1.402z"/>
                   </svg>
-                  <span>WA <strong class="text-platano-goldLight">Donovan</strong></span>
+                  <span>WA <strong class="font-extrabold text-platano-goldLight">Donovan</strong></span>
                 </a>
-                <a id="allergen-wa-pieralba" href="https://wa.me/393475766456?text=Ciao%20Pieralba%2C%20vorrei%20segnalare%20un%27allergia%2Fintolleranza%20alimentare%20per%20il%20Gran%20Cenone%20di%20Capodanno%202027."
+                <a id="wa-allergen-pieralba"
+                   href="https://wa.me/393475766456?text=Ciao%20Pieralba%2C%20vorrei%20segnalare%20un%27allergia%2Fintolleranza%20alimentare%20per%20il%20Gran%20Cenone%20di%20Capodanno%202027."
                    target="_blank" rel="noopener noreferrer"
-                   class="cta-btn inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-full bg-navy-dark/90 hover:bg-[#25D366]/20 border border-[#25D366]/50 text-white hover:text-emerald-200 text-[10.5px] font-semibold transition whitespace-nowrap">
-                  <svg class="w-3 h-3 text-[#25D366] shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                   aria-label="Segnala allergie su WhatsApp a Pieralba"
+                   class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-full bg-navy-dark/90 hover:bg-[#25D366]/20 border border-[#25D366]/55 text-white text-[11px] transition whitespace-nowrap">
+                  <svg class="w-3.5 h-3.5 text-[#25D366] shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.458 3.475 1.331 4.988L2 22l5.188-1.359a9.927 9.927 0 004.843 1.234h.004c5.515 0 9.969-4.453 9.969-9.969A9.936 9.936 0 0019.08 4.92 9.914 9.914 0 0012.031 2zm5.822 14.234c-.246.691-1.43 1.32-1.977 1.402-.504.075-1.141.106-1.84-.116-.426-.135-.973-.316-1.672-.618-2.941-1.27-4.863-4.23-5.012-4.426-.145-.195-1.195-1.59-1.195-3.035 0-1.445.758-2.156 1.027-2.449.27-.293.586-.367.781-.367.195 0 .391.002.562.01.18.009.422-.068.66.504.246.586.832 2.027.906 2.176.074.148.121.32.023.516-.098.195-.148.32-.293.492-.148.172-.309.383-.441.516-.148.148-.301.309-.129.602.172.293.766 1.262 1.645 2.043 1.129 1.008 2.082 1.32 2.375 1.469.293.148.465.125.637-.074.172-.195.734-.855.93-1.148.195-.293.391-.246.66-.148.27.098 1.711.809 2.004.953.293.148.488.223.562.344.074.125.074.711-.172 1.402z"/>
                   </svg>
-                  <span>WA <strong class="text-platano-goldLight">Pieralba</strong></span>
+                  <span>WA <strong class="font-extrabold text-platano-goldLight">Pieralba</strong></span>
                 </a>
               </div>
             </div>
-            <div class="grid grid-cols-2 sm:flex sm:justify-end items-center gap-2 w-full">
-              <button type="button" onclick="morphPopupView('write', 'Segnalazione allergie / intolleranze Capodanno 2027', 'allergens')"
-                      class="cta-btn bg-white/10 hover:bg-white/20 border border-white/20 text-white font-medium text-xs px-3.5 py-2 rounded-full inline-flex items-center justify-center transition cursor-pointer whitespace-nowrap">
-                Scrivi email
-              </button>
-              <button type="button" onclick="morphPopupView('capodanno')"
-                      class="cta-btn gold-event-btn font-bold text-xs px-4 py-2 rounded-full inline-flex items-center justify-center transition cursor-pointer whitespace-nowrap">
-                Torna al Menù
-              </button>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <p class="text-[10.5px] text-white/75 leading-snug">
+                Indicazioni orientative: segnalare sempre allergie o contaminazioni al momento della prenotazione.
+              </p>
+              <div class="grid grid-cols-2 sm:flex items-center gap-2 shrink-0 w-full sm:w-auto">
+                <button type="button" onclick="shareAllergeniCapodanno()"
+                        class="cta-btn bg-white/10 hover:bg-white/20 border border-white/20 text-white font-medium text-xs px-3 py-2 rounded-full inline-flex items-center justify-center gap-1.5 transition cursor-pointer whitespace-nowrap">
+                  <svg class="w-3.5 h-3.5 text-platano-light shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+                  </svg>
+                  <span id="share-allergeni-label">Condividi</span>
+                </button>
+                <button type="button" onclick="morphPopupView('write', 'Segnalazione allergie / intolleranze Capodanno 2027', 'allergens')"
+                        class="cta-btn bg-white/10 hover:bg-white/20 border border-white/20 text-white font-medium text-xs px-3.5 py-2 rounded-full inline-flex items-center justify-center transition cursor-pointer whitespace-nowrap">
+                  Scrivi via Email
+                </button>
+                <button type="button" onclick="morphPopupView('capodanno')"
+                        class="col-span-2 sm:col-span-1 cta-btn gold-event-btn font-bold text-xs px-4 py-2 rounded-full inline-flex items-center justify-center transition cursor-pointer whitespace-nowrap">
+                  Torna al Menù
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -1427,6 +2114,9 @@
               <div class="flex items-center justify-center gap-1.5 sm:gap-2 flex-wrap">
                 <span class="inline-flex items-center justify-center gap-1 text-[10px] sm:text-[11px] uppercase tracking-[0.05em] sm:tracking-[0.12em] font-bold px-2.5 py-1 rounded-full bg-festive-crimsonLight/30 text-platano-goldLight border border-platano-gold/45 whitespace-nowrap">
                   Dom 13 Dic 2026 • 15:00 – 17:00
+                </span>
+                <span id="modal-status-natale" class="hidden inline-flex items-center justify-center gap-1 text-[10px] uppercase tracking-[0.1em] font-bold px-2.5 py-1 rounded-full bg-white/15 text-platano-goldLight border border-platano-gold/50 whitespace-nowrap">
+                  ✓ Evento Concluso • Archivio
                 </span>
 
                 <a href="https://www.google.com/maps/search/?api=1&query=Piazza+San+Giovanni+Paolo+II%2C+27010+Santa+Cristina+e+Bissone+PV"
@@ -1458,8 +2148,8 @@
             </div>
           </div>
 
-          <!-- Corpo Scheda Natale in Piazza -->
-          <div class="p-4 sm:p-6 flex flex-col">
+          <!-- Corpo Scheda Natale in Piazza (Senza doppio scroll su smartphone) -->
+          <div class="p-3.5 sm:p-6 flex flex-col">
             <div id="event-scroll-area" class="popup-stagger popup-stagger-2 max-h-none overflow-visible grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 items-stretch">
               <!-- COLONNA SINISTRA (lg: 7 col): PROGRAMMA IN PIAZZA & LABORATORIO CREATIVO -->
               <section aria-labelledby="natale-programma-heading" class="lg:col-span-7 flex flex-col justify-between rounded-xl bg-white/[0.045] border border-platano-gold/30 p-3 sm:p-4 space-y-2.5 sm:space-y-3">
@@ -1605,7 +2295,7 @@
                 <div class="rounded-xl bg-platano-light/[0.11] border border-platano-light/40 p-3 sm:p-3.5 space-y-2 text-xs">
                   <div class="flex items-center justify-between gap-1.5">
                     <span class="text-[11px] uppercase tracking-wider text-emerald-300 font-bold leading-tight">Iscrizioni Concorsi</span>
-                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-festive-crimsonLight/35 border border-festive-crimsonLight/60 text-white text-[10px] font-bold leading-none whitespace-nowrap">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-festive-crimsonLight/35 border border-festive-crimsonLight/60 text-white text-[10] font-bold leading-none whitespace-nowrap">
                       Entro 30 Novembre
                     </span>
                   </div>
@@ -1647,7 +2337,7 @@
                   <span>Chiedi info</span>
                 </button>
                 <button type="button" onclick="morphPopupView('capodanno')"
-                        class="col-span-2 sm:col-span-1 cta-btn bg-platano-gold/20 hover:bg-platano-gold/35 border border-platano-gold/55 text-platano-goldLight hover:text-white font-medium text-xs px-3 py-2.5 rounded-full inline-flex items-center justify-center gap-1.5 transition cursor-pointer whitespace-nowrap">
+                        class="col-span-2 sm:col-span-1 cta-btn bg-platano-gold/20 hover:bg-platano-gold/35 border border-platano-gold/55 text-platano-goldLight hover:text-white font-medium text-xs px-3.5 py-2.5 rounded-full inline-flex items-center justify-center gap-1.5 transition cursor-pointer whitespace-nowrap">
                   <span>Capodanno 2027 →</span>
                 </button>
               </div>
@@ -1919,6 +2609,65 @@
           </div>
         </div>
 
+        <!-- Vista 2B: Archivio Eventi Pro Loco -->
+        <div id="view-archive" aria-hidden="true" class="modal-view-panel hidden flex flex-col p-4 sm:p-7">
+          <div class="popup-stagger popup-stagger-1 shrink-0 pr-10">
+            <span class="block text-[11px] uppercase tracking-[0.22em] text-platano-goldLight font-semibold">Memoria &amp; Territorio</span>
+            <h2 id="view-archive-title" class="font-serif text-2xl sm:text-3xl font-semibold mt-1 mb-1 text-white">Archivio Eventi</h2>
+            <p class="text-xs text-white/85 font-light leading-relaxed mb-3.5">
+              Tutte le iniziative organizzate dalla Pro Loco di Santa Cristina e Bissone. Tocca una scheda per rivedere programma e dettagli.
+            </p>
+          </div>
+
+          <div id="archive-scroll-area" class="popup-stagger popup-stagger-2 scroll-fade-container flex-1 min-h-0 max-h-[48vh] overflow-y-auto custom-scroll pr-1 pb-2 space-y-2.5 text-xs">
+            <!-- Scheda Evento 1: Gran Cenone di Capodanno 2027 -->
+            <div class="rounded-xl bg-white/[0.045] border border-platano-gold/35 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="min-w-0 space-y-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-[10.5px] uppercase tracking-wider text-platano-goldLight font-bold">31 Dicembre 2026</span>
+                  <span id="archive-status-capodanno" class="px-2 py-0.5 rounded-full bg-platano-gold/20 border border-platano-gold/45 text-platano-goldLight text-[9.5px] font-bold uppercase tracking-wider leading-none">In programma</span>
+                </div>
+                <h3 class="font-serif text-lg font-semibold text-white leading-tight">Gran Cenone di Capodanno 2027</h3>
+                <p class="text-[11px] text-white/80 leading-snug">Palestra Comunale • Menù fisso, musica e balli anni ’70–oggi, Grande Tombola e brindisi di mezzanotte.</p>
+              </div>
+              <button type="button" onclick="morphPopupView('capodanno')"
+                      class="cta-btn self-start sm:self-center gold-event-btn font-bold text-[11px] px-4 py-2 rounded-full inline-flex items-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap">
+                <span>Apri scheda</span>
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- Scheda Evento 2: Natale in Piazza 2026 -->
+            <div class="rounded-xl bg-white/[0.045] border border-festive-crimsonLight/45 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="min-w-0 space-y-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-[10.5px] uppercase tracking-wider text-emerald-300 font-bold">13 Dicembre 2026</span>
+                  <span id="archive-status-natale" class="px-2 py-0.5 rounded-full bg-festive-crimsonLight/30 border border-festive-crimsonLight/55 text-platano-goldLight text-[9.5px] font-bold uppercase tracking-wider leading-none">In programma</span>
+                </div>
+                <h3 class="font-serif text-lg font-semibold text-white leading-tight">Natale in Piazza — Aspettando Natale</h3>
+                <p class="text-[11px] text-white/80 leading-snug">Piazza San Giovanni Paolo II • Laboratorio creativo, Babbo Natale, truccabimbi, merenda calda e Concorsi di Natale.</p>
+              </div>
+              <button type="button" onclick="morphPopupView('event')"
+                      class="cta-btn self-start sm:self-center crimson-event-btn font-bold text-[11px] px-4 py-2 rounded-full inline-flex items-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap">
+                <span>Apri scheda</span>
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="popup-stagger popup-stagger-3 shrink-0 mt-4 pt-3.5 border-t border-white/15 flex items-center justify-between gap-3">
+            <span class="text-[11px] text-white/75">Stagione 2026 / 2027</span>
+            <button type="button" onclick="closeMainPopup()"
+                    class="cta-btn bg-white/15 hover:bg-white/25 text-white font-medium text-xs px-5 py-2.5 rounded-full transition cursor-pointer">
+              Chiudi
+            </button>
+          </div>
+        </div>
+
         <!-- Vista 3: Modulo Contatti "Parla con il Direttivo" -->
         <div id="view-write" aria-hidden="true" class="modal-view-panel hidden flex flex-col p-4 sm:p-7">
           <div class="popup-stagger popup-stagger-1 shrink-0">
@@ -2030,8 +2779,8 @@
           <strong>Pro Loco di Santa Cristina e Bissone</strong> (Associazione non riconosciuta), con sede legale in Via Vittorio Veneto 5, 27010 Santa Cristina e Bissone (PV) — C.F. 90010240183 — P.IVA 03048290187 — Email: <span id="privacy-email-slot-1" class="text-emerald-300 font-medium"></span> — PEC: <span id="privacy-pec-slot-1" class="text-white font-medium"></span>.
         </p>
         <p>
-          <strong class="font-semibold text-white">2. Tipologia di dati, hosting, cookie, font e CDN:</strong><br />
-          Questo sito <strong>non installa cookie</strong> di alcun tipo (né tecnici, né analitici, né di profilazione) e non utilizza Google Fonts: i caratteri tipografici sono erogati tramite <em>Bunny Fonts</em> (infrastruttura europea conforme al GDPR senza tracciamento degli indirizzi IP). Il portale statico è ospitato sull’infrastruttura <em>GitHub Pages</em> fornita da <strong>GitHub Inc. (Microsoft Corporation)</strong>, i cui server possono registrare tecnicamente nei log di sicurezza l’indirizzo IP e i metadati della richiesta HTTP per garantire continuità e protezione del servizio (legittimo interesse, art. 6, par. 1, lett. f GDPR). Per il caricamento tecnico dei fogli di stile il sito utilizza la rete CDN di <em>Tailwind CSS</em> (Tailwind CDN), esclusivamente per l’erogazione delle risorse grafiche statiche. Attraverso il modulo <em>“Scrivici”</em> vengono raccolti esclusivamente i dati volontariamente inseriti dall’utente (nome e cognome, indirizzo email, motivo del contatto e messaggio) al solo fine di rispondere alle richieste, valutare proposte o gestire la disponibilità dei volontari.
+          <strong class="font-semibold text-white">2. Tipologia di dati, hosting, cookie e font:</strong><br />
+          Questo sito <strong>non installa cookie</strong> di alcun tipo (né tecnici, né analitici, né di profilazione), non utilizza CDN JavaScript esterne per il layout e non utilizza Google Fonts: i caratteri tipografici sono erogati tramite <em>Bunny Fonts</em> (infrastruttura europea conforme al GDPR senza tracciamento degli indirizzi IP). Il portale statico è ospitato sull’infrastruttura <em>GitHub Pages</em> fornita da <strong>GitHub Inc. (Microsoft Corporation)</strong>, i cui server possono registrare tecnicamente nei log di sicurezza l’indirizzo IP e i metadati della richiesta HTTP per garantire continuità e protezione del servizio (legittimo interesse, art. 6, par. 1, lett. f GDPR). Attraverso il modulo <em>“Scrivici”</em> vengono raccolti esclusivamente i dati volontariamente inseriti dall’utente (nome e cognome, indirizzo email, motivo del contatto e messaggio) al solo fine di rispondere alle richieste, valutare proposte o gestire la disponibilità dei volontari.
         </p>
         <p>
           <strong class="font-semibold text-white">3. Base giuridica, natura del conferimento e revoca del consenso:</strong><br />
@@ -2466,6 +3215,7 @@
       allergens: 'view-allergens',
       about: 'view-about',
       board: 'view-board',
+      archive: 'view-archive',
       write: 'view-write'
     };
     const VIEW_TITLE_IDS = {
@@ -2474,13 +3224,15 @@
       allergens: 'view-allergens-title',
       about: 'view-about-title',
       board: 'view-board-title',
+      archive: 'view-archive-title',
       write: 'view-write-title'
     };
     const VIEW_LABELS = {
       about: 'Chi siamo',
       event: 'Natale in Piazza',
       capodanno: 'Capodanno 2027',
-      allergens: 'Guida Allergeni'
+      allergens: 'Guida Allergeni',
+      archive: 'Archivio Eventi'
     };
     let currentMainView = 'capodanno';
     let previousViewForWrite = null;
@@ -2520,7 +3272,7 @@
       el.classList.toggle('is-at-bottom', isAtBottom);
     }
 
-    ['event-scroll-area', 'capodanno-scroll-area', 'board-scroll-area', 'allergens-scroll-area'].forEach((id) => {
+    ['board-scroll-area', 'allergens-scroll-area', 'archive-scroll-area'].forEach((id) => {
       const containerEl = document.getElementById(id);
       if (containerEl) {
         containerEl.addEventListener('scroll', () => updateScrollFadeMask(containerEl), { passive: true });
@@ -2529,10 +3281,9 @@
 
     function refreshAllScrollFades() {
       requestAnimationFrame(() => {
-        updateScrollFadeMask(document.getElementById('event-scroll-area'));
-        updateScrollFadeMask(document.getElementById('capodanno-scroll-area'));
         updateScrollFadeMask(document.getElementById('board-scroll-area'));
         updateScrollFadeMask(document.getElementById('allergens-scroll-area'));
+        updateScrollFadeMask(document.getElementById('archive-scroll-area'));
       });
     }
 
@@ -2559,7 +3310,7 @@
       const card = document.getElementById('main-popup-card');
       if (!card) return;
       const isWide = viewName === 'event' || viewName === 'capodanno';
-      const isMedium = viewName === 'allergens';
+      const isMedium = viewName === 'allergens' || viewName === 'archive';
       card.classList.toggle('max-w-2xl', isWide || isMedium);
       card.classList.toggle('lg:max-w-5xl', isWide);
       card.classList.toggle('xl:max-w-6xl', isWide);
@@ -2652,6 +3403,7 @@
 
       setMainPopupViewImmediate(viewName, presetTopic);
 
+      popup.scrollTop = 0;
       popup.classList.remove('is-closing');
       popup.setAttribute('aria-hidden', 'false');
       void popup.offsetWidth;
@@ -2668,6 +3420,7 @@
       isMorphing = true;
       clearMorphTimers();
 
+      const popup = document.getElementById('main-popup');
       const morphBody = document.getElementById('morph-body');
       const outgoing = document.getElementById(VIEW_IDS[currentMainView]);
       const incoming = document.getElementById(VIEW_IDS[targetView]);
@@ -2710,15 +3463,16 @@
         incoming.classList.add('is-entering');
         incoming.setAttribute('aria-hidden', 'false');
 
+        if (popup) popup.scrollTop = 0;
+
         if (targetView === 'allergens') {
           renderAllergensUI();
         }
 
         // Aggiorna subito la maschera dissolvenza dello scroll appena il pannello diventa visibile
-        updateScrollFadeMask(document.getElementById('event-scroll-area'));
-        updateScrollFadeMask(document.getElementById('capodanno-scroll-area'));
         updateScrollFadeMask(document.getElementById('board-scroll-area'));
         updateScrollFadeMask(document.getElementById('allergens-scroll-area'));
+        updateScrollFadeMask(document.getElementById('archive-scroll-area'));
 
         const targetHeight = incoming.offsetHeight;
 
@@ -2781,17 +3535,22 @@
       }, 260);
     }
 
-    // 6. Guida Allergeni & Assistente Intelligente Capodanno 2027 (Bozza Interattiva)
+    // 6. Guida Allergeni & Assistente Intelligente Capodanno 2027 (Scheda Tecnica Ufficiale)
     const ALLERGEN_CATALOG = [
-      { id: 'glutine', label: 'Glutine / Celiachia', keywords: ['glutine', 'celiac', 'frumento', 'grano', 'farina', 'pane', 'pasta', 'pangrattato', 'orzo', 'segale', 'avena'] },
+      { id: 'glutine', label: 'Cereali con glutine', keywords: ['glutine', 'celiac', 'frumento', 'grano', 'farina', 'pane', 'pasta', 'pangrattato', 'orzo', 'segale', 'avena', 'cereal'] },
       { id: 'lattosio', label: 'Latte / Lattosio', keywords: ['latte', 'lattosio', 'latticin', 'formagg', 'parmigiano', 'burro', 'panna', 'besciamella', 'mozzarella', 'caseina'] },
       { id: 'uova', label: 'Uova', keywords: ['uov', 'maionese', 'frittata', 'albume', 'tuorlo'] },
       { id: 'crostacei', label: 'Crostacei', keywords: ['crostace', 'gamber', 'scamp', 'aragost', 'granch'] },
+      { id: 'pesce', label: 'Pesce', keywords: ['pesc', 'acciug', 'tonno', 'salmone', 'merluzz', 'salsa tonnata'] },
       { id: 'frutta_guscio', label: 'Frutta a guscio', keywords: ['frutta a guscio', 'frutta secca', 'noc', 'mandorl', 'nocciol', 'pistacch', 'anacard', 'pinol'] },
-      { id: 'sedano', label: 'Sedano', keywords: ['sedano', 'soffritto'] },
+      { id: 'sedano', label: 'Sedano', keywords: ['sedano', 'soffritto', 'brodo', 'dado'] },
       { id: 'senape', label: 'Senape', keywords: ['senape', 'mostarda'] },
-      { id: 'solfiti', label: 'Solfiti / Vino', keywords: ['solfit', 'vino', 'alcol', 'spumante', 'prosecco', 'aceto'] },
-      { id: 'soia', label: 'Soia', keywords: ['soia', 'lecitina'] }
+      { id: 'solfiti', label: 'Anidride solforosa / Solfiti', keywords: ['solfit', 'anidride solforosa', 'vino', 'alcol', 'spumante', 'prosecco', 'aceto'] },
+      { id: 'soia', label: 'Soia', keywords: ['soia', 'lecitina'] },
+      { id: 'arachidi', label: 'Arachidi', keywords: ['arachid'] },
+      { id: 'sesamo', label: 'Semi di sesamo', keywords: ['sesamo'] },
+      { id: 'lupini', label: 'Lupini', keywords: ['lupin'] },
+      { id: 'molluschi', label: 'Molluschi', keywords: ['mollusch', 'cozz', 'vongol', 'calamar', 'polp'] }
     ];
 
     const CAPODANNO_DISHES = [
@@ -2799,85 +3558,85 @@
         course: 'Antipasti',
         name: 'Affettati misti',
         audience: 'Adulti',
-        allergens: ['lattosio', 'solfiti'],
-        note: 'Possibili tracce di derivati del latte o solfiti in base al salume selezionato.'
+        allergens: ['lattosio'],
+        note: 'Scheda fornitore: contiene latte e prodotti a base di latte.'
       },
       {
         course: 'Antipasti',
         name: 'Insalata russa',
         audience: 'Adulti',
-        allergens: ['uova', 'senape', 'sedano', 'solfiti'],
-        note: 'Contiene maionese (uova, senape/aceto) e verdure miste.'
+        allergens: ['uova', 'pesce', 'sedano', 'senape'],
+        note: 'Scheda fornitore: contiene uova, pesce, sedano e senape.'
       },
       {
         course: 'Antipasti',
         name: 'Gamberetti in salsa aurora',
         audience: 'Adulti',
-        allergens: ['crostacei', 'uova', 'senape', 'solfiti'],
-        note: 'Contiene crostacei (gamberetti) e salsa a base di maionese.'
+        allergens: ['crostacei', 'uova', 'pesce', 'senape'],
+        note: 'Scheda fornitore: contiene crostacei (gamberetti), uova, pesce e senape.'
       },
       {
         course: 'Antipasti',
         name: 'Mix di stuzzichini caldi',
         audience: 'Adulti',
-        allergens: ['glutine', 'lattosio', 'uova', 'soia'],
-        note: 'Fritto misto pastellato/impanato (farina di frumento, latticini, uova).'
+        allergens: ['glutine', 'uova', 'soia', 'lattosio'],
+        note: 'Scheda fornitore: contiene cereali con glutine, uova, soia e latte.'
       },
       {
         course: 'Primi Piatti',
         name: 'Lasagne al ragù',
         audience: 'Adulti & Bambini',
-        allergens: ['glutine', 'lattosio', 'uova', 'sedano'],
-        note: 'Sfoglia all’uovo con farina di frumento, besciamella (latte), parmigiano e ragù con sedano.'
+        allergens: ['glutine', 'uova', 'lattosio', 'sedano'],
+        note: 'Scheda fornitore: contiene cereali con glutine, uova, latte e sedano.'
       },
       {
         course: 'Primi Piatti',
-        name: 'Risotto con limone e rosmarino',
+        name: 'Risotto con pasta di salame',
         audience: 'Adulti & Bambini',
         allergens: ['lattosio', 'sedano', 'solfiti'],
-        note: 'Naturalmente privo di glutine; mantecato con burro e formaggio grattugiato (latte) e sfumato.'
+        note: 'Preparato con pasta di salame, brodo con dado granulare (sedano/possibili tracce), burro e formaggio (latte) e sfumato con vino rosso (solfiti). Verificare in loco eventuali tracce nel dado.'
       },
       {
         course: 'Secondi & Contorni',
         name: 'Arrosto di vitello in salsa bruna',
         audience: 'Adulti',
-        allergens: ['sedano', 'solfiti'],
-        note: 'Fondo di cottura con verdure (sedano) e vino; verificare eventuale legante al momento della prenotazione.'
+        allergens: ['glutine', 'uova', 'soia', 'lattosio', 'sedano', 'solfiti'],
+        note: 'Scheda fornitore: contiene cereali con glutine, uova, soia, latte, sedano e anidride solforosa/solfiti.'
       },
       {
         course: 'Secondi & Contorni',
         name: 'Patate al forno',
         audience: 'Adulti & Bambini',
-        allergens: [],
-        note: 'Preparate con patate, olio ed erbe aromatiche (senza allergeni principali).'
+        allergens: ['solfiti'],
+        note: 'Scheda fornitore: contiene anidride solforosa e solfiti.'
       },
       {
         course: 'Secondi & Contorni',
         name: 'Salamino cotto con lenticchie (dopo mezzanotte)',
         audience: 'Adulti',
-        allergens: ['sedano', 'solfiti'],
-        note: 'Insaccato cotto e lenticchie stufate con aromi e sedano.'
+        allergens: ['glutine', 'uova', 'soia', 'lattosio', 'sedano', 'solfiti'],
+        note: 'Scheda fornitore: contiene cereali con glutine, uova, soia, latte, sedano e anidride solforosa/solfiti.'
       },
       {
         course: 'Menù Bambini',
         name: 'Cotoletta di pollo con patate',
         audience: 'Bambini',
-        allergens: ['glutine', 'uova'],
-        note: 'Panatura con farina/pangrattato di frumento e uovo.'
+        allergens: ['glutine', 'uova', 'soia', 'lattosio', 'sedano', 'senape', 'solfiti'],
+        note: 'Scheda fornitore: contiene cereali con glutine, uova, soia, latte, sedano, senape e anidride solforosa/solfiti.'
       },
       {
         course: 'Dolce & Fine Pasto',
-        name: 'Dolce della tradizione',
+        name: 'Pandoro e Panettone (prodotti GDO)',
         audience: 'Adulti & Bambini',
-        allergens: ['glutine', 'lattosio', 'uova', 'frutta_guscio', 'soia'],
-        note: 'Dolce artigianale/da forno (contiene glutine, uova, latte e possibili tracce di frutta a guscio).'
+        allergens: ['glutine', 'uova', 'lattosio', 'soia', 'frutta_guscio', 'arachidi', 'senape'],
+        note: 'Prodotti da forno confezionati della GDO: contengono cereali con glutine (frumento), uova, latte/burro, soia e possono contenere frutta a guscio, arachidi o senape (consultare etichetta originale in sala).'
       },
       {
         course: 'Dolce & Fine Pasto',
         name: 'Mandarini e frutta secca',
         audience: 'Adulti',
         allergens: ['frutta_guscio'],
-        note: 'Frutta fresca (mandarini) accompagnata da frutta a guscio mista.'
+        note: 'Mandarini freschi accompagnati da frutta a guscio mista.'
       }
     ];
 
@@ -2978,32 +3737,30 @@
         enriched.sort((a, b) => Number(a.hasConflict) - Number(b.hasConflict));
       }
 
-      const waDonovan = document.getElementById('allergen-wa-donovan');
-      const waPieralba = document.getElementById('allergen-wa-pieralba');
-      if (waDonovan || waPieralba) {
-        const selectedLabels = Array.from(activeSet)
-          .map((id) => ALLERGEN_CATALOG.find((a) => a.id === id)?.label || id);
-        const detailText = selectedLabels.length
-          ? ` (allergeni/intolleranze: ${selectedLabels.join(', ')})`
-          : (allergenQueryText.trim() ? ` (${allergenQueryText.trim()})` : '');
-        if (waDonovan) {
-          const msgD = `Ciao Donovan, vorrei segnalare un'allergia/intolleranza alimentare${detailText} per il Gran Cenone di Capodanno 2027.`;
-          waDonovan.href = `https://wa.me/393383633147?text=${encodeURIComponent(msgD)}`;
-        }
-        if (waPieralba) {
-          const msgP = `Ciao Pieralba, vorrei segnalare un'allergia/intolleranza alimentare${detailText} per il Gran Cenone di Capodanno 2027.`;
-          waPieralba.href = `https://wa.me/393475766456?text=${encodeURIComponent(msgP)}`;
-        }
+      const activeLabelsList = Array.from(activeSet)
+        .map((id) => ALLERGEN_CATALOG.find((a) => a.id === id)?.label || id);
+
+      // Aggiorna dinamicamente i link WhatsApp dedicati agli allergeni includendo la selezione dell'utente
+      const waDonovan = document.getElementById('wa-allergen-donovan');
+      const waPieralba = document.getElementById('wa-allergen-pieralba');
+      const allergenDetailText = activeLabelsList.length
+        ? ` (${activeLabelsList.join(', ')})`
+        : (allergenQueryText.trim() ? ` ("${allergenQueryText.trim()}")` : '');
+      if (waDonovan) {
+        const msgDonovan = `Ciao Donovan, vorrei segnalare un'allergia/intolleranza alimentare${allergenDetailText} per il Gran Cenone di Capodanno 2027.`;
+        waDonovan.href = `https://wa.me/393383633147?text=${encodeURIComponent(msgDonovan)}`;
+      }
+      if (waPieralba) {
+        const msgPieralba = `Ciao Pieralba, vorrei segnalare un'allergia/intolleranza alimentare${allergenDetailText} per il Gran Cenone di Capodanno 2027.`;
+        waPieralba.href = `https://wa.me/393475766456?text=${encodeURIComponent(msgPieralba)}`;
       }
 
       if (activeSet.size === 0 && !allergenQueryText.trim()) {
         summaryEl.innerHTML = '<span class="text-platano-goldLight font-semibold">Assistente pronto:</span> seleziona uno o più allergeni qui sopra oppure scrivi cosa devi evitare per filtrare automaticamente le portate compatibili.';
       } else if (activeSet.size === 0 && allergenQueryText.trim()) {
-        summaryEl.innerHTML = '<span class="text-amber-300 font-semibold">Nessun allergene specifico riconosciuto:</span> prova con parole chiave come <em>glutine, celiachia, lattosio, uova, crostacei, frutta a guscio, sedano, senape</em> o <em>solfiti</em>.';
+        summaryEl.innerHTML = '<span class="text-amber-300 font-semibold">Nessun allergene specifico riconosciuto:</span> prova con parole chiave come <em>glutine, celiachia, lattosio, uova, crostacei, pesce, frutta a guscio, sedano, senape</em> o <em>solfiti</em>.';
       } else {
-        const labels = Array.from(activeSet)
-          .map((id) => ALLERGEN_CATALOG.find((a) => a.id === id)?.label || id)
-          .join(', ');
+        const labels = activeLabelsList.join(', ');
         const safeCount = enriched.filter((d) => !d.hasConflict).length;
         const avoidCount = enriched.filter((d) => d.hasConflict).length;
         const scopeLabel = allergenAudienceFilter === 'kids'
@@ -3090,13 +3847,14 @@
       });
     }
 
-    // 7. Gestione Deep Link (#capodanno27 & #natale26 / #nataleinpiazza)
+    // 7. Gestione Deep Link (#capodanno27, #allergenicapodanno & #natale26 / #nataleinpiazza)
     function syncUrlHash(viewName) {
       try {
         if (!window.history || !window.history.replaceState) return;
         if (window.location.protocol === 'about:' || window.location.protocol === 'file:') return;
         let targetHash = '';
-        if (viewName === 'capodanno' || viewName === 'allergens') targetHash = '#capodanno27';
+        if (viewName === 'capodanno') targetHash = '#capodanno27';
+        else if (viewName === 'allergens') targetHash = '#allergenicapodanno';
         else if (viewName === 'event') targetHash = '#natale26';
         if (window.location.hash !== targetHash) {
           const cleanUrl = window.location.pathname + window.location.search + targetHash;
@@ -3107,6 +3865,9 @@
 
     function resolveHashTarget(rawHash) {
       const hash = (rawHash || '').toLowerCase().trim();
+      if (hash === '#allergenicapodanno' || hash === '#allergeni' || hash === '#allergenicapodanno27') {
+        return 'allergens';
+      }
       if (hash === '#capodanno27' || hash === '#capodanno2027' || hash === '#capodanno') {
         return 'capodanno';
       }
@@ -3189,6 +3950,15 @@
       );
     }
 
+    function shareAllergeniCapodanno() {
+      return shareEventLink(
+        'https://prolocoscb.github.io/#allergenicapodanno',
+        'Guida Allergeni & Assistente AI — Gran Cenone di Capodanno 2027',
+        'Consulta subito gli allergeni del Gran Cenone di Capodanno 2027 della Pro Loco di Santa Cristina e Bissone con l’assistente interattivo:',
+        'share-allergeni-label'
+      );
+    }
+
     function shareNatale26() {
       return shareEventLink(
         'https://prolocoscb.github.io/#natale26',
@@ -3198,31 +3968,39 @@
       );
     }
 
-    // 9. Generazione e Apertura Calendario Nativa (zero download su tutti gli OS: Apple Calendario nativo su iOS/macOS, Google Calendar su Android/Windows/Linux)
+    // 9. Apertura Diretta Calendario su Qualsiasi OS (Apple Calendar nativo su iOS/iPadOS/macOS, Google Calendar su Android/Windows/Linux — zero download file)
     function triggerCalendarEvent({ title, location, details, startUtc, endUtc, uid, url }) {
       try {
         const ua = navigator.userAgent || '';
-        const isApple = /iPad|iPhone|iPod|Macintosh/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        const isApple = /iPad|iPhone|iPod|Macintosh|Mac OS X/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
         if (isApple) {
-          const icsLines = [
+          const escapeIcsText = (str) => String(str || '')
+            .replace(/\\/g, '\\\\')
+            .replace(/;/g, '\\;')
+            .replace(/,/g, '\\,')
+            .replace(/\r?\n/g, '\\n');
+
+          const icsContent = [
             'BEGIN:VCALENDAR',
             'VERSION:2.0',
             'PRODID:-//Pro Loco Santa Cristina e Bissone//Eventi//IT',
             'CALSCALE:GREGORIAN',
+            'METHOD:PUBLISH',
             'BEGIN:VEVENT',
             `UID:${uid}`,
             'DTSTAMP:20261204T120000Z',
             `DTSTART:${startUtc}`,
             `DTEND:${endUtc}`,
-            `SUMMARY:${title}`,
-            `DESCRIPTION:${details.replace(/,/g, '\\,')}`,
-            `LOCATION:${location.replace(/,/g, '\\,')}`,
+            `SUMMARY:${escapeIcsText(title)}`,
+            `DESCRIPTION:${escapeIcsText(details)}`,
+            `LOCATION:${escapeIcsText(location)}`,
             `URL:${url}`,
             'END:VEVENT',
             'END:VCALENDAR'
-          ];
-          const dataUri = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(icsLines.join('\r\n'));
+          ].join('\r\n');
+
+          const dataUri = `data:text/calendar;charset=utf-8,${encodeURIComponent(icsContent)}`;
           window.location.href = dataUri;
           return;
         }
@@ -3421,6 +4199,81 @@
     renderSlides().then(() => restartTimer());
     window.addEventListener('resize', refreshAllScrollFades, { passive: true });
     checkInitialHash();
+
+    // 12. Gestione Automatica Stato Eventi ("Evento concluso" / Archivio)
+    function updateEventStatuses() {
+      const now = new Date();
+      const nataleEnd = new Date('2026-12-13T18:00:00+01:00');
+      const capodannoBookingEnd = new Date('2026-12-28T12:30:00+01:00');
+      const capodannoEnd = new Date('2027-01-01T04:00:00+01:00');
+
+      const isNataleConcluded = now >= nataleEnd;
+      const isCapodannoConcluded = now >= capodannoEnd;
+      const isCapodannoBookingClosed = now >= capodannoBookingEnd;
+
+      // Pulsante Homepage Natale in Piazza
+      const btnNatale = document.getElementById('hero-btn-natale');
+      const badgeNatale = document.getElementById('hero-badge-natale');
+      const subNatale = document.getElementById('hero-sub-natale');
+      const modalStatusNatale = document.getElementById('modal-status-natale');
+      const archiveStatusNatale = document.getElementById('archive-status-natale');
+      if (btnNatale && badgeNatale && subNatale) {
+        btnNatale.classList.toggle('event-concluded-btn', isNataleConcluded);
+        badgeNatale.classList.toggle('hidden', !isNataleConcluded);
+        subNatale.textContent = isNataleConcluded
+          ? '13 Dicembre 2026 • Evento concluso'
+          : 'Piazza S. Giovanni Paolo II • Programma';
+      }
+      if (modalStatusNatale) {
+        modalStatusNatale.classList.toggle('hidden', !isNataleConcluded);
+      }
+      if (archiveStatusNatale) {
+        archiveStatusNatale.textContent = isNataleConcluded ? 'Evento concluso' : 'In programma';
+      }
+
+      // Pulsante Homepage Capodanno 2027
+      const btnCapodanno = document.getElementById('hero-btn-capodanno');
+      const badgeCapodanno = document.getElementById('hero-badge-capodanno');
+      const subCapodanno = document.getElementById('hero-sub-capodanno');
+      const modalStatusCapodanno = document.getElementById('modal-status-capodanno');
+      const archiveStatusCapodanno = document.getElementById('archive-status-capodanno');
+      const bookingHeading = document.getElementById('capodanno-booking-heading');
+      const capacityPill = document.getElementById('capodanno-capacity-pill');
+      const bookingSub = document.getElementById('capodanno-booking-sub');
+
+      if (btnCapodanno && badgeCapodanno && subCapodanno) {
+        btnCapodanno.classList.toggle('event-concluded-btn', isCapodannoConcluded);
+        badgeCapodanno.classList.toggle('hidden', !isCapodannoConcluded);
+        subCapodanno.textContent = isCapodannoConcluded
+          ? '31 Dicembre 2026 • Evento concluso'
+          : (isCapodannoBookingClosed
+              ? 'Prenotazioni chiuse • Menù & Programma'
+              : 'Palestra Comunale • Menù & Info');
+      }
+      if (modalStatusCapodanno) {
+        modalStatusCapodanno.classList.toggle('hidden', !isCapodannoConcluded);
+      }
+      if (archiveStatusCapodanno) {
+        archiveStatusCapodanno.textContent = isCapodannoConcluded ? 'Evento concluso' : 'In programma';
+      }
+      if (bookingHeading && capacityPill && bookingSub) {
+        if (isCapodannoConcluded) {
+          bookingHeading.textContent = 'Evento Concluso • Organizzazione';
+          capacityPill.textContent = '170 posti';
+          bookingSub.innerHTML = 'Serata svolta il <strong class="text-platano-goldLight font-semibold">31 dicembre 2026</strong> in collaborazione con:';
+        } else if (isCapodannoBookingClosed) {
+          bookingHeading.textContent = 'Prenotazioni Chiuse';
+          capacityPill.textContent = 'Iscrizioni terminate';
+          bookingSub.innerHTML = 'Il termine del <strong class="text-platano-goldLight font-semibold">28 dicembre ore 12:30</strong> è scaduto. Riferimenti organizzazione:';
+        } else {
+          bookingHeading.textContent = 'Prenotazioni & Saldo Quota';
+          capacityPill.textContent = 'Max 170 posti';
+          bookingSub.innerHTML = 'Entro il <strong class="text-platano-goldLight font-semibold">28 dicembre ore 12:30</strong> presso (tocca per mappa):';
+        }
+      }
+    }
+
+    updateEventStatuses();
   </script>
 </body>
 </html>
