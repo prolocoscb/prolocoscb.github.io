@@ -32,7 +32,7 @@
   <meta name="twitter:image" content="https://prolocoscb.github.io/logo.png" />
 
   <!-- Dati Strutturati JSON-LD (WebSite + Organization + Eventi Capodanno 2027 & Natale in Piazza 2026) -->
-  <script type="application/ld+json">
+  <script id="ld-json-schema" type="application/ld+json">
   [
     {
       "@context": "https://schema.org",
@@ -709,30 +709,62 @@
     .hover\:border-platano-gold\/60:hover { border-color: rgba(212, 175, 55, 0.6); }
     .hover\:brightness-110:hover { filter: brightness(1.1); }
 
-    /* Stato Evento Concluso / Archivio Automatico */
-    .event-concluded-btn {
-      opacity: 0.78;
-      filter: saturate(0.72);
+    /* Banner Archivio & Rimando Instagram nella Scheda Evento Concluso */
+    .ig-archive-banner {
+      background: linear-gradient(135deg, rgba(131, 58, 180, 0.24) 0%, rgba(225, 48, 108, 0.20) 50%, rgba(247, 119, 55, 0.18) 100%);
+      border: 1px solid rgba(243, 217, 130, 0.45);
+      box-shadow: 0 10px 26px -8px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
-    .event-concluded-btn:hover {
-      opacity: 0.96;
-      filter: saturate(0.92);
+    .ig-cta-pill {
+      background: linear-gradient(135deg, #F58529 0%, #DD2A7B 52%, #8134AF 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 6px 18px -4px rgba(221, 42, 123, 0.5);
     }
-    .concluded-pill {
+
+    /* Badge Numerico Archivio & Pulsanti Copia Rapida */
+    .archive-count-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.15rem;
+      height: 1.15rem;
+      padding: 0 0.3rem;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #F5DF8D 0%, #D4AF37 100%);
+      color: #081226;
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 1;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+
+    .copy-chip-btn {
       display: inline-flex;
       align-items: center;
       gap: 0.25rem;
-      padding: 0.15rem 0.5rem;
+      padding: 0.2rem 0.5rem;
       border-radius: 9999px;
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      background: rgba(8, 18, 38, 0.88);
-      color: #F3D982;
-      border: 1px solid rgba(243, 217, 130, 0.55);
-      line-height: 1.2;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: rgba(255, 255, 255, 0.85);
+      transition: all 0.18s ease;
+      cursor: pointer;
       white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .copy-chip-btn:hover {
+      background: rgba(52, 168, 83, 0.2);
+      border-color: rgba(52, 168, 83, 0.55);
+      color: #ffffff;
+    }
+    .copy-chip-btn.is-copied {
+      background: rgba(52, 168, 83, 0.28);
+      border-color: #34A853;
+      color: #a7f3d0;
     }
 
     .group:hover .group-hover\:scale-105 { transform: scale(1.05); }
@@ -1004,7 +1036,7 @@
       box-shadow: 0 12px 30px -6px rgba(169, 35, 43, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.22);
     }
 
-    /* Coreografia di ingresso Apple-style (curva spring fluida + scala morbida, senza artefatti blur sui bordi) */
+    /* Coreografia di ingresso Apple-style */
     @keyframes appleHeroRise {
       0% {
         opacity: 0;
@@ -1154,7 +1186,7 @@
       outline-offset: 2px;
     }
 
-    /* Scrollbar custom cross-browser (Chrome/Safari/Edge + Firefox) */
+    /* Scrollbar custom cross-browser */
     .custom-scroll {
       scrollbar-width: thin;
       scrollbar-color: rgba(212, 175, 55, 0.38) rgba(255, 255, 255, 0.05);
@@ -1257,7 +1289,7 @@
         opacity 0.20s cubic-bezier(0.32, 0.72, 0, 1);
     }
 
-    /* Contenitore con altezza animata fluida stile iOS Sheet (transizione a 2 tempi senza reflow sovrapposti) */
+    /* Contenitore con altezza animata fluida stile iOS Sheet */
     .morph-body {
       position: relative;
       overflow: hidden;
@@ -1365,36 +1397,35 @@
 </head>
 <body class="relative">
 
-  <!-- Filo Luminoso Natalizio in Testa allo Schermo -->
-  <div class="festive-top-garland" aria-hidden="true"></div>
+  <!-- Filo Luminoso Natalizio in Testa allo Schermo (nascosto automaticamente dopo l'Epifania) -->
+  <div id="festive-garland" class="festive-top-garland" aria-hidden="true"></div>
 
-  <!-- Sfondo Carosello Paesaggistico (Prima slide pre-renderizzata per LCP istantaneo) -->
+  <!-- Sfondo Carosello Paesaggistico -->
   <div id="slideshow-container" class="fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
     <div class="slide-bg active" style="background-image: url('IMG_0119.jpeg');"></div>
   </div>
 
-  <!-- Vignettatura Istituzionale ad Alto Contrasto con Bagliore Caldo Invernale -->
+  <!-- Vignettatura Istituzionale ad Alto Contrasto -->
   <div class="fixed inset-0 z-10 cinematic-overlay pointer-events-none" aria-hidden="true"></div>
 
-  <!-- Nevicata Soffice e Discreta (Canvas GPU-accelerated) -->
+  <!-- Nevicata Soffice e Discreta -->
   <canvas id="snow-canvas" class="fixed inset-0 z-[15] pointer-events-none transition-opacity duration-500" aria-hidden="true"></canvas>
 
-  <!-- Contenitore Principale (impostato su inert quando un modale è aperto) -->
+  <!-- Contenitore Principale -->
   <div id="swipe-area" class="app-shell relative z-20 flex flex-col justify-between gap-6 w-full max-w-7xl mx-auto">
 
-    <!-- Header con pt-2 per dare respiro al cappello di Babbo Natale -->
+    <!-- Header -->
     <header class="pt-2 flex items-center justify-between gap-3 sm:gap-4 apple-enter-header">
-      <!-- Angolo in alto a sx: Logo con Corona Dorata Invernale + Cappello Natalizio + "Chi siamo" -->
+      <!-- Logo & Chi siamo -->
       <button type="button" onclick="openMainPopup('about')" aria-label="Informazioni sull'associazione, dati fiscali e organi sociali"
               class="inline-flex items-center gap-2.5 sm:gap-3.5 text-left cursor-pointer group rounded-xl py-0.5 pr-1 transition active:scale-[0.98]">
         <span class="relative brand-logo-wrap shrink-0 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-          <!-- Cerchio Logo con Corona Dorata -->
           <span class="w-full h-full rounded-full overflow-hidden ring-1 ring-platano-gold/80 group-hover:ring-platano-goldLight bg-[#0012B8] flex items-center justify-center shadow-[0_8px_22px_rgba(0,0,0,0.55),0_0_14px_rgba(212,175,55,0.28)]">
             <img src="logo.png" onerror="this.onerror=null;this.src='logo.jpg';" alt="Stemma Pro Loco" fetchpriority="high" decoding="async" class="w-full h-full object-contain p-0.5 block" />
           </span>
 
-          <!-- Cappello di Babbo Natale Calzato in Testa al Logo Circolare (Punta e Pompon a Sinistra) -->
-          <svg class="pointer-events-none select-none absolute -top-[18px] sm:-top-[21px] left-1/2 -translate-x-[53%] w-[46px] h-[36px] sm:w-[54px] sm:h-[42px] z-10 origin-bottom transition-transform duration-300 group-hover:hat-tilt"
+          <!-- Cappello di Babbo Natale (nascosto automaticamente dopo l'Epifania) -->
+          <svg id="santa-hat-svg" class="pointer-events-none select-none absolute -top-[18px] sm:-top-[21px] left-1/2 -translate-x-[53%] w-[46px] h-[36px] sm:w-[54px] sm:h-[42px] z-10 origin-bottom transition-transform duration-300 group-hover:hat-tilt"
                style="filter: drop-shadow(0 3px 4px rgba(0, 8, 22, 0.72));"
                viewBox="0 0 80 62" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <defs>
@@ -1418,32 +1449,13 @@
                 <stop offset="100%" stop-color="#D2C3A9" />
               </radialGradient>
             </defs>
-
-            <!-- Ombra morbida proiettata dalla tesa curva sulla sommità del logo -->
-            <path d="M17 43.5C26.5 37.2 57.5 37.2 67 43.5"
-                  stroke="rgba(0, 6, 20, 0.52)" stroke-width="3.6" stroke-linecap="round" />
-
-            <!-- Punta ricadente posteriore sul lato sinistro -->
-            <path d="M33 9C22 8.5 12 15 8.5 26.5C7.5 30 9 33 11.5 34.5C14.5 30.5 19 24.5 29 20.5L33 9Z"
-                  fill="url(#santa-hat-fold)" />
-
-            <!-- Calotta cremisi calzata sopra la curva della testa -->
-            <path d="M66.5 39C64 20 52.5 6.5 37.5 6.5C28 6.5 20 12 14.5 22C22 19 30 20.5 34 25.5C36 28 32 33 24 37.5C35 34 49 34 66.5 39Z"
-                  fill="url(#santa-hat-crimson)" stroke="rgba(243, 217, 130, 0.34)" stroke-width="0.7" />
-
-            <!-- Riflesso morbido superiore -->
-            <path d="M59.5 32.5C56.5 19.5 48 11 37 10.5C32.5 10.3 28.5 11.8 25 14.5C31.5 13.5 40 16 47.5 23.5C51.5 27.5 54.5 31 56.5 34L59.5 32.5Z"
-                  fill="rgba(255, 255, 255, 0.16)" />
-
-            <!-- Bordo bianco curvo che abbraccia esattamente la sommità circolare del logo -->
-            <path d="M16.5 41.5C26.5 34.5 57.5 34.5 67.5 41.5"
-                  stroke="url(#santa-hat-fur)" stroke-width="9.5" stroke-linecap="round" />
-            <path d="M16.5 41.5C26.5 34.5 57.5 34.5 67.5 41.5"
-                  stroke="rgba(212, 175, 55, 0.28)" stroke-width="9.5" stroke-linecap="round" fill="none" />
-
-            <!-- Pompon bianco panna ricadente a sinistra -->
-            <circle cx="10.5" cy="32.5" r="6.2"
-                    fill="url(#santa-hat-pom)" stroke="rgba(212, 175, 55, 0.28)" stroke-width="0.6" />
+            <path d="M17 43.5C26.5 37.2 57.5 37.2 67 43.5" stroke="rgba(0, 6, 20, 0.52)" stroke-width="3.6" stroke-linecap="round" />
+            <path d="M33 9C22 8.5 12 15 8.5 26.5C7.5 30 9 33 11.5 34.5C14.5 30.5 19 24.5 29 20.5L33 9Z" fill="url(#santa-hat-fold)" />
+            <path d="M66.5 39C64 20 52.5 6.5 37.5 6.5C28 6.5 20 12 14.5 22C22 19 30 20.5 34 25.5C36 28 32 33 24 37.5C35 34 49 34 66.5 39Z" fill="url(#santa-hat-crimson)" stroke="rgba(243, 217, 130, 0.34)" stroke-width="0.7" />
+            <path d="M59.5 32.5C56.5 19.5 48 11 37 10.5C32.5 10.3 28.5 11.8 25 14.5C31.5 13.5 40 16 47.5 23.5C51.5 27.5 54.5 31 56.5 34L59.5 32.5Z" fill="rgba(255, 255, 255, 0.16)" />
+            <path d="M16.5 41.5C26.5 34.5 57.5 34.5 67.5 41.5" stroke="url(#santa-hat-fur)" stroke-width="9.5" stroke-linecap="round" />
+            <path d="M16.5 41.5C26.5 34.5 57.5 34.5 67.5 41.5" stroke="rgba(212, 175, 55, 0.28)" stroke-width="9.5" stroke-linecap="round" fill="none" />
+            <circle cx="10.5" cy="32.5" r="6.2" fill="url(#santa-hat-pom)" stroke="rgba(212, 175, 55, 0.28)" stroke-width="0.6" />
           </svg>
         </span>
         <span class="flex flex-col leading-tight body-text-shadow min-w-0">
@@ -1456,7 +1468,7 @@
         </span>
       </button>
 
-      <!-- Angolo in alto a dx: Barra Editoriale Aperta con Social Rotondi + Archivio + Tasto Scrivici -->
+      <!-- Barra Social + Archivio + Scrivici -->
       <nav aria-label="Contatti, archivio e canali social" class="inline-flex items-center gap-1.5 sm:gap-2.5 shrink-0">
         <a href="https://www.instagram.com/prolocoscb" target="_blank" rel="noopener noreferrer"
            aria-label="Seguici su Instagram (si apre in una nuova scheda)" title="Instagram @prolocoscb"
@@ -1476,11 +1488,12 @@
 
         <button type="button" onclick="openMainPopup('archive')"
                 aria-label="Apri archivio eventi della Pro Loco" title="Archivio Eventi"
-                class="h-10 bg-navy-dark/65 hover:bg-navy-dark/90 active:scale-95 text-white/95 hover:text-platano-goldLight border border-white/20 hover:border-platano-gold/60 px-2.5 sm:px-4 rounded-full inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-medium tracking-wide shadow-[0_8px_20px_rgba(0,0,0,0.35)] transition cursor-pointer group whitespace-nowrap">
+                class="relative h-10 bg-navy-dark/65 hover:bg-navy-dark/90 active:scale-95 text-white/95 hover:text-platano-goldLight border border-white/20 hover:border-platano-gold/60 px-2.5 sm:px-3.5 rounded-full inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-medium tracking-wide shadow-[0_8px_20px_rgba(0,0,0,0.35)] transition cursor-pointer group whitespace-nowrap">
           <svg class="w-3.5 h-3.5 text-platano-gold shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
           </svg>
           <span class="hidden sm:inline">Archivio</span>
+          <span id="archive-count-badge" class="hidden archive-count-badge" aria-label="eventi archiviati">0</span>
         </button>
 
         <span class="w-[1px] h-5 bg-white/25 mx-0.5 hidden sm:block" aria-hidden="true"></span>
@@ -1495,9 +1508,9 @@
       </nav>
     </header>
 
-    <!-- Hero Centrale con Atmosfera Festiva -->
+    <!-- Hero Centrale -->
     <main class="my-auto text-center w-full max-w-4xl mx-auto px-1 sm:px-4 pt-3 pb-2">
-      <!-- Kicker Territoriale Simmetrico con Doppie Stelline Dorate -->
+      <!-- Kicker Territoriale -->
       <div class="animate-fade-up delay-120 inline-flex items-center justify-center gap-2.5 mb-5 sm:mb-7 body-text-shadow">
         <span class="kicker-line-left h-[1px] w-4 sm:w-6 bg-platano-gold/75" aria-hidden="true"></span>
         <span class="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.26em] text-platano-goldLight whitespace-nowrap">
@@ -1512,7 +1525,7 @@
         <span class="kicker-line-right h-[1px] w-4 sm:w-6 bg-platano-gold/75" aria-hidden="true"></span>
       </div>
 
-      <!-- Gerarchia Tipografica del Titolo -->
+      <!-- Titolo -->
       <h1 class="font-serif text-white hero-text-shadow">
         <span class="title-mask">
           <span class="title-reveal-1 hero-title-kicker font-normal italic tracking-[0.06em] text-platano-goldLight">
@@ -1526,7 +1539,7 @@
         </span>
       </h1>
 
-      <!-- Divisore Centrale Raffinato con Richiamo Festivo (Verde Platano, Oro & Rosso Cremisi) -->
+      <!-- Divisore Centrale -->
       <div class="flex items-center justify-center gap-2.5 my-4 sm:my-5" aria-hidden="true">
         <span class="divider-line-left h-[1px] w-12 sm:w-24 bg-gradient-to-r from-transparent via-platano-light/70 to-platano-light"></span>
         <span class="divider-dot-left w-1.5 h-1.5 rounded-full bg-festive-crimsonLight ring-1 ring-platano-gold/50 shrink-0"></span>
@@ -1535,30 +1548,25 @@
         <span class="divider-line-right h-[1px] w-12 sm:w-24 bg-gradient-to-l from-transparent via-platano-light/70 to-platano-light"></span>
       </div>
 
-      <!-- Frase Centrale -->
+      <!-- Motto -->
       <p class="animate-fade-up delay-340 font-serif italic text-xl sm:text-2xl md:text-[27px] text-white/95 font-normal tracking-wide leading-snug max-w-xl mx-auto body-text-shadow px-2">
         “Il paese cresce insieme <span class="whitespace-nowrap">a chi lo vive”</span>
       </p>
 
-      <!-- Call to Action Centrale: Ordine Cronologico — Natale in Piazza (13 Dic, Rosso) poi Capodanno 2027 (31 Dic, Oro) -->
-      <div class="animate-fade-up delay-460 mt-6 sm:mt-8 flex flex-col lg:flex-row items-center lg:items-stretch justify-center gap-3 sm:gap-3.5">
-        <!-- 1. Pulsante Rosso: Natale in Piazza (13 Dicembre) — Sopra su mobile / A sinistra su desktop -->
+      <!-- Call to Action Centrale: Mostra SOLO gli eventi in programma (quelli archiviati vengono nascosti automaticamente) -->
+      <div id="hero-events-container" class="animate-fade-up delay-460 mt-6 sm:mt-8 flex flex-col lg:flex-row items-center lg:items-stretch justify-center gap-3 sm:gap-3.5">
+        <!-- 1. Pulsante Rosso: Natale in Piazza (13 Dicembre — nascosto automaticamente quando concluso) -->
         <button id="hero-btn-natale" type="button" onclick="openMainPopup('event')"
                 class="cta-btn btn-shimmer crimson-event-btn p-1.5 pr-4 sm:p-2 sm:pr-5 rounded-2xl sm:rounded-full flex items-center justify-between gap-3 cursor-pointer group w-full max-w-[360px] lg:w-[360px] text-left">
-          <!-- Blocco Data Calendario -->
           <span class="relative w-11 h-11 sm:w-12 sm:h-12 rounded-xl sm:rounded-full bg-[#081226] text-white inline-flex flex-col items-center justify-center text-center shrink-0 shadow-md border border-platano-gold/55 overflow-hidden">
             <span class="absolute top-0 inset-x-0 h-1 bg-platano-gold" aria-hidden="true"></span>
             <span class="block text-[9px] sm:text-[9.5px] font-bold uppercase tracking-[0.16em] text-platano-gold leading-none pl-[0.16em] mt-0.5">DIC</span>
             <span class="block font-sans text-[19px] sm:text-[22px] font-extrabold text-white leading-none tracking-tight mt-[2px]">13</span>
           </span>
 
-          <!-- Titolo & Sottotitolo Natale in Piazza -->
           <span class="flex flex-col flex-1 min-w-0">
-            <span class="flex items-center gap-1.5 min-w-0">
-              <span class="text-[13.5px] sm:text-[15px] font-extrabold tracking-tight text-white leading-tight truncate">
-                Natale in Piazza
-              </span>
-              <span id="hero-badge-natale" class="hidden concluded-pill shrink-0">Concluso</span>
+            <span class="text-[13.5px] sm:text-[15px] font-extrabold tracking-tight text-white leading-tight truncate">
+              Natale in Piazza
             </span>
             <span id="hero-sub-natale" class="text-[11px] sm:text-xs font-medium text-white/85 leading-tight mt-0.5 truncate">
               Piazza S. Giovanni Paolo II • Programma
@@ -1570,23 +1578,18 @@
           </svg>
         </button>
 
-        <!-- 2. Pulsante Oro: Gran Cenone di Capodanno 2027 (31 Dicembre) — Sotto su mobile / A destra su desktop -->
+        <!-- 2. Pulsante Oro: Gran Cenone di Capodanno 2027 (31 Dicembre) -->
         <button id="hero-btn-capodanno" type="button" onclick="openMainPopup('capodanno')"
                 class="cta-btn btn-shimmer gold-event-btn p-1.5 pr-4 sm:p-2 sm:pr-5 rounded-2xl sm:rounded-full flex items-center justify-between gap-3 cursor-pointer group w-full max-w-[360px] lg:w-[360px] text-left">
-          <!-- Blocco Data Calendario -->
           <span class="relative w-11 h-11 sm:w-12 sm:h-12 rounded-xl sm:rounded-full bg-[#081226] text-white inline-flex flex-col items-center justify-center text-center shrink-0 shadow-md border border-platano-gold/45 overflow-hidden">
             <span class="absolute top-0 inset-x-0 h-1 bg-festive-crimsonLight" aria-hidden="true"></span>
             <span class="block text-[9px] sm:text-[9.5px] font-bold uppercase tracking-[0.16em] text-platano-gold leading-none pl-[0.16em] mt-0.5">DIC</span>
             <span class="block font-sans text-[19px] sm:text-[22px] font-extrabold text-white leading-none tracking-tight mt-[2px]">31</span>
           </span>
 
-          <!-- Titolo & Sottotitolo Evento Capodanno -->
           <span class="flex flex-col flex-1 min-w-0">
-            <span class="flex items-center gap-1.5 min-w-0">
-              <span class="text-[13.5px] sm:text-[15px] font-extrabold tracking-tight text-[#081226] leading-tight truncate">
-                Gran Cenone di Capodanno 2027
-              </span>
-              <span id="hero-badge-capodanno" class="hidden concluded-pill shrink-0">Concluso</span>
+            <span class="text-[13.5px] sm:text-[15px] font-extrabold tracking-tight text-[#081226] leading-tight truncate">
+              Gran Cenone di Capodanno 2027
             </span>
             <span id="hero-sub-capodanno" class="text-[11px] sm:text-xs font-semibold text-[#081226]/80 leading-tight mt-0.5 truncate">
               Palestra Comunale • Menù &amp; Info
@@ -1597,13 +1600,33 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
           </svg>
         </button>
+
+        <!-- Fallback automatico se tutti gli eventi stagionali risultano archiviati -->
+        <button id="hero-btn-archive-fallback" type="button" onclick="openMainPopup('archive')"
+                class="hidden cta-btn bg-navy-dark/80 hover:bg-navy-dark border border-platano-gold/55 hover:border-platano-goldLight p-1.5 pr-4 sm:p-2 sm:pr-5 rounded-2xl sm:rounded-full flex items-center justify-between gap-3 cursor-pointer group w-full max-w-[360px] lg:w-[360px] text-left shadow-[0_12px_30px_-6px_rgba(0,0,0,0.55)]">
+          <span class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl sm:rounded-full bg-platano-gold/20 border border-platano-gold/50 text-platano-goldLight inline-flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+            </svg>
+          </span>
+          <span class="flex flex-col flex-1 min-w-0">
+            <span class="text-[13.5px] sm:text-[15px] font-bold tracking-tight text-white leading-tight truncate">
+              Archivio Eventi Pro Loco
+            </span>
+            <span class="text-[11px] sm:text-xs font-normal text-white/80 leading-tight mt-0.5 truncate">
+              Rivedi le iniziative passate e le foto
+            </span>
+          </span>
+          <svg class="w-4 h-4 sm:w-5 sm:h-5 shrink-0 text-platano-goldLight transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
       </div>
     </main>
 
-    <!-- Footer: Didascalia Vista Aerea, Indicatori Slide & Dati Legali Obbligatori -->
+    <!-- Footer -->
     <footer class="flex flex-col gap-3.5 pt-3.5 sm:pt-4 border-t border-white/15 animate-fade-up delay-footer body-text-shadow">
       <div class="flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
-        <!-- Didascalia Luogo -->
         <div class="flex items-center gap-2.5 sm:gap-3 text-center sm:text-left">
           <svg class="w-4 h-4 text-platano-light shrink-0 hidden sm:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
@@ -1615,7 +1638,6 @@
           </div>
         </div>
 
-        <!-- Indicatori Carosello, Toggle Neve & Privacy -->
         <div class="flex flex-wrap items-center justify-center sm:justify-end gap-2.5 sm:gap-3.5">
           <div id="slide-dots" class="flex items-center" role="tablist" aria-label="Seleziona foto panoramica"></div>
           <span class="text-[11px] text-white/50 hidden sm:inline" aria-hidden="true">•</span>
@@ -1634,7 +1656,6 @@
         </div>
       </div>
 
-      <!-- Riga Dati Istituzionali e Fiscali (Art. 35 D.P.R. 633/1972) -->
       <div class="pt-2.5 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-1.5 text-[11px] text-white/75 tracking-wide text-center md:text-left">
         <span>© 2026 <strong class="font-medium text-white/95">Pro Loco di Santa Cristina e Bissone</strong> — <span class="inline-block">Via Vittorio Veneto 5, 27010 Santa Cristina e Bissone (PV)</span></span>
         <span class="whitespace-nowrap">C.F. <span class="text-white/95">90010240183</span> • P.IVA <span class="text-white/95">03048290187</span></span>
@@ -1645,7 +1666,7 @@
   <!-- Regione Live per Screen Reader -->
   <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
-  <!-- Modale Unificato "Natale in Piazza" / "Capodanno 2027" / "Allergeni" / "Chi Siamo" / "Organi Sociali" / "Archivio" / "Scrivici" -->
+  <!-- Modale Unificato -->
   <div id="main-popup" class="apple-backdrop fixed inset-0 z-50 flex items-start sm:items-center justify-center p-2.5 sm:p-4" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="view-capodanno-title">
     <div id="main-popup-card" tabindex="-1" class="apple-popup-card rounded-2xl max-w-lg w-full flex flex-col overflow-hidden relative text-white my-auto text-left">
       <button type="button" onclick="closeMainPopup()" class="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 text-white/90 hover:text-white bg-black/50 hover:bg-black/70 p-2 rounded-full active:scale-90 transition cursor-pointer" aria-label="Chiudi finestra">
@@ -1657,7 +1678,6 @@
       <div id="morph-body" class="morph-body flex flex-col">
         <!-- Vista 0A: Evento Gran Cenone di Capodanno 2027 -->
         <div id="view-capodanno" aria-hidden="false" class="modal-view-panel flex flex-col">
-          <!-- Header Tipografico Evento Capodanno 2027 -->
           <div class="popup-stagger popup-stagger-1 shrink-0 relative border-b border-platano-gold/35 bg-gradient-to-br from-[#2B161B] via-[#1C2130] to-[#0E192E]">
             <div class="pt-4 pb-3.5 sm:pt-5 sm:pb-4 px-11 sm:px-14 flex flex-col items-center justify-center gap-1 sm:gap-1.5 text-center relative w-full">
               <span class="event-modal-kicker inline-flex items-center justify-center gap-1 sm:gap-1.5 uppercase tracking-[0.11em] sm:tracking-[0.22em] text-platano-goldLight leading-none max-w-full">
@@ -1670,7 +1690,6 @@
               </h2>
             </div>
 
-            <!-- Barra Info Adattiva -->
             <div class="bg-[#00112B]/80 border-t border-white/10 px-3 sm:px-7 py-2 sm:py-2.5 relative z-10 flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-1.5 sm:gap-2">
               <div class="flex items-center justify-center gap-1.5 sm:gap-2 flex-wrap">
                 <span class="inline-flex items-center justify-center gap-1 text-[10px] sm:text-[11px] uppercase tracking-[0.05em] sm:tracking-[0.12em] font-bold px-2.5 py-1 rounded-full bg-platano-gold/20 text-platano-goldLight border border-platano-gold/45 whitespace-nowrap">
@@ -1698,7 +1717,7 @@
                 </a>
               </div>
 
-              <button type="button" onclick="downloadCapodannoICS()"
+              <button id="cal-btn-capodanno" type="button" onclick="downloadCapodannoICS()"
                       title="Salva promemoria nel calendario del telefono o computer"
                       class="inline-flex items-center justify-center gap-1.5 text-[10.5px] sm:text-[11px] font-medium text-white hover:text-emerald-200 bg-navy-dark/90 hover:bg-platano-light/20 border border-white/20 hover:border-platano-light/50 px-3 py-1 rounded-full transition cursor-pointer whitespace-nowrap">
                 <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-platano-light shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
@@ -1709,10 +1728,34 @@
             </div>
           </div>
 
-          <!-- Corpo Scheda Capodanno 2027 (Senza doppio scroll su smartphone: scorre direttamente il foglio esterno) -->
+          <!-- Corpo Scheda Capodanno 2027 -->
           <div class="p-3.5 sm:p-5 flex flex-col">
+            <!-- Nota Instagram Archivio (visibile automaticamente ad evento concluso) -->
+            <div id="ig-archive-note-capodanno" class="hidden ig-archive-banner rounded-xl p-3 sm:p-3.5 mb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div class="flex items-start sm:items-center gap-2.5 min-w-0">
+                <span class="w-8 h-8 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center text-platano-goldLight shrink-0 mt-0.5 sm:mt-0">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                  </svg>
+                </span>
+                <div class="min-w-0">
+                  <span class="block text-[10.5px] uppercase tracking-wider text-platano-goldLight font-bold leading-tight">Evento Archiviato • Ricordi della Serata</span>
+                  <p class="text-[11px] sm:text-xs text-white/95 leading-snug mt-0.5">
+                    Tutte le <strong class="font-semibold text-white">foto e i video ufficiali</strong> dell’evento sono pubblicati sulla pagina Instagram <strong class="text-platano-goldLight">@prolocoscb</strong>.
+                  </p>
+                </div>
+              </div>
+              <a href="https://www.instagram.com/prolocoscb" target="_blank" rel="noopener noreferrer"
+                 class="cta-btn ig-cta-pill self-start sm:self-center text-[11px] font-bold px-3.5 py-2 rounded-full inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap">
+                <span>Guarda su Instagram</span>
+                <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
+                </svg>
+              </a>
+            </div>
+
             <div id="capodanno-scroll-area" class="popup-stagger popup-stagger-2 max-h-none overflow-visible grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-3.5 items-stretch">
-              <!-- COLONNA SINISTRA (lg: 7 col): MENÙ DELLA SERATA -->
+              <!-- COLONNA SINISTRA: MENÙ DELLA SERATA -->
               <section aria-labelledby="capodanno-menu-heading" class="lg:col-span-7 flex flex-col justify-between rounded-xl bg-white/[0.045] border border-platano-gold/30 p-3 sm:p-4 space-y-2.5 sm:space-y-3">
                 <div class="space-y-2.5 sm:space-y-3">
                   <div class="flex items-start justify-between gap-2">
@@ -1795,7 +1838,7 @@
                 </div>
               </section>
 
-              <!-- COLONNA DESTRA (lg: 5 col): INTRATTENIMENTO & EXTRA DELLA SERATA -->
+              <!-- COLONNA DESTRA: INTRATTENIMENTO & EXTRA DELLA SERATA -->
               <section aria-labelledby="capodanno-extra-heading" class="lg:col-span-5 event-card-stagger event-card-d6 rounded-xl bg-gradient-to-br from-festive-crimson/35 via-[#172342] to-platano-gold/[0.16] border border-platano-gold/45 shadow-[0_12px_32px_rgba(0,0,0,0.42)] p-3 sm:p-4 flex flex-col justify-between gap-2.5">
                 <div class="space-y-2.5">
                   <div class="flex items-center gap-2">
@@ -1813,7 +1856,6 @@
                   </div>
 
                   <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2">
-                    <!-- 1. Musica & Balli -->
                     <div class="relative overflow-hidden rounded-lg bg-[#00112B]/[0.72] backdrop-blur-md border border-festive-crimsonLight/50 shadow-[0_6px_18px_rgba(0,0,0,0.34),inset_0_1px_0_rgba(255,255,255,0.08)] p-2.5 sm:p-3">
                       <span class="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-festive-crimson via-festive-crimsonLight to-platano-gold/75" aria-hidden="true"></span>
                       <div class="flex items-center justify-between gap-1.5 mb-1 pt-0.5">
@@ -1832,7 +1874,6 @@
                       </p>
                     </div>
 
-                    <!-- 2. Grande Tombola -->
                     <div class="relative overflow-hidden rounded-lg bg-[#00112B]/[0.72] backdrop-blur-md border border-platano-gold/50 shadow-[0_6px_18px_rgba(0,0,0,0.34),inset_0_1px_0_rgba(255,255,255,0.08)] p-2.5 sm:p-3">
                       <span class="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-platano-gold/70 via-platano-gold to-platano-goldLight" aria-hidden="true"></span>
                       <div class="flex items-center justify-between gap-1.5 mb-1 pt-0.5">
@@ -1851,7 +1892,6 @@
                       </p>
                     </div>
 
-                    <!-- 3. Angolo Bar -->
                     <div class="relative overflow-hidden rounded-lg bg-[#00112B]/[0.72] backdrop-blur-md border border-platano-light/50 shadow-[0_6px_18px_rgba(0,0,0,0.34),inset_0_1px_0_rgba(255,255,255,0.08)] p-2.5 sm:p-3">
                       <span class="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-platano-dark via-platano-light to-emerald-300/80" aria-hidden="true"></span>
                       <div class="flex items-center justify-between gap-1.5 mb-1 pt-0.5">
@@ -1880,10 +1920,9 @@
                 </div>
               </section>
 
-              <!-- FASCIA INFERIORE A TUTTA LARGHEZZA (lg: 12 col): PRENOTAZIONI, CAPIENZA MAX 170 POSTI & CONTATTI -->
+              <!-- FASCIA INFERIORE: PRENOTAZIONI, CAPIENZA MAX 170 POSTI & CONTATTI -->
               <div class="lg:col-span-12 event-card-stagger event-card-d7 rounded-xl bg-platano-light/[0.11] border border-platano-light/40 p-3 sm:p-3.5 space-y-2.5 text-xs">
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 lg:gap-4">
-                  <!-- Intestazione + Scadenza -->
                   <div class="flex items-start gap-2.5 lg:max-w-md">
                     <span class="w-7 h-7 rounded-lg bg-platano-light/20 border border-platano-light/45 flex items-center justify-center text-emerald-300 shrink-0 mt-0.5">
                       <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
@@ -1903,7 +1942,6 @@
                     </div>
                   </div>
 
-                  <!-- Punti vendita con Google Maps + Contatti WhatsApp precompilati -->
                   <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 flex-1">
                     <a href="https://www.google.com/maps/search/?api=1&query=Alimentari+Casella%2C+27010+Santa+Cristina+e+Bissone+PV"
                        target="_blank" rel="noopener noreferrer"
@@ -1948,7 +1986,7 @@
                   </div>
                 </div>
 
-                <!-- Nota Allergeni (Reg. UE 1169/2011) -->
+                <!-- Nota Allergeni -->
                 <div class="pt-2 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <p class="text-[10.5px] sm:text-[11px] text-white/80 leading-snug">
                     Eventuali allergie o intolleranze alimentari vanno segnalate al momento della prenotazione (Reg. UE 1169/2011).
@@ -1979,7 +2017,7 @@
                   </svg>
                   <span>Chiedi info</span>
                 </button>
-                <button type="button" onclick="morphPopupView('event')"
+                <button id="switch-to-natale-btn" type="button" onclick="morphPopupView('event')"
                         class="col-span-2 sm:col-span-1 cta-btn bg-festive-crimson/35 hover:bg-festive-crimson/55 border border-platano-gold/45 text-platano-goldLight hover:text-white font-medium text-xs px-3.5 py-2.5 rounded-full inline-flex items-center justify-center gap-1.5 transition cursor-pointer whitespace-nowrap">
                   <span>← Natale 13 Dic</span>
                 </button>
@@ -2011,7 +2049,6 @@
             </p>
           </div>
 
-          <!-- Box Assistente AI -->
           <div class="popup-stagger popup-stagger-2 shrink-0 rounded-xl bg-gradient-to-br from-platano-gold/15 via-navy-dark/90 to-emerald-950/40 border border-platano-gold/45 p-3 mb-3 space-y-2.5">
             <div class="relative flex items-center">
               <label for="allergen-ai-input" class="sr-only">Chiedi all'assistente allergeni</label>
@@ -2028,17 +2065,12 @@
               </button>
             </div>
 
-            <!-- Chip Rapidi Allergeni Principali -->
             <div id="allergen-chips" class="flex flex-wrap gap-1.5" role="group" aria-label="Filtra per allergene rapido"></div>
-
-            <!-- Risposta Sintetica dell'Assistente AI -->
             <div id="allergen-ai-summary" class="rounded-lg bg-navy-dark/85 border border-white/15 px-3 py-2 text-[11px] sm:text-xs text-white/95 leading-snug"></div>
           </div>
 
-          <!-- Elenco Scorrevole Portate Analizzate -->
           <div id="allergens-scroll-area" class="popup-stagger popup-stagger-3 scroll-fade-container max-h-[34vh] sm:max-h-[40vh] overflow-y-auto custom-scroll pr-1 pb-2 space-y-2"></div>
 
-          <!-- Footer Guida Allergeni con WhatsApp Dedicato + Email Direttivo -->
           <div class="popup-stagger popup-stagger-4 shrink-0 mt-3 pt-3 border-t border-white/15 space-y-2.5">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl bg-[#25D366]/[0.08] border border-[#25D366]/35 px-3 py-2">
               <div class="min-w-0">
@@ -2081,7 +2113,7 @@
                   </svg>
                   <span id="share-allergeni-label">Condividi</span>
                 </button>
-                <button type="button" onclick="morphPopupView('write', 'Segnalazione allergie / intolleranze Capodanno 2027', 'allergens')"
+                <button type="button" onclick="openAllergenEmailForm()"
                         class="cta-btn bg-white/10 hover:bg-white/20 border border-white/20 text-white font-medium text-xs px-3.5 py-2 rounded-full inline-flex items-center justify-center transition cursor-pointer whitespace-nowrap">
                   Scrivi via Email
                 </button>
@@ -2096,7 +2128,6 @@
 
         <!-- Vista 0C: Evento Natale in Piazza — 13 Dicembre 2026 -->
         <div id="view-event" aria-hidden="true" class="modal-view-panel hidden flex flex-col">
-          <!-- Header Tipografico Natale in Piazza -->
           <div class="popup-stagger popup-stagger-1 shrink-0 relative border-b border-platano-gold/35 bg-gradient-to-br from-[#421017] via-[#271825] to-[#0E192E]">
             <div class="pt-4 pb-3.5 sm:pt-5 sm:pb-4 px-11 sm:px-14 flex flex-col items-center justify-center gap-1 sm:gap-1.5 text-center relative w-full">
               <span class="event-modal-kicker inline-flex items-center justify-center gap-1 sm:gap-1.5 uppercase tracking-[0.11em] sm:tracking-[0.26em] text-platano-goldLight leading-none max-w-full">
@@ -2109,7 +2140,6 @@
               </h2>
             </div>
 
-            <!-- Barra Info Adattiva -->
             <div class="bg-[#00112B]/80 border-t border-white/10 px-3 sm:px-7 py-2 sm:py-2.5 relative z-10 flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-1.5 sm:gap-2">
               <div class="flex items-center justify-center gap-1.5 sm:gap-2 flex-wrap">
                 <span class="inline-flex items-center justify-center gap-1 text-[10px] sm:text-[11px] uppercase tracking-[0.05em] sm:tracking-[0.12em] font-bold px-2.5 py-1 rounded-full bg-festive-crimsonLight/30 text-platano-goldLight border border-platano-gold/45 whitespace-nowrap">
@@ -2137,7 +2167,7 @@
                 </a>
               </div>
 
-              <button type="button" onclick="downloadNataleICS()"
+              <button id="cal-btn-natale" type="button" onclick="downloadNataleICS()"
                       title="Salva promemoria nel calendario del telefono o computer"
                       class="inline-flex items-center justify-center gap-1.5 text-[10.5px] sm:text-[11px] font-medium text-white hover:text-emerald-200 bg-navy-dark/90 hover:bg-platano-light/20 border border-white/20 hover:border-platano-light/50 px-3 py-1 rounded-full transition cursor-pointer whitespace-nowrap">
                 <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-platano-light shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
@@ -2148,10 +2178,34 @@
             </div>
           </div>
 
-          <!-- Corpo Scheda Natale in Piazza (Senza doppio scroll su smartphone) -->
+          <!-- Corpo Scheda Natale in Piazza -->
           <div class="p-3.5 sm:p-6 flex flex-col">
+            <!-- Nota Instagram Archivio (visibile automaticamente ad evento concluso) -->
+            <div id="ig-archive-note-natale" class="hidden ig-archive-banner rounded-xl p-3 sm:p-3.5 mb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div class="flex items-start sm:items-center gap-2.5 min-w-0">
+                <span class="w-8 h-8 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center text-platano-goldLight shrink-0 mt-0.5 sm:mt-0">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                  </svg>
+                </span>
+                <div class="min-w-0">
+                  <span class="block text-[10.5px] uppercase tracking-wider text-platano-goldLight font-bold leading-tight">Evento Archiviato • Ricordi del Pomeriggio</span>
+                  <p class="text-[11px] sm:text-xs text-white/95 leading-snug mt-0.5">
+                    Tutte le <strong class="font-semibold text-white">foto e i video ufficiali</strong> dell’evento sono pubblicati sulla pagina Instagram <strong class="text-platano-goldLight">@prolocoscb</strong>.
+                  </p>
+                </div>
+              </div>
+              <a href="https://www.instagram.com/prolocoscb" target="_blank" rel="noopener noreferrer"
+                 class="cta-btn ig-cta-pill self-start sm:self-center text-[11px] font-bold px-3.5 py-2 rounded-full inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap">
+                <span>Guarda su Instagram</span>
+                <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
+                </svg>
+              </a>
+            </div>
+
             <div id="event-scroll-area" class="popup-stagger popup-stagger-2 max-h-none overflow-visible grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 items-stretch">
-              <!-- COLONNA SINISTRA (lg: 7 col): PROGRAMMA IN PIAZZA & LABORATORIO CREATIVO -->
+              <!-- COLONNA SINISTRA: PROGRAMMA IN PIAZZA & LABORATORIO CREATIVO -->
               <section aria-labelledby="natale-programma-heading" class="lg:col-span-7 flex flex-col justify-between rounded-xl bg-white/[0.045] border border-platano-gold/30 p-3 sm:p-4 space-y-2.5 sm:space-y-3">
                 <div class="space-y-2.5 sm:space-y-3">
                   <div class="flex items-center justify-between gap-2">
@@ -2173,7 +2227,6 @@
                     </span>
                   </div>
 
-                  <!-- Laboratorio Creativo su Prenotazione (Evidenza Principale) -->
                   <div class="event-card-stagger event-card-d1 rounded-xl bg-gradient-to-br from-platano-dark/25 via-navy-dark/80 to-platano-gold/15 border border-platano-light/45 p-3 space-y-2">
                     <div class="flex flex-wrap items-center justify-between gap-1.5">
                       <span class="text-[11px] uppercase tracking-wider text-emerald-300 font-bold">Laboratorio Creativo (Su prenotazione)</span>
@@ -2197,7 +2250,7 @@
                       <p class="text-[11px] text-white/90 leading-snug">
                         Ogni bambino porterà a casa <strong class="text-white font-semibold">3 decorazioni in legno e un dolcetto</strong>.
                       </p>
-                      <a href="tel:+393466318049"
+                      <a id="natale-lab-phone" href="tel:+393466318049"
                          class="cta-btn inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full bg-platano-dark/65 hover:bg-platano-dark border border-platano-light/70 text-white text-[11px] font-semibold transition shrink-0 whitespace-nowrap">
                         <svg class="w-3.5 h-3.5 text-emerald-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                           <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
@@ -2207,7 +2260,6 @@
                     </div>
                   </div>
 
-                  <!-- Griglia Attività in Piazza -->
                   <div class="grid grid-cols-1 min-[420px]:grid-cols-2 gap-2 sm:gap-2.5 text-xs">
                     <div class="event-card-stagger event-card-d2 rounded-lg bg-navy-dark/70 border border-white/15 p-2.5 sm:p-3">
                       <span class="block text-[10.5px] sm:text-[11px] uppercase tracking-wider text-platano-goldLight font-semibold mb-1">Babbo Natale &amp; Letterine</span>
@@ -2240,7 +2292,7 @@
                 </div>
               </section>
 
-              <!-- COLONNA DESTRA (lg: 5 col): CONCORSI DI NATALE & PREMIAZIONE -->
+              <!-- COLONNA DESTRA: CONCORSI DI NATALE & PREMIAZIONE -->
               <div class="lg:col-span-5 flex flex-col justify-between gap-3 sm:gap-3.5">
                 <section aria-labelledby="natale-concorsi-heading" class="event-card-stagger event-card-d6 rounded-xl bg-gradient-to-br from-festive-crimson/35 via-[#172342] to-platano-gold/[0.16] border border-platano-gold/45 shadow-[0_12px_32px_rgba(0,0,0,0.42)] p-3 sm:p-4 space-y-2.5">
                   <div class="flex items-center justify-between gap-2">
@@ -2260,7 +2312,6 @@
                   </div>
 
                   <div class="space-y-2">
-                    <!-- Concorso 1 -->
                     <div class="relative overflow-hidden rounded-lg bg-[#00112B]/[0.72] backdrop-blur-md border border-festive-crimsonLight/50 p-2.5 sm:p-3">
                       <span class="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-festive-crimson via-festive-crimsonLight to-platano-gold/75" aria-hidden="true"></span>
                       <div class="flex items-center justify-between gap-1.5 mb-1 pt-0.5">
@@ -2275,7 +2326,6 @@
                       </p>
                     </div>
 
-                    <!-- Concorso 2 -->
                     <div class="relative overflow-hidden rounded-lg bg-[#00112B]/[0.72] backdrop-blur-md border border-platano-gold/50 p-2.5 sm:p-3">
                       <span class="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-platano-gold/70 via-platano-gold to-platano-goldLight" aria-hidden="true"></span>
                       <div class="flex items-center justify-between gap-1.5 mb-1 pt-0.5">
@@ -2294,15 +2344,15 @@
                 <!-- Scadenze & Iscrizioni Concorsi -->
                 <div class="rounded-xl bg-platano-light/[0.11] border border-platano-light/40 p-3 sm:p-3.5 space-y-2 text-xs">
                   <div class="flex items-center justify-between gap-1.5">
-                    <span class="text-[11px] uppercase tracking-wider text-emerald-300 font-bold leading-tight">Iscrizioni Concorsi</span>
-                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-festive-crimsonLight/35 border border-festive-crimsonLight/60 text-white text-[10] font-bold leading-none whitespace-nowrap">
+                    <span id="natale-contests-heading" class="text-[11px] uppercase tracking-wider text-emerald-300 font-bold leading-tight">Iscrizioni Concorsi</span>
+                    <span id="natale-contests-badge" class="inline-flex items-center px-2 py-0.5 rounded-full bg-festive-crimsonLight/35 border border-festive-crimsonLight/60 text-white text-[10px] font-bold leading-none whitespace-nowrap">
                       Entro 30 Novembre
                     </span>
                   </div>
-                  <p class="text-[11px] text-white/90 leading-snug">
+                  <p id="natale-contests-desc" class="text-[11px] text-white/90 leading-snug">
                     Comunica nome del bambino, età e recapito genitore entro il <strong class="text-white">30 novembre</strong>; invio foto delle creazioni entro il <strong class="text-white">10 dicembre</strong>.
                   </p>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-0.5">
+                  <div id="natale-contests-contacts" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-0.5">
                     <a href="tel:+393442669194"
                        class="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-navy-dark/85 hover:bg-platano-light/20 border border-platano-light/35 text-white text-[11px] font-semibold transition text-center leading-tight whitespace-nowrap">
                       <svg class="w-3.5 h-3.5 text-platano-light shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
@@ -2329,12 +2379,12 @@
                   </svg>
                   <span id="share-natale-label">Condividi</span>
                 </button>
-                <button type="button" onclick="morphPopupView('write', 'Informazioni Natale in Piazza — 13 Dicembre 2026', 'event')"
+                <button type="button" onclick="morphPopupView('archive')"
                         class="cta-btn bg-white/10 hover:bg-white/20 border border-white/20 text-white font-medium text-xs px-3 py-2.5 rounded-full inline-flex items-center justify-center gap-1.5 transition cursor-pointer whitespace-nowrap">
-                  <svg class="w-3.5 h-3.5 text-platano-goldLight shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  <svg class="w-3.5 h-3.5 text-platano-gold shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
                   </svg>
-                  <span>Chiedi info</span>
+                  <span>Archivio</span>
                 </button>
                 <button type="button" onclick="morphPopupView('capodanno')"
                         class="col-span-2 sm:col-span-1 cta-btn bg-platano-gold/20 hover:bg-platano-gold/35 border border-platano-gold/55 text-platano-goldLight hover:text-white font-medium text-xs px-3.5 py-2.5 rounded-full inline-flex items-center justify-center gap-1.5 transition cursor-pointer whitespace-nowrap">
@@ -2366,9 +2416,7 @@
               Nata dall’impegno di cittadini e volontari del territorio, l’associazione promuove la vita sociale, le tradizioni, la cultura e le eccellenze locali di <strong class="font-medium text-white">Santa Cristina e Bissone</strong>, in provincia di Pavia.
             </p>
 
-            <!-- Scheda Anagrafica e Istituzionale Strutturata -->
             <div class="popup-stagger popup-stagger-3 space-y-2.5 text-xs">
-              <!-- Blocco Presidente & Sede -->
               <div class="rounded-xl bg-white/[0.045] border border-white/15 p-3 sm:p-3.5 space-y-3">
                 <div class="flex items-start sm:items-center justify-between gap-2">
                   <div class="flex items-center gap-2.5 min-w-0">
@@ -2408,39 +2456,71 @@
                 </div>
               </div>
 
-              <!-- Blocco Dati Fiscali (2 Colonne) -->
-              <div class="grid grid-cols-2 gap-2.5">
-                <div class="rounded-xl bg-white/[0.045] border border-white/15 px-3.5 py-2.5">
-                  <span class="block text-[11px] uppercase tracking-wider text-white/75 mb-0.5">Codice Fiscale</span>
-                  <span class="font-mono text-[13px] font-medium text-white tracking-wide select-all">90010240183</span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="rounded-xl bg-white/[0.045] border border-white/15 px-3.5 py-2.5 flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <span class="block text-[11px] uppercase tracking-wider text-white/75 mb-0.5">Codice Fiscale</span>
+                    <span class="font-mono text-[13px] font-medium text-white tracking-wide select-all">90010240183</span>
+                  </div>
+                  <button type="button" onclick="copyInstitutionalField('90010240183', this, 'Codice Fiscale')"
+                          aria-label="Copia Codice Fiscale 90010240183"
+                          class="copy-chip-btn">
+                    <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                    </svg>
+                    <span>Copia</span>
+                  </button>
                 </div>
-                <div class="rounded-xl bg-white/[0.045] border border-white/15 px-3.5 py-2.5">
-                  <span class="block text-[11px] uppercase tracking-wider text-white/75 mb-0.5">Partita IVA</span>
-                  <span class="font-mono text-[13px] font-medium text-white tracking-wide select-all">03048290187</span>
+                <div class="rounded-xl bg-white/[0.045] border border-white/15 px-3.5 py-2.5 flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <span class="block text-[11px] uppercase tracking-wider text-white/75 mb-0.5">Partita IVA</span>
+                    <span class="font-mono text-[13px] font-medium text-white tracking-wide select-all">03048290187</span>
+                  </div>
+                  <button type="button" onclick="copyInstitutionalField('03048290187', this, 'Partita IVA')"
+                          aria-label="Copia Partita IVA 03048290187"
+                          class="copy-chip-btn">
+                    <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                    </svg>
+                    <span>Copia</span>
+                  </button>
                 </div>
               </div>
 
-              <!-- Blocco Recapiti Ufficiali (Ricostruiti dinamicamente via JS per antispam) -->
               <div class="rounded-xl bg-white/[0.045] border border-white/15 p-3.5 space-y-2.5">
                 <div class="flex items-center justify-between gap-2">
                   <span class="text-[11px] uppercase tracking-wider text-white/75 shrink-0">Email</span>
-                  <span id="about-email-slot" class="font-mono text-[12px] font-medium text-emerald-300 truncate">
-                    <noscript>Attiva JavaScript per visualizzare l’email</noscript>
-                  </span>
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span id="about-email-slot" class="font-mono text-[12px] font-medium text-emerald-300 truncate">
+                      <noscript>Attiva JavaScript per visualizzare l’email</noscript>
+                    </span>
+                    <button type="button" onclick="copyInstitutionalField(OFFICIAL_EMAIL, this, 'Email')"
+                            aria-label="Copia indirizzo Email"
+                            class="copy-chip-btn">
+                      <span>Copia</span>
+                    </button>
+                  </div>
                 </div>
                 <div class="h-[1px] bg-white/10"></div>
                 <div class="flex items-center justify-between gap-2">
                   <span class="text-[11px] uppercase tracking-wider text-white/75 shrink-0">PEC</span>
-                  <span id="about-pec-slot" class="font-mono text-[12px] font-medium text-emerald-300 truncate">
-                    <noscript>Attiva JavaScript per visualizzare la PEC</noscript>
-                  </span>
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span id="about-pec-slot" class="font-mono text-[12px] font-medium text-emerald-300 truncate">
+                      <noscript>Attiva JavaScript per visualizzare la PEC</noscript>
+                    </span>
+                    <button type="button" onclick="copyInstitutionalField(OFFICIAL_PEC, this, 'PEC')"
+                            aria-label="Copia indirizzo PEC"
+                            class="copy-chip-btn">
+                      <span>Copia</span>
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
           <div class="popup-stagger popup-stagger-4 shrink-0 mt-5 pt-3.5 border-t border-white/15 flex items-center justify-between gap-2.5">
-            <button type="button" onclick="morphPopupView('write', 'Disponibilità ad aiutare la Pro Loco', 'about')"
+            <button type="button" onclick="morphPopupView('write', 'Disponibilità ad aiutare la Pro Loco', 'about', 'Buongiorno,\nvorrei dare la mia disponibilità per collaborare con la Pro Loco di Santa Cristina e Bissone.')"
                     class="cta-btn bg-gradient-to-r from-platano-dark to-platano-light hover:brightness-110 text-white shadow-md shadow-black/30 border border-white/15 font-semibold text-xs px-4 sm:px-5 py-2.5 rounded-full inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
               <span>Collabora con noi</span>
               <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
@@ -2474,7 +2554,6 @@
           </div>
 
           <div id="board-scroll-area" class="popup-stagger popup-stagger-2 scroll-fade-container flex-1 min-h-0 max-h-[48vh] overflow-y-auto custom-scroll pr-1 pb-3 space-y-3.5 text-xs">
-            <!-- Sezione 1: Consiglio di Amministrazione -->
             <div>
               <div class="flex items-center justify-between px-1 mb-1.5">
                 <span class="text-[11px] uppercase tracking-[0.16em] text-emerald-300 font-semibold">Consiglio di Amministrazione</span>
@@ -2559,7 +2638,6 @@
               </div>
             </div>
 
-            <!-- Sezione 2: Collegio dei Revisori dei Conti -->
             <div>
               <div class="flex items-center justify-between px-1 mb-1.5">
                 <span class="text-[11px] uppercase tracking-[0.16em] text-platano-goldLight font-semibold">Collegio dei Revisori dei Conti</span>
@@ -2615,20 +2693,31 @@
             <span class="block text-[11px] uppercase tracking-[0.22em] text-platano-goldLight font-semibold">Memoria &amp; Territorio</span>
             <h2 id="view-archive-title" class="font-serif text-2xl sm:text-3xl font-semibold mt-1 mb-1 text-white">Archivio Eventi</h2>
             <p class="text-xs text-white/85 font-light leading-relaxed mb-3.5">
-              Tutte le iniziative organizzate dalla Pro Loco di Santa Cristina e Bissone. Tocca una scheda per rivedere programma e dettagli.
+              Tutte le iniziative organizzate dalla Pro Loco di Santa Cristina e Bissone. Tocca una scheda per rivedere programma, dettagli e il link agli scatti ufficiali.
             </p>
           </div>
 
           <div id="archive-scroll-area" class="popup-stagger popup-stagger-2 scroll-fade-container flex-1 min-h-0 max-h-[48vh] overflow-y-auto custom-scroll pr-1 pb-2 space-y-2.5 text-xs">
-            <!-- Scheda Evento 1: Gran Cenone di Capodanno 2027 -->
-            <div class="rounded-xl bg-white/[0.045] border border-platano-gold/35 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <!-- Messaggio automatico se nessun evento è ancora concluso -->
+            <div id="archive-empty-state" class="hidden rounded-xl bg-white/[0.045] border border-white/15 p-5 text-center space-y-1.5">
+              <span class="block text-sm font-serif text-platano-goldLight font-semibold">Nessun evento ancora archiviato</span>
+              <p class="text-[11.5px] text-white/80 leading-relaxed">
+                Gli eventi della stagione sono attualmente in programma nella schermata principale. Al termine di ciascuna iniziativa troverai qui la relativa scheda e i ricordi fotografici.
+              </p>
+            </div>
+
+            <!-- Scheda Evento 1: Gran Cenone di Capodanno 2027 (visibile in archivio solo ad evento concluso) -->
+            <div id="archive-card-capodanno" class="hidden rounded-xl bg-white/[0.045] border border-platano-gold/35 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div class="min-w-0 space-y-1">
                 <div class="flex items-center gap-2 flex-wrap">
                   <span class="text-[10.5px] uppercase tracking-wider text-platano-goldLight font-bold">31 Dicembre 2026</span>
-                  <span id="archive-status-capodanno" class="px-2 py-0.5 rounded-full bg-platano-gold/20 border border-platano-gold/45 text-platano-goldLight text-[9.5px] font-bold uppercase tracking-wider leading-none">In programma</span>
+                  <span id="archive-status-capodanno" class="px-2 py-0.5 rounded-full bg-platano-gold/20 border border-platano-gold/45 text-platano-goldLight text-[9.5px] font-bold uppercase tracking-wider leading-none">Evento concluso</span>
                 </div>
                 <h3 class="font-serif text-lg font-semibold text-white leading-tight">Gran Cenone di Capodanno 2027</h3>
                 <p class="text-[11px] text-white/80 leading-snug">Palestra Comunale • Menù fisso, musica e balli anni ’70–oggi, Grande Tombola e brindisi di mezzanotte.</p>
+                <p id="archive-ig-hint-capodanno" class="text-[10.5px] text-platano-goldLight pt-0.5">
+                  📸 Foto e video della serata disponibili su <a href="https://www.instagram.com/prolocoscb" target="_blank" rel="noopener noreferrer" class="underline font-semibold hover:text-white">@prolocoscb</a>
+                </p>
               </div>
               <button type="button" onclick="morphPopupView('capodanno')"
                       class="cta-btn self-start sm:self-center gold-event-btn font-bold text-[11px] px-4 py-2 rounded-full inline-flex items-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap">
@@ -2639,15 +2728,18 @@
               </button>
             </div>
 
-            <!-- Scheda Evento 2: Natale in Piazza 2026 -->
-            <div class="rounded-xl bg-white/[0.045] border border-festive-crimsonLight/45 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <!-- Scheda Evento 2: Natale in Piazza 2026 (visibile in archivio solo ad evento concluso) -->
+            <div id="archive-card-natale" class="hidden rounded-xl bg-white/[0.045] border border-festive-crimsonLight/45 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div class="min-w-0 space-y-1">
                 <div class="flex items-center gap-2 flex-wrap">
                   <span class="text-[10.5px] uppercase tracking-wider text-emerald-300 font-bold">13 Dicembre 2026</span>
-                  <span id="archive-status-natale" class="px-2 py-0.5 rounded-full bg-festive-crimsonLight/30 border border-festive-crimsonLight/55 text-platano-goldLight text-[9.5px] font-bold uppercase tracking-wider leading-none">In programma</span>
+                  <span id="archive-status-natale" class="px-2 py-0.5 rounded-full bg-festive-crimsonLight/30 border border-festive-crimsonLight/55 text-platano-goldLight text-[9.5px] font-bold uppercase tracking-wider leading-none">Evento concluso</span>
                 </div>
                 <h3 class="font-serif text-lg font-semibold text-white leading-tight">Natale in Piazza — Aspettando Natale</h3>
                 <p class="text-[11px] text-white/80 leading-snug">Piazza San Giovanni Paolo II • Laboratorio creativo, Babbo Natale, truccabimbi, merenda calda e Concorsi di Natale.</p>
+                <p id="archive-ig-hint-natale" class="text-[10.5px] text-platano-goldLight pt-0.5">
+                  📸 Foto e video dell’evento disponibili su <a href="https://www.instagram.com/prolocoscb" target="_blank" rel="noopener noreferrer" class="underline font-semibold hover:text-white">@prolocoscb</a>
+                </p>
               </div>
               <button type="button" onclick="morphPopupView('event')"
                       class="cta-btn self-start sm:self-center crimson-event-btn font-bold text-[11px] px-4 py-2 rounded-full inline-flex items-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap">
@@ -2660,7 +2752,10 @@
           </div>
 
           <div class="popup-stagger popup-stagger-3 shrink-0 mt-4 pt-3.5 border-t border-white/15 flex items-center justify-between gap-3">
-            <span class="text-[11px] text-white/75">Stagione 2026 / 2027</span>
+            <a href="https://www.instagram.com/prolocoscb" target="_blank" rel="noopener noreferrer"
+               class="text-[11px] text-platano-goldLight hover:text-white underline decoration-platano-gold/50 transition">
+              Galleria foto &amp; video su Instagram →
+            </a>
             <button type="button" onclick="closeMainPopup()"
                     class="cta-btn bg-white/15 hover:bg-white/25 text-white font-medium text-xs px-5 py-2.5 rounded-full transition cursor-pointer">
               Chiudi
@@ -2819,7 +2914,43 @@
       requestAnimationFrame(() => { announcer.textContent = text; });
     }
 
-    // 1. Ricostruzione dinamica degli indirizzi Email e PEC per protezione antispam
+    // Utility Copia Rapida (C.F., P.IVA, Email, PEC)
+    async function copyInstitutionalField(valueToCopy, btnEl, fieldLabel) {
+      if (!valueToCopy) return;
+      let copied = false;
+      try {
+        const tmp = document.createElement('input');
+        tmp.value = valueToCopy;
+        tmp.setAttribute('readonly', '');
+        tmp.style.position = 'fixed';
+        tmp.style.opacity = '0';
+        document.body.appendChild(tmp);
+        tmp.select();
+        copied = document.execCommand('copy');
+        document.body.removeChild(tmp);
+      } catch (e) {}
+
+      if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(valueToCopy);
+          copied = true;
+        } catch (err) {}
+      }
+
+      if (btnEl) {
+        const labelSpan = btnEl.querySelector('span') || btnEl;
+        const originalText = labelSpan.textContent;
+        btnEl.classList.add('is-copied');
+        labelSpan.textContent = '✓ Copiato';
+        announceSR(`${fieldLabel} copiato negli appunti`);
+        setTimeout(() => {
+          btnEl.classList.remove('is-copied');
+          labelSpan.textContent = originalText;
+        }, 1800);
+      }
+    }
+
+    // 1. Ricostruzione dinamica degli indirizzi Email e PEC
     const CONTACT_USER = 'prolocoscb.pv';
     const EMAIL_DOMAIN = 'proton.me';
     const PEC_DOMAIN = 'ionospec.it';
@@ -2868,7 +2999,7 @@
       }
     })();
 
-    // 2. Carosello Paesaggistico Aereo con target touch ampliati WCAG 2.2
+    // 2. Carosello Paesaggistico Aereo
     const slidesData = [
       {
         image: 'IMG_0119.jpeg',
@@ -3017,7 +3148,7 @@
       slideInterval = setInterval(() => goToSlide(currentIndex + 1, false), SLIDE_DURATION);
     }
 
-    // 3. Nevicata Soffice & Ottimizzata (rispetta prefers-reduced-motion anche in JS)
+    // 3. Nevicata Soffice
     const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const snowCanvas = document.getElementById('snow-canvas');
     const snowCtx = snowCanvas ? snowCanvas.getContext('2d', { alpha: true }) : null;
@@ -3143,37 +3274,26 @@
       syncSnowToggleUI();
       announceSR(snowEnabled ? 'Effetto neve attivato' : 'Effetto neve disattivato');
       if (snowEnabled) {
-        if (!snowflakes.length) {
-          resizeSnowCanvas(true);
-        }
+        if (!snowflakes.length) resizeSnowCanvas(true);
         startSnowLoop();
       } else {
         stopSnowLoop();
-        if (snowCtx && snowCanvas) {
-          snowCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-        }
+        if (snowCtx && snowCanvas) snowCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
       }
     }
 
     syncSnowToggleUI();
     if (snowCanvas && snowCtx) {
       resizeSnowCanvas(true);
-      if (snowEnabled) {
-        startSnowLoop();
-      }
-      window.addEventListener('resize', () => {
-        resizeSnowCanvas(false);
-      }, { passive: true });
+      if (snowEnabled) startSnowLoop();
+      window.addEventListener('resize', () => resizeSnowCanvas(false), { passive: true });
       document.addEventListener('visibilitychange', () => {
-        if (document.hidden) {
-          stopSnowLoop();
-        } else {
-          startSnowLoop();
-        }
+        if (document.hidden) stopSnowLoop();
+        else startSnowLoop();
       });
     }
 
-    // 4. Supporto Swipe Touch su iPad/Smartphone
+    // 4. Supporto Swipe Touch
     let touchStartX = 0;
     let touchStartY = 0;
     let isMultiTouchGesture = false;
@@ -3207,7 +3327,7 @@
       }
     }, { passive: true });
 
-    // 5. Gestione Modali con Focus Trap, Inert, aria-labelledby Dinamico e Animazione iOS Fluida
+    // 5. Gestione Modali
     const modalTimers = {};
     const VIEW_IDS = {
       event: 'view-event',
@@ -3243,14 +3363,8 @@
     let lastPrivacyFocusedElement = null;
 
     function clearMorphTimers() {
-      if (morphTimerPhase1) {
-        clearTimeout(morphTimerPhase1);
-        morphTimerPhase1 = null;
-      }
-      if (morphTimerPhase2) {
-        clearTimeout(morphTimerPhase2);
-        morphTimerPhase2 = null;
-      }
+      if (morphTimerPhase1) { clearTimeout(morphTimerPhase1); morphTimerPhase1 = null; }
+      if (morphTimerPhase2) { clearTimeout(morphTimerPhase2); morphTimerPhase2 = null; }
     }
 
     function getFocusableElements(containerEl) {
@@ -3295,15 +3409,10 @@
     function syncBodyScrollLock() {
       const anyOpen = ['main-popup', 'privacy-popup'].some(isModalOpen);
       document.body.classList.toggle('modal-open', anyOpen);
-      if (swipeArea) {
-        swipeArea.inert = anyOpen;
-      }
+      if (swipeArea) swipeArea.inert = anyOpen;
       snowPausedByModal = anyOpen;
-      if (anyOpen) {
-        stopSnowLoop();
-      } else {
-        startSnowLoop();
-      }
+      if (anyOpen) stopSnowLoop();
+      else startSnowLoop();
     }
 
     function syncMainPopupWidth(viewName) {
@@ -3340,9 +3449,7 @@
     }
 
     function goBackFromWrite() {
-      if (previousViewForWrite) {
-        morphPopupView(previousViewForWrite);
-      }
+      if (previousViewForWrite) morphPopupView(previousViewForWrite);
     }
 
     function setMainPopupViewImmediate(viewName, presetTopic) {
@@ -3364,9 +3471,7 @@
         el.setAttribute('aria-hidden', isTarget ? 'false' : 'true');
       });
 
-      if (viewName === 'allergens') {
-        renderAllergensUI();
-      }
+      if (viewName === 'allergens') renderAllergensUI();
 
       if (viewName === 'write') {
         const topicSelect = document.getElementById('sender-topic');
@@ -3414,7 +3519,6 @@
       setTimeout(() => focusMainModalTarget(viewName), 370);
     }
 
-    // Transizione a 2 tempi su GPU senza reflow sovrapposti
     function morphPopupView(targetView, presetTopic, returnToView) {
       if (isMorphing || currentMainView === targetView || !VIEW_IDS[targetView]) return;
       isMorphing = true;
@@ -3431,8 +3535,6 @@
       }
 
       const originView = currentMainView;
-
-      // Tempo 1 (130ms): blocca l'altezza iniziale e dissolve rapidamente il pannello in uscita su GPU
       const startHeight = morphBody.offsetHeight;
       morphBody.classList.add('is-morphing-height');
       morphBody.style.height = `${startHeight}px`;
@@ -3441,7 +3543,6 @@
       morphTimerPhase1 = setTimeout(() => {
         morphTimerPhase1 = null;
 
-        // Tempo 2: a pannello uscente nascosto, aggiorna la larghezza e misura subito l'altezza esatta
         outgoing.classList.add('hidden');
         outgoing.classList.remove('is-fading-out');
         outgoing.setAttribute('aria-hidden', 'true');
@@ -3464,12 +3565,8 @@
         incoming.setAttribute('aria-hidden', 'false');
 
         if (popup) popup.scrollTop = 0;
+        if (targetView === 'allergens') renderAllergensUI();
 
-        if (targetView === 'allergens') {
-          renderAllergensUI();
-        }
-
-        // Aggiorna subito la maschera dissolvenza dello scroll appena il pannello diventa visibile
         updateScrollFadeMask(document.getElementById('board-scroll-area'));
         updateScrollFadeMask(document.getElementById('allergens-scroll-area'));
         updateScrollFadeMask(document.getElementById('archive-scroll-area'));
@@ -3484,7 +3581,6 @@
         currentMainView = targetView;
         syncUrlHash(targetView);
 
-        // Chiusura sequenza (280ms)
         morphTimerPhase2 = setTimeout(() => {
           morphTimerPhase2 = null;
           morphBody.style.height = '';
@@ -3535,7 +3631,7 @@
       }, 260);
     }
 
-    // 6. Guida Allergeni & Assistente Intelligente Capodanno 2027 (Scheda Tecnica Ufficiale)
+    // 6. Guida Allergeni & Assistente Intelligente Capodanno 2027
     const ALLERGEN_CATALOG = [
       { id: 'glutine', label: 'Cereali con glutine', keywords: ['glutine', 'celiac', 'frumento', 'grano', 'farina', 'pane', 'pasta', 'pangrattato', 'orzo', 'segale', 'avena', 'cereal'] },
       { id: 'lattosio', label: 'Latte / Lattosio', keywords: ['latte', 'lattosio', 'latticin', 'formagg', 'parmigiano', 'burro', 'panna', 'besciamella', 'mozzarella', 'caseina'] },
@@ -3554,90 +3650,18 @@
     ];
 
     const CAPODANNO_DISHES = [
-      {
-        course: 'Antipasti',
-        name: 'Affettati misti',
-        audience: 'Adulti',
-        allergens: ['lattosio'],
-        note: 'Scheda fornitore: contiene latte e prodotti a base di latte.'
-      },
-      {
-        course: 'Antipasti',
-        name: 'Insalata russa',
-        audience: 'Adulti',
-        allergens: ['uova', 'pesce', 'sedano', 'senape'],
-        note: 'Scheda fornitore: contiene uova, pesce, sedano e senape.'
-      },
-      {
-        course: 'Antipasti',
-        name: 'Gamberetti in salsa aurora',
-        audience: 'Adulti',
-        allergens: ['crostacei', 'uova', 'pesce', 'senape'],
-        note: 'Scheda fornitore: contiene crostacei (gamberetti), uova, pesce e senape.'
-      },
-      {
-        course: 'Antipasti',
-        name: 'Mix di stuzzichini caldi',
-        audience: 'Adulti',
-        allergens: ['glutine', 'uova', 'soia', 'lattosio'],
-        note: 'Scheda fornitore: contiene cereali con glutine, uova, soia e latte.'
-      },
-      {
-        course: 'Primi Piatti',
-        name: 'Lasagne al ragù',
-        audience: 'Adulti & Bambini',
-        allergens: ['glutine', 'uova', 'lattosio', 'sedano'],
-        note: 'Scheda fornitore: contiene cereali con glutine, uova, latte e sedano.'
-      },
-      {
-        course: 'Primi Piatti',
-        name: 'Risotto con pasta di salame',
-        audience: 'Adulti & Bambini',
-        allergens: ['lattosio', 'sedano', 'solfiti'],
-        note: 'Preparato con pasta di salame, brodo con dado granulare (sedano/possibili tracce), burro e formaggio (latte) e sfumato con vino rosso (solfiti). Verificare in loco eventuali tracce nel dado.'
-      },
-      {
-        course: 'Secondi & Contorni',
-        name: 'Arrosto di vitello in salsa bruna',
-        audience: 'Adulti',
-        allergens: ['glutine', 'uova', 'soia', 'lattosio', 'sedano', 'solfiti'],
-        note: 'Scheda fornitore: contiene cereali con glutine, uova, soia, latte, sedano e anidride solforosa/solfiti.'
-      },
-      {
-        course: 'Secondi & Contorni',
-        name: 'Patate al forno',
-        audience: 'Adulti & Bambini',
-        allergens: ['solfiti'],
-        note: 'Scheda fornitore: contiene anidride solforosa e solfiti.'
-      },
-      {
-        course: 'Secondi & Contorni',
-        name: 'Salamino cotto con lenticchie (dopo mezzanotte)',
-        audience: 'Adulti',
-        allergens: ['glutine', 'uova', 'soia', 'lattosio', 'sedano', 'solfiti'],
-        note: 'Scheda fornitore: contiene cereali con glutine, uova, soia, latte, sedano e anidride solforosa/solfiti.'
-      },
-      {
-        course: 'Menù Bambini',
-        name: 'Cotoletta di pollo con patate',
-        audience: 'Bambini',
-        allergens: ['glutine', 'uova', 'soia', 'lattosio', 'sedano', 'senape', 'solfiti'],
-        note: 'Scheda fornitore: contiene cereali con glutine, uova, soia, latte, sedano, senape e anidride solforosa/solfiti.'
-      },
-      {
-        course: 'Dolce & Fine Pasto',
-        name: 'Pandoro e Panettone (prodotti GDO)',
-        audience: 'Adulti & Bambini',
-        allergens: ['glutine', 'uova', 'lattosio', 'soia', 'frutta_guscio', 'arachidi', 'senape'],
-        note: 'Prodotti da forno confezionati della GDO: contengono cereali con glutine (frumento), uova, latte/burro, soia e possono contenere frutta a guscio, arachidi o senape (consultare etichetta originale in sala).'
-      },
-      {
-        course: 'Dolce & Fine Pasto',
-        name: 'Mandarini e frutta secca',
-        audience: 'Adulti',
-        allergens: ['frutta_guscio'],
-        note: 'Mandarini freschi accompagnati da frutta a guscio mista.'
-      }
+      { course: 'Antipasti', name: 'Affettati misti', audience: 'Adulti', allergens: ['lattosio'], note: 'Scheda fornitore: contiene latte e prodotti a base di latte.' },
+      { course: 'Antipasti', name: 'Insalata russa', audience: 'Adulti', allergens: ['uova', 'pesce', 'sedano', 'senape'], note: 'Scheda fornitore: contiene uova, pesce, sedano e senape.' },
+      { course: 'Antipasti', name: 'Gamberetti in salsa aurora', audience: 'Adulti', allergens: ['crostacei', 'uova', 'pesce', 'senape'], note: 'Scheda fornitore: contiene crostacei (gamberetti), uova, pesce e senape.' },
+      { course: 'Antipasti', name: 'Mix di stuzzichini caldi', audience: 'Adulti', allergens: ['glutine', 'uova', 'soia', 'lattosio'], note: 'Scheda fornitore: contiene cereali con glutine, uova, soia e latte.' },
+      { course: 'Primi Piatti', name: 'Lasagne al ragù', audience: 'Adulti & Bambini', allergens: ['glutine', 'uova', 'lattosio', 'sedano'], note: 'Scheda fornitore: contiene cereali con glutine, uova, latte e sedano.' },
+      { course: 'Primi Piatti', name: 'Risotto con pasta di salame', audience: 'Adulti & Bambini', allergens: ['lattosio', 'sedano', 'solfiti'], note: 'Preparato con pasta di salame, brodo con dado granulare (sedano/possibili tracce), burro e formaggio (latte) e sfumato con vino rosso (solfiti). Verificare in loco eventuali tracce nel dado.' },
+      { course: 'Secondi & Contorni', name: 'Arrosto di vitello in salsa bruna', audience: 'Adulti', allergens: ['glutine', 'uova', 'soia', 'lattosio', 'sedano', 'solfiti'], note: 'Scheda fornitore: contiene cereali con glutine, uova, soia, latte, sedano e anidride solforosa/solfiti.' },
+      { course: 'Secondi & Contorni', name: 'Patate al forno', audience: 'Adulti & Bambini', allergens: ['solfiti'], note: 'Scheda fornitore: contiene anidride solforosa e solfiti.' },
+      { course: 'Secondi & Contorni', name: 'Salamino cotto con lenticchie (dopo mezzanotte)', audience: 'Adulti', allergens: ['glutine', 'uova', 'soia', 'lattosio', 'sedano', 'solfiti'], note: 'Scheda fornitore: contiene cereali con glutine, uova, soia, latte, sedano e anidride solforosa/solfiti.' },
+      { course: 'Menù Bambini', name: 'Cotoletta di pollo con patate', audience: 'Bambini', allergens: ['glutine', 'uova', 'soia', 'lattosio', 'sedano', 'senape', 'solfiti'], note: 'Scheda fornitore: contiene cereali con glutine, uova, soia, latte, sedano, senape e anidride solforosa/solfiti.' },
+      { course: 'Dolce & Fine Pasto', name: 'Pandoro e Panettone (prodotti GDO)', audience: 'Adulti & Bambini', allergens: ['glutine', 'uova', 'lattosio', 'soia', 'frutta_guscio', 'arachidi', 'senape'], note: 'Prodotti da forno confezionati della GDO: contengono cereali con glutine (frumento), uova, latte/burro, soia e possono contenere frutta a guscio, arachidi o senape (consultare etichetta originale in sala).' },
+      { course: 'Dolce & Fine Pasto', name: 'Mandarini e frutta secca', audience: 'Adulti', allergens: ['frutta_guscio'], note: 'Mandarini freschi accompagnati da frutta a guscio mista.' }
     ];
 
     let selectedAllergenIds = new Set();
@@ -3645,23 +3669,14 @@
     let allergenAudienceFilter = 'all';
 
     function parseAllergenIntent(rawText) {
-      const normalized = (rawText || '')
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '');
-
+      const normalized = (rawText || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
       const detectedIds = new Set(selectedAllergenIds);
       let audience = 'all';
-      if (/\b(bambin|bimbi|figli|ragazz|piccol)\b/.test(normalized)) {
-        audience = 'kids';
-      } else if (/\b(adult)\b/.test(normalized)) {
-        audience = 'adults';
-      }
+      if (/\b(bambin|bimbi|figli|ragazz|piccol)\b/.test(normalized)) audience = 'kids';
+      else if (/\b(adult)\b/.test(normalized)) audience = 'adults';
 
       ALLERGEN_CATALOG.forEach((item) => {
-        if (item.keywords.some((kw) => normalized.includes(kw))) {
-          detectedIds.add(item.id);
-        }
+        if (item.keywords.some((kw) => normalized.includes(kw))) detectedIds.add(item.id);
       });
 
       return {
@@ -3672,11 +3687,8 @@
     }
 
     function toggleAllergenChip(id) {
-      if (selectedAllergenIds.has(id)) {
-        selectedAllergenIds.delete(id);
-      } else {
-        selectedAllergenIds.add(id);
-      }
+      if (selectedAllergenIds.has(id)) selectedAllergenIds.delete(id);
+      else selectedAllergenIds.add(id);
       renderAllergensUI();
     }
 
@@ -3700,9 +3712,7 @@
       const activeSet = new Set(parsed.detectedIds);
       allergenAudienceFilter = parsed.audience;
 
-      if (clearBtn) {
-        clearBtn.classList.toggle('hidden', !parsed.hasQuery);
-      }
+      if (clearBtn) clearBtn.classList.toggle('hidden', !parsed.hasQuery);
 
       chipsWrap.innerHTML = '';
       ALLERGEN_CATALOG.forEach((item) => {
@@ -3719,12 +3729,8 @@
       });
 
       const relevantDishes = CAPODANNO_DISHES.filter((dish) => {
-        if (allergenAudienceFilter === 'kids') {
-          return dish.audience.includes('Bambini');
-        }
-        if (allergenAudienceFilter === 'adults') {
-          return dish.audience.includes('Adulti');
-        }
+        if (allergenAudienceFilter === 'kids') return dish.audience.includes('Bambini');
+        if (allergenAudienceFilter === 'adults') return dish.audience.includes('Adulti');
         return true;
       });
 
@@ -3733,14 +3739,10 @@
         return { ...dish, matchedAllergens: matched, hasConflict: matched.length > 0 };
       });
 
-      if (activeSet.size > 0) {
-        enriched.sort((a, b) => Number(a.hasConflict) - Number(b.hasConflict));
-      }
+      if (activeSet.size > 0) enriched.sort((a, b) => Number(a.hasConflict) - Number(b.hasConflict));
 
-      const activeLabelsList = Array.from(activeSet)
-        .map((id) => ALLERGEN_CATALOG.find((a) => a.id === id)?.label || id);
+      const activeLabelsList = Array.from(activeSet).map((id) => ALLERGEN_CATALOG.find((a) => a.id === id)?.label || id);
 
-      // Aggiorna dinamicamente i link WhatsApp dedicati agli allergeni includendo la selezione dell'utente
       const waDonovan = document.getElementById('wa-allergen-donovan');
       const waPieralba = document.getElementById('wa-allergen-pieralba');
       const allergenDetailText = activeLabelsList.length
@@ -3763,11 +3765,7 @@
         const labels = activeLabelsList.join(', ');
         const safeCount = enriched.filter((d) => !d.hasConflict).length;
         const avoidCount = enriched.filter((d) => d.hasConflict).length;
-        const scopeLabel = allergenAudienceFilter === 'kids'
-          ? 'nel Menù Bambini'
-          : allergenAudienceFilter === 'adults'
-            ? 'nel Menù Adulti'
-            : 'nel menù';
+        const scopeLabel = allergenAudienceFilter === 'kids' ? 'nel Menù Bambini' : allergenAudienceFilter === 'adults' ? 'nel Menù Adulti' : 'nel menù';
         summaryEl.innerHTML = `<span class="text-platano-goldLight font-semibold">Analisi AI (${labels}):</span> trovate <strong class="text-emerald-300">${safeCount} portate compatibilmente sicure</strong> e <strong class="text-rose-300">${avoidCount} da evitare o adattare</strong> ${scopeLabel}.`;
       }
 
@@ -3950,6 +3948,173 @@
       );
     }
 
+    function setMainPopupViewImmediate(viewName, presetTopic, presetMessage) {
+      const morphBody = document.getElementById('morph-body');
+
+      clearMorphTimers();
+      isMorphing = false;
+      morphBody.style.height = '';
+      currentMainView = viewName;
+      syncMainPopupWidth(viewName);
+      syncMainPopupAriaLabel(viewName);
+
+      Object.entries(VIEW_IDS).forEach(([key, id]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const isTarget = key === viewName;
+        el.classList.remove('is-fading-out', 'is-entering');
+        el.classList.toggle('hidden', !isTarget);
+        el.setAttribute('aria-hidden', isTarget ? 'false' : 'true');
+      });
+
+      if (viewName === 'allergens') renderAllergensUI();
+
+      if (viewName === 'write') {
+        const topicSelect = document.getElementById('sender-topic');
+        const messageBox = document.getElementById('sender-message');
+        if (topicSelect && presetTopic) topicSelect.value = presetTopic;
+        if (messageBox && typeof presetMessage === 'string') messageBox.value = presetMessage;
+        configureWriteBackButton(null);
+      } else {
+        configureWriteBackButton(null);
+      }
+    }
+
+    function focusMainModalTarget(viewName) {
+      const card = document.getElementById('main-popup-card');
+      if (card) card.focus({ preventScroll: true });
+
+      if (viewName === 'write') {
+        const isDesktopPointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+        if (isDesktopPointer) {
+          const nameInput = document.getElementById('sender-name');
+          if (nameInput) nameInput.focus({ preventScroll: true });
+        }
+      }
+    }
+
+    function openMainPopup(viewName, presetTopic, presetMessage) {
+      const popup = document.getElementById('main-popup');
+      if (!popup) return;
+
+      lastFocusedElement = document.activeElement;
+
+      if (modalTimers['main-popup']) {
+        clearTimeout(modalTimers['main-popup']);
+        delete modalTimers['main-popup'];
+      }
+
+      setMainPopupViewImmediate(viewName, presetTopic, presetMessage);
+
+      popup.scrollTop = 0;
+      popup.classList.remove('is-closing');
+      popup.setAttribute('aria-hidden', 'false');
+      void popup.offsetWidth;
+      popup.classList.add('is-open');
+      syncBodyScrollLock();
+      syncUrlHash(viewName);
+      refreshAllScrollFades();
+      setTimeout(() => focusMainModalTarget(viewName), 370);
+    }
+
+    function morphPopupView(targetView, presetTopic, returnToView, presetMessage) {
+      if (isMorphing || currentMainView === targetView || !VIEW_IDS[targetView]) return;
+      isMorphing = true;
+      clearMorphTimers();
+
+      const popup = document.getElementById('main-popup');
+      const morphBody = document.getElementById('morph-body');
+      const outgoing = document.getElementById(VIEW_IDS[currentMainView]);
+      const incoming = document.getElementById(VIEW_IDS[targetView]);
+
+      if (!morphBody || !outgoing || !incoming) {
+        isMorphing = false;
+        return;
+      }
+
+      const originView = currentMainView;
+      const startHeight = morphBody.offsetHeight;
+      morphBody.classList.add('is-morphing-height');
+      morphBody.style.height = `${startHeight}px`;
+      outgoing.classList.add('is-fading-out');
+
+      morphTimerPhase1 = setTimeout(() => {
+        morphTimerPhase1 = null;
+
+        outgoing.classList.add('hidden');
+        outgoing.classList.remove('is-fading-out');
+        outgoing.setAttribute('aria-hidden', 'true');
+
+        if (targetView === 'write') {
+          if (presetTopic) {
+            const topicSelect = document.getElementById('sender-topic');
+            if (topicSelect) topicSelect.value = presetTopic;
+          }
+          if (typeof presetMessage === 'string') {
+            const messageBox = document.getElementById('sender-message');
+            if (messageBox) messageBox.value = presetMessage;
+          }
+          configureWriteBackButton(returnToView || originView);
+        } else {
+          configureWriteBackButton(null);
+        }
+
+        syncMainPopupWidth(targetView);
+        syncMainPopupAriaLabel(targetView);
+
+        incoming.classList.remove('hidden', 'is-fading-out');
+        incoming.classList.add('is-entering');
+        incoming.setAttribute('aria-hidden', 'false');
+
+        if (popup) popup.scrollTop = 0;
+        if (targetView === 'allergens') renderAllergensUI();
+
+        updateScrollFadeMask(document.getElementById('board-scroll-area'));
+        updateScrollFadeMask(document.getElementById('allergens-scroll-area'));
+        updateScrollFadeMask(document.getElementById('archive-scroll-area'));
+
+        const targetHeight = incoming.offsetHeight;
+
+        requestAnimationFrame(() => {
+          morphBody.style.height = `${targetHeight}px`;
+          incoming.classList.remove('is-entering');
+        });
+
+        currentMainView = targetView;
+        syncUrlHash(targetView);
+
+        morphTimerPhase2 = setTimeout(() => {
+          morphTimerPhase2 = null;
+          morphBody.style.height = '';
+          isMorphing = false;
+          focusMainModalTarget(targetView);
+        }, 280);
+      }, 130);
+    }
+
+    function openAllergenEmailForm() {
+      const parsed = parseAllergenIntent(allergenQueryText);
+      const activeLabels = parsed.detectedIds
+        .map((id) => ALLERGEN_CATALOG.find((a) => a.id === id)?.label || id);
+
+      let prefilledText = 'Buongiorno,\nvorrei segnalare le seguenti allergie / intolleranze alimentari per il Gran Cenone di Capodanno 2027';
+      if (activeLabels.length > 0) {
+        prefilledText += `:\n• ${activeLabels.join('\n• ')}`;
+      } else if (allergenQueryText.trim()) {
+        prefilledText += `: ${allergenQueryText.trim()}`;
+      } else {
+        prefilledText += ': ';
+      }
+      prefilledText += '\n\nNome prenotazione: ';
+
+      morphPopupView(
+        'write',
+        'Segnalazione allergie / intolleranze Capodanno 2027',
+        'allergens',
+        prefilledText
+      );
+    }
+
     function shareAllergeniCapodanno() {
       return shareEventLink(
         'https://prolocoscb.github.io/#allergenicapodanno',
@@ -3963,12 +4128,12 @@
       return shareEventLink(
         'https://prolocoscb.github.io/#natale26',
         'Natale in Piazza — Aspettando Natale — Pro Loco Santa Cristina e Bissone',
-        'Domenica 13 Dicembre 2026 dalle 15:00 alle 17:00 in Piazza San Giovanni Paolo II: Aspettando Natale con laboratori creativi, Babbo Natale, truccabimbi, merenda calda e concorsi:',
+        'Domenica 13 Dicembre 2026 in Piazza San Giovanni Paolo II: Aspettando Natale con laboratori creativi, Babbo Natale, truccabimbi, merenda calda e concorsi:',
         'share-natale-label'
       );
     }
 
-    // 9. Apertura Diretta Calendario su Qualsiasi OS (Apple Calendar nativo su iOS/iPadOS/macOS, Google Calendar su Android/Windows/Linux — zero download file)
+    // 9. Calendario
     function triggerCalendarEvent({ title, location, details, startUtc, endUtc, uid, url }) {
       try {
         const ua = navigator.userAgent || '';
@@ -4041,7 +4206,7 @@
       });
     }
 
-    // 10. Popup Informativa Privacy con Focus Trap e Chiusura Fluida
+    // 10. Popup Informativa Privacy
     function togglePrivacyPopup(show) {
       const popup = document.getElementById('privacy-popup');
       if (!popup) return;
@@ -4116,17 +4281,14 @@
       }
 
       if (e.key === 'Escape') {
-        if (privacyOpen) {
-          togglePrivacyPopup(false);
-        } else if (mainOpen) {
-          closeMainPopup();
-        }
+        if (privacyOpen) togglePrivacyPopup(false);
+        else if (mainOpen) closeMainPopup();
       } else if (!anyOpen && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
         goToSlide(e.key === 'ArrowRight' ? currentIndex + 1 : currentIndex - 1, true);
       }
     });
 
-    // 11. Invio Asincrono Modulo Contatti con fallback "Copia testo" in caso di errore di rete
+    // 11. Modulo Contatti
     const contactForm = document.getElementById('proloco-contact-form');
     const submitBtn = document.getElementById('submit-contact-btn');
     const feedbackEl = document.getElementById('form-feedback');
@@ -4200,59 +4362,151 @@
     window.addEventListener('resize', refreshAllScrollFades, { passive: true });
     checkInitialHash();
 
-    // 12. Gestione Automatica Stato Eventi ("Evento concluso" / Archivio)
+    // 12. Gestione Automatica Eventi Attivi vs Archiviati, SEO/JSON-LD, Badge Archivio e Tema Stagionale
     function updateEventStatuses() {
       const now = new Date();
       const nataleEnd = new Date('2026-12-13T18:00:00+01:00');
       const capodannoBookingEnd = new Date('2026-12-28T12:30:00+01:00');
       const capodannoEnd = new Date('2027-01-01T04:00:00+01:00');
+      const epiphanyEnd = new Date('2027-01-07T00:00:00+01:00');
 
       const isNataleConcluded = now >= nataleEnd;
       const isCapodannoConcluded = now >= capodannoEnd;
       const isCapodannoBookingClosed = now >= capodannoBookingEnd;
+      const isPostHolidaySeason = now >= epiphanyEnd;
 
-      // Pulsante Homepage Natale in Piazza
+      // A. Tema Stagionale Automatico (dopo l'Epifania rimuove cappello di Babbo Natale, filo luminoso e neve di default)
+      if (isPostHolidaySeason) {
+        const garlandEl = document.getElementById('festive-garland');
+        const santaHatEl = document.getElementById('santa-hat-svg');
+        if (garlandEl) garlandEl.classList.add('hidden');
+        if (santaHatEl) santaHatEl.classList.add('hidden');
+        if (snowEnabled) {
+          snowEnabled = false;
+          syncSnowToggleUI();
+          stopSnowLoop();
+          if (snowCtx && snowCanvas) snowCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        }
+      }
+
+      // B. Aggiornamento dinamico Meta Tag & Schema JSON-LD per Motori di Ricerca
+      try {
+        if (isNataleConcluded && !isCapodannoConcluded) {
+          document.title = 'Pro Loco Santa Cristina e Bissone (PV) — Gran Cenone di Capodanno 2027';
+          const metaDesc = document.querySelector('meta[name="description"]');
+          if (metaDesc) {
+            metaDesc.setAttribute(
+              'content',
+              'Sito ufficiale della Pro Loco di Santa Cristina e Bissone (PV) — Il paese cresce insieme a chi lo vive. Scopri il programma del Gran Cenone di Capodanno 2027 (31 Dicembre, max 170 posti).'
+            );
+          }
+        } else if (isNataleConcluded && isCapodannoConcluded) {
+          document.title = 'Pro Loco Santa Cristina e Bissone (PV) — Sito Ufficiale';
+        }
+
+        const schemaScript = document.getElementById('ld-json-schema');
+        if (schemaScript) {
+          const schemaData = JSON.parse(schemaScript.textContent);
+          if (Array.isArray(schemaData)) {
+            schemaData.forEach((node) => {
+              if (node['@type'] === 'Event') {
+                if (node.name && node.name.includes('Natale in Piazza') && isNataleConcluded) {
+                  node.eventStatus = 'https://schema.org/EventPast';
+                }
+                if (node.name && node.name.includes('Capodanno 2027') && isCapodannoConcluded) {
+                  node.eventStatus = 'https://schema.org/EventPast';
+                }
+              }
+            });
+            schemaScript.textContent = JSON.stringify(schemaData);
+          }
+        }
+      } catch (e) {}
+
+      // C. Bottoni Principali Homepage (solo eventi in programma) & Badge Archivio
       const btnNatale = document.getElementById('hero-btn-natale');
-      const badgeNatale = document.getElementById('hero-badge-natale');
-      const subNatale = document.getElementById('hero-sub-natale');
+      const btnCapodanno = document.getElementById('hero-btn-capodanno');
+      const btnArchiveFallback = document.getElementById('hero-btn-archive-fallback');
+      const archiveCountBadge = document.getElementById('archive-count-badge');
+
+      const archivedCount = (isNataleConcluded ? 1 : 0) + (isCapodannoConcluded ? 1 : 0);
+      if (archiveCountBadge) {
+        archiveCountBadge.textContent = String(archivedCount);
+        archiveCountBadge.classList.toggle('hidden', archivedCount === 0);
+        archiveCountBadge.setAttribute(
+          'aria-label',
+          archivedCount === 1 ? '1 evento archiviato' : `${archivedCount} eventi archiviati`
+        );
+      }
+
+      if (btnNatale) btnNatale.classList.toggle('hidden', isNataleConcluded);
+      if (btnCapodanno) btnCapodanno.classList.toggle('hidden', isCapodannoConcluded);
+      if (btnArchiveFallback) {
+        btnArchiveFallback.classList.toggle('hidden', !(isNataleConcluded && isCapodannoConcluded));
+      }
+
+      // Mostra nella sezione Archivio SOLO gli eventi effettivamente conclusi
+      const archiveCardNatale = document.getElementById('archive-card-natale');
+      const archiveCardCapodanno = document.getElementById('archive-card-capodanno');
+      const archiveEmptyState = document.getElementById('archive-empty-state');
+
+      if (archiveCardNatale) archiveCardNatale.classList.toggle('hidden', !isNataleConcluded);
+      if (archiveCardCapodanno) archiveCardCapodanno.classList.toggle('hidden', !isCapodannoConcluded);
+      if (archiveEmptyState) {
+        archiveEmptyState.classList.toggle('hidden', archivedCount > 0);
+      }
+
+      // D. Aggiorna Scheda & Archivio: Natale in Piazza
       const modalStatusNatale = document.getElementById('modal-status-natale');
       const archiveStatusNatale = document.getElementById('archive-status-natale');
-      if (btnNatale && badgeNatale && subNatale) {
-        btnNatale.classList.toggle('event-concluded-btn', isNataleConcluded);
-        badgeNatale.classList.toggle('hidden', !isNataleConcluded);
-        subNatale.textContent = isNataleConcluded
-          ? '13 Dicembre 2026 • Evento concluso'
-          : 'Piazza S. Giovanni Paolo II • Programma';
-      }
-      if (modalStatusNatale) {
-        modalStatusNatale.classList.toggle('hidden', !isNataleConcluded);
-      }
+      const igNoteNatale = document.getElementById('ig-archive-note-natale');
+      const archiveIgHintNatale = document.getElementById('archive-ig-hint-natale');
+      const calBtnNatale = document.getElementById('cal-btn-natale');
+      const nataleLabPhone = document.getElementById('natale-lab-phone');
+      const nataleContestsHeading = document.getElementById('natale-contests-heading');
+      const nataleContestsBadge = document.getElementById('natale-contests-badge');
+      const nataleContestsDesc = document.getElementById('natale-contests-desc');
+      const nataleContestsContacts = document.getElementById('natale-contests-contacts');
+
+      if (modalStatusNatale) modalStatusNatale.classList.toggle('hidden', !isNataleConcluded);
+      if (igNoteNatale) igNoteNatale.classList.toggle('hidden', !isNataleConcluded);
+      if (archiveIgHintNatale) archiveIgHintNatale.classList.toggle('hidden', !isNataleConcluded);
+      if (calBtnNatale) calBtnNatale.classList.toggle('hidden', isNataleConcluded);
+      if (nataleLabPhone) nataleLabPhone.classList.toggle('hidden', isNataleConcluded);
+
       if (archiveStatusNatale) {
         archiveStatusNatale.textContent = isNataleConcluded ? 'Evento concluso' : 'In programma';
       }
+      if (isNataleConcluded && nataleContestsHeading && nataleContestsBadge && nataleContestsDesc) {
+        nataleContestsHeading.textContent = 'Concorsi Conclusi';
+        nataleContestsBadge.textContent = 'Premiazione svolta';
+        nataleContestsDesc.innerHTML = 'I concorsi natalizi si sono svolti il <strong class="text-white">13 dicembre 2026</strong> in piazza. Scopri tutti gli scatti dei partecipanti e dei vincitori sul profilo Instagram ufficiale.';
+        if (nataleContestsContacts) nataleContestsContacts.classList.add('hidden');
+      }
 
-      // Pulsante Homepage Capodanno 2027
-      const btnCapodanno = document.getElementById('hero-btn-capodanno');
-      const badgeCapodanno = document.getElementById('hero-badge-capodanno');
+      // E. Aggiorna Scheda & Archivio: Gran Cenone di Capodanno 2027
       const subCapodanno = document.getElementById('hero-sub-capodanno');
       const modalStatusCapodanno = document.getElementById('modal-status-capodanno');
       const archiveStatusCapodanno = document.getElementById('archive-status-capodanno');
+      const igNoteCapodanno = document.getElementById('ig-archive-note-capodanno');
+      const archiveIgHintCapodanno = document.getElementById('archive-ig-hint-capodanno');
+      const calBtnCapodanno = document.getElementById('cal-btn-capodanno');
+      const switchToNataleBtn = document.getElementById('switch-to-natale-btn');
       const bookingHeading = document.getElementById('capodanno-booking-heading');
       const capacityPill = document.getElementById('capodanno-capacity-pill');
       const bookingSub = document.getElementById('capodanno-booking-sub');
 
-      if (btnCapodanno && badgeCapodanno && subCapodanno) {
-        btnCapodanno.classList.toggle('event-concluded-btn', isCapodannoConcluded);
-        badgeCapodanno.classList.toggle('hidden', !isCapodannoConcluded);
-        subCapodanno.textContent = isCapodannoConcluded
-          ? '31 Dicembre 2026 • Evento concluso'
-          : (isCapodannoBookingClosed
-              ? 'Prenotazioni chiuse • Menù & Programma'
-              : 'Palestra Comunale • Menù & Info');
+      if (subCapodanno && !isCapodannoConcluded) {
+        subCapodanno.textContent = isCapodannoBookingClosed
+          ? 'Prenotazioni chiuse • Menù & Programma'
+          : 'Palestra Comunale • Menù & Info';
       }
-      if (modalStatusCapodanno) {
-        modalStatusCapodanno.classList.toggle('hidden', !isCapodannoConcluded);
-      }
+      if (modalStatusCapodanno) modalStatusCapodanno.classList.toggle('hidden', !isCapodannoConcluded);
+      if (igNoteCapodanno) igNoteCapodanno.classList.toggle('hidden', !isCapodannoConcluded);
+      if (archiveIgHintCapodanno) archiveIgHintCapodanno.classList.toggle('hidden', !isCapodannoConcluded);
+      if (calBtnCapodanno) calBtnCapodanno.classList.toggle('hidden', isCapodannoConcluded);
+      if (switchToNataleBtn) switchToNataleBtn.classList.toggle('hidden', isNataleConcluded);
+
       if (archiveStatusCapodanno) {
         archiveStatusCapodanno.textContent = isCapodannoConcluded ? 'Evento concluso' : 'In programma';
       }
