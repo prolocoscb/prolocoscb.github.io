@@ -722,7 +722,7 @@
       box-shadow: 0 6px 18px -4px rgba(221, 42, 123, 0.5);
     }
 
-    /* Badge Numerico Archivio & Pulsanti Copia Rapida */
+    /* Badge Numerico Archivio, Pill Carne Suina & Pulsanti Copia Rapida */
     .archive-count-badge {
       display: inline-flex;
       align-items: center;
@@ -737,6 +737,23 @@
       font-weight: 800;
       line-height: 1;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+
+    .pork-warning-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+      padding: 0.12rem 0.45rem;
+      border-radius: 0.35rem;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      color: #FDE68A;
+      line-height: 1.2;
+      white-space: nowrap;
     }
 
     .copy-chip-btn {
@@ -2045,7 +2062,7 @@
             </div>
             <h2 id="view-allergens-title" class="font-serif text-xl sm:text-2xl font-semibold mt-2 text-white leading-tight">Guida Allergeni &amp; Assistente Menù</h2>
             <p class="text-[11.5px] sm:text-xs text-white/85 font-light leading-relaxed mt-1 mb-3">
-              Scrivi la tua allergia o intolleranza (es. <em>“celiaco”</em>, <em>“lattosio”</em>, <em>“crostacei”</em>, <em>“bambini senza glutine”</em>) oppure tocca un allergene per verificare subito ogni portata.
+              Scrivi la tua allergia o intolleranza (es. <em>“celiaco”</em>, <em>“lattosio”</em>, <em>“crostacei”</em>, <em>“senza maiale”</em>, <em>“bambini senza glutine”</em>) oppure tocca un allergene per verificare subito ogni portata.
             </p>
           </div>
 
@@ -2054,7 +2071,7 @@
               <label for="allergen-ai-input" class="sr-only">Chiedi all'assistente allergeni</label>
               <span class="pointer-events-none absolute left-3 text-platano-goldLight text-xs" aria-hidden="true">✦</span>
               <input id="allergen-ai-input" type="text" autocomplete="off"
-                     placeholder="Es. Sono celiaco e intollerante al lattosio..."
+                     placeholder="Es. Sono celiaco, intollerante al lattosio o senza maiale..."
                      class="form-input w-full rounded-xl pl-8 pr-9 py-2 text-base sm:text-xs" />
               <button type="button" id="allergen-clear-btn" onclick="resetAllergenSearch()"
                       aria-label="Cancella ricerca allergeni"
@@ -2103,7 +2120,7 @@
 
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
               <p class="text-[10.5px] text-white/75 leading-snug">
-                Indicazioni orientative: segnalare sempre allergie o contaminazioni al momento della prenotazione.
+                Indicazioni da scheda tecnica fornitore: segnalare sempre allergie o contaminazioni alla prenotazione.
               </p>
               <div class="grid grid-cols-2 sm:flex items-center gap-2 shrink-0 w-full sm:w-auto">
                 <button type="button" onclick="shareAllergeniCapodanno()"
@@ -3452,7 +3469,7 @@
       if (previousViewForWrite) morphPopupView(previousViewForWrite);
     }
 
-    function setMainPopupViewImmediate(viewName, presetTopic) {
+    function setMainPopupViewImmediate(viewName, presetTopic, presetMessage) {
       const morphBody = document.getElementById('morph-body');
 
       clearMorphTimers();
@@ -3475,7 +3492,9 @@
 
       if (viewName === 'write') {
         const topicSelect = document.getElementById('sender-topic');
+        const messageBox = document.getElementById('sender-message');
         if (topicSelect && presetTopic) topicSelect.value = presetTopic;
+        if (messageBox && typeof presetMessage === 'string') messageBox.value = presetMessage;
         configureWriteBackButton(null);
       } else {
         configureWriteBackButton(null);
@@ -3495,7 +3514,7 @@
       }
     }
 
-    function openMainPopup(viewName, presetTopic) {
+    function openMainPopup(viewName, presetTopic, presetMessage) {
       const popup = document.getElementById('main-popup');
       if (!popup) return;
 
@@ -3506,7 +3525,7 @@
         delete modalTimers['main-popup'];
       }
 
-      setMainPopupViewImmediate(viewName, presetTopic);
+      setMainPopupViewImmediate(viewName, presetTopic, presetMessage);
 
       popup.scrollTop = 0;
       popup.classList.remove('is-closing');
@@ -3519,7 +3538,7 @@
       setTimeout(() => focusMainModalTarget(viewName), 370);
     }
 
-    function morphPopupView(targetView, presetTopic, returnToView) {
+    function morphPopupView(targetView, presetTopic, returnToView, presetMessage) {
       if (isMorphing || currentMainView === targetView || !VIEW_IDS[targetView]) return;
       isMorphing = true;
       clearMorphTimers();
@@ -3551,6 +3570,10 @@
           if (presetTopic) {
             const topicSelect = document.getElementById('sender-topic');
             if (topicSelect) topicSelect.value = presetTopic;
+          }
+          if (typeof presetMessage === 'string') {
+            const messageBox = document.getElementById('sender-message');
+            if (messageBox) messageBox.value = presetMessage;
           }
           configureWriteBackButton(returnToView || originView);
         } else {
@@ -3631,7 +3654,7 @@
       }, 260);
     }
 
-    // 6. Guida Allergeni & Assistente Intelligente Capodanno 2027
+    // 6. Guida Allergeni & Assistente Intelligente Capodanno 2027 (Allineato 100% a Scheda Tecnica Fornitore)
     const ALLERGEN_CATALOG = [
       { id: 'glutine', label: 'Cereali con glutine', keywords: ['glutine', 'celiac', 'frumento', 'grano', 'farina', 'pane', 'pasta', 'pangrattato', 'orzo', 'segale', 'avena', 'cereal'] },
       { id: 'lattosio', label: 'Latte / Lattosio', keywords: ['latte', 'lattosio', 'latticin', 'formagg', 'parmigiano', 'burro', 'panna', 'besciamella', 'mozzarella', 'caseina'] },
@@ -3650,18 +3673,102 @@
     ];
 
     const CAPODANNO_DISHES = [
-      { course: 'Antipasti', name: 'Affettati misti', audience: 'Adulti', allergens: ['lattosio'], note: 'Scheda fornitore: contiene latte e prodotti a base di latte.' },
-      { course: 'Antipasti', name: 'Insalata russa', audience: 'Adulti', allergens: ['uova', 'pesce', 'sedano', 'senape'], note: 'Scheda fornitore: contiene uova, pesce, sedano e senape.' },
-      { course: 'Antipasti', name: 'Gamberetti in salsa aurora', audience: 'Adulti', allergens: ['crostacei', 'uova', 'pesce', 'senape'], note: 'Scheda fornitore: contiene crostacei (gamberetti), uova, pesce e senape.' },
-      { course: 'Antipasti', name: 'Mix di stuzzichini caldi', audience: 'Adulti', allergens: ['glutine', 'uova', 'soia', 'lattosio'], note: 'Scheda fornitore: contiene cereali con glutine, uova, soia e latte.' },
-      { course: 'Primi Piatti', name: 'Lasagne al ragù', audience: 'Adulti & Bambini', allergens: ['glutine', 'uova', 'lattosio', 'sedano'], note: 'Scheda fornitore: contiene cereali con glutine, uova, latte e sedano.' },
-      { course: 'Primi Piatti', name: 'Risotto con pasta di salame', audience: 'Adulti & Bambini', allergens: ['lattosio', 'sedano', 'solfiti'], note: 'Preparato con pasta di salame, brodo con dado granulare (sedano/possibili tracce), burro e formaggio (latte) e sfumato con vino rosso (solfiti). Verificare in loco eventuali tracce nel dado.' },
-      { course: 'Secondi & Contorni', name: 'Arrosto di vitello in salsa bruna', audience: 'Adulti', allergens: ['glutine', 'uova', 'soia', 'lattosio', 'sedano', 'solfiti'], note: 'Scheda fornitore: contiene cereali con glutine, uova, soia, latte, sedano e anidride solforosa/solfiti.' },
-      { course: 'Secondi & Contorni', name: 'Patate al forno', audience: 'Adulti & Bambini', allergens: ['solfiti'], note: 'Scheda fornitore: contiene anidride solforosa e solfiti.' },
-      { course: 'Secondi & Contorni', name: 'Salamino cotto con lenticchie (dopo mezzanotte)', audience: 'Adulti', allergens: ['glutine', 'uova', 'soia', 'lattosio', 'sedano', 'solfiti'], note: 'Scheda fornitore: contiene cereali con glutine, uova, soia, latte, sedano e anidride solforosa/solfiti.' },
-      { course: 'Menù Bambini', name: 'Cotoletta di pollo con patate', audience: 'Bambini', allergens: ['glutine', 'uova', 'soia', 'lattosio', 'sedano', 'senape', 'solfiti'], note: 'Scheda fornitore: contiene cereali con glutine, uova, soia, latte, sedano, senape e anidride solforosa/solfiti.' },
-      { course: 'Dolce & Fine Pasto', name: 'Pandoro e Panettone (prodotti GDO)', audience: 'Adulti & Bambini', allergens: ['glutine', 'uova', 'lattosio', 'soia', 'frutta_guscio', 'arachidi', 'senape'], note: 'Prodotti da forno confezionati della GDO: contengono cereali con glutine (frumento), uova, latte/burro, soia e possono contenere frutta a guscio, arachidi o senape (consultare etichetta originale in sala).' },
-      { course: 'Dolce & Fine Pasto', name: 'Mandarini e frutta secca', audience: 'Adulti', allergens: ['frutta_guscio'], note: 'Mandarini freschi accompagnati da frutta a guscio mista.' }
+      {
+        course: 'Antipasti',
+        name: 'Affettati misti (Crudo di Parma, Coppa piacentina, Salame Calvi)',
+        audience: 'Adulti',
+        allergens: [],
+        pork: true,
+        note: 'Scheda fornitore: nessun allergene principale presente. Contiene carne suina.'
+      },
+      {
+        course: 'Antipasti',
+        name: 'Insalata russa',
+        audience: 'Adulti',
+        allergens: ['uova', 'senape'],
+        pork: false,
+        note: 'Scheda fornitore: contiene uova e senape.'
+      },
+      {
+        course: 'Antipasti',
+        name: 'Gamberetti in salsa aurora',
+        audience: 'Adulti',
+        allergens: ['crostacei', 'uova', 'sedano', 'senape'],
+        pork: false,
+        note: 'Scheda fornitore: contiene crostacei (gamberetti), uova, sedano e senape.'
+      },
+      {
+        course: 'Antipasti',
+        name: 'Mix di stuzzichini caldi (Panzerottini, Olive ascolane, Brioscini)',
+        audience: 'Adulti',
+        allergens: ['glutine', 'uova', 'soia', 'lattosio', 'sedano', 'solfiti'],
+        pork: true,
+        note: 'Scheda fornitore: contiene cereali con glutine, uova, soia, latticini, sedano e solfiti. Contiene carne suina (olive ascolane e brioscini al cotto).'
+      },
+      {
+        course: 'Primi Piatti',
+        name: 'Lasagne al ragù (alla Bolognese)',
+        audience: 'Adulti & Bambini',
+        allergens: ['glutine', 'uova', 'lattosio'],
+        pork: true,
+        note: 'Scheda fornitore: contiene cereali con glutine, uova e latticini. Contiene carne suina nel ragù.'
+      },
+      {
+        course: 'Primi Piatti',
+        name: 'Risotto con pasta di salame',
+        audience: 'Adulti & Bambini',
+        allergens: ['lattosio', 'sedano', 'solfiti'],
+        pork: true,
+        note: 'Preparazione Pro Loco: contiene latticini (burro/formaggio), sedano (dado granulare) e solfiti (sfumatura con vino). Contiene carne suina (pasta di salame).'
+      },
+      {
+        course: 'Secondi & Contorni',
+        name: 'Arrosto di vitello in salsa bruna',
+        audience: 'Adulti',
+        allergens: ['soia', 'lattosio', 'sedano'],
+        pork: false,
+        note: 'Scheda fornitore: contiene latticini, soia e sedano.'
+      },
+      {
+        course: 'Secondi & Contorni',
+        name: 'Patate al forno',
+        audience: 'Adulti & Bambini',
+        allergens: [],
+        pork: false,
+        note: 'Scheda fornitore: nessun allergene principale presente.'
+      },
+      {
+        course: 'Secondi & Contorni',
+        name: 'Salamino cotto con lenticchie (dopo mezzanotte)',
+        audience: 'Adulti',
+        allergens: ['sedano', 'solfiti'],
+        pork: true,
+        note: 'Scheda fornitore: salamino cotto (solfiti, carne suina) e lenticchie (sedano).'
+      },
+      {
+        course: 'Menù Bambini',
+        name: 'Cotoletta di pollo con patatine al forno',
+        audience: 'Bambini',
+        allergens: ['glutine', 'uova', 'lattosio'],
+        pork: false,
+        note: 'Scheda fornitore: cotoletta (cereali con glutine, uova, latticini) e patatine al forno (nessun allergene).'
+      },
+      {
+        course: 'Dolce & Fine Pasto',
+        name: 'Pandoro e Panettone (prodotti GDO)',
+        audience: 'Adulti & Bambini',
+        allergens: ['glutine', 'uova', 'lattosio', 'soia', 'frutta_guscio', 'arachidi', 'senape'],
+        pork: false,
+        note: 'Prodotti da forno confezionati della GDO: contengono cereali con glutine (frumento), uova, latte/burro, soia e possono contenere frutta a guscio, arachidi o senape (consultare etichetta originale in sala).'
+      },
+      {
+        course: 'Dolce & Fine Pasto',
+        name: 'Mandarini e frutta secca',
+        audience: 'Adulti',
+        allergens: ['frutta_guscio'],
+        pork: false,
+        note: 'Mandarini freschi accompagnati da frutta a guscio mista.'
+      }
     ];
 
     let selectedAllergenIds = new Set();
@@ -3675,12 +3782,15 @@
       if (/\b(bambin|bimbi|figli|ragazz|piccol)\b/.test(normalized)) audience = 'kids';
       else if (/\b(adult)\b/.test(normalized)) audience = 'adults';
 
+      const excludePork = /\b(maial|suin|halal|kosher|no carne suina|senza carne suina)\b/.test(normalized);
+
       ALLERGEN_CATALOG.forEach((item) => {
         if (item.keywords.some((kw) => normalized.includes(kw))) detectedIds.add(item.id);
       });
 
       return {
         detectedIds: Array.from(detectedIds),
+        excludePork,
         audience,
         hasQuery: normalized.trim().length > 0 || selectedAllergenIds.size > 0
       };
@@ -3710,6 +3820,7 @@
 
       const parsed = parseAllergenIntent(allergenQueryText);
       const activeSet = new Set(parsed.detectedIds);
+      const filterPork = parsed.excludePork;
       allergenAudienceFilter = parsed.audience;
 
       if (clearBtn) clearBtn.classList.toggle('hidden', !parsed.hasQuery);
@@ -3734,14 +3845,22 @@
         return true;
       });
 
+      const hasAnyCriterion = activeSet.size > 0 || filterPork;
+
       const enriched = relevantDishes.map((dish) => {
         const matched = dish.allergens.filter((aId) => activeSet.has(aId));
-        return { ...dish, matchedAllergens: matched, hasConflict: matched.length > 0 };
+        const porkConflict = filterPork && dish.pork;
+        return {
+          ...dish,
+          matchedAllergens: matched,
+          hasConflict: matched.length > 0 || porkConflict
+        };
       });
 
-      if (activeSet.size > 0) enriched.sort((a, b) => Number(a.hasConflict) - Number(b.hasConflict));
+      if (hasAnyCriterion) enriched.sort((a, b) => Number(a.hasConflict) - Number(b.hasConflict));
 
       const activeLabelsList = Array.from(activeSet).map((id) => ALLERGEN_CATALOG.find((a) => a.id === id)?.label || id);
+      if (filterPork) activeLabelsList.push('Carne suina');
 
       const waDonovan = document.getElementById('wa-allergen-donovan');
       const waPieralba = document.getElementById('wa-allergen-pieralba');
@@ -3749,18 +3868,18 @@
         ? ` (${activeLabelsList.join(', ')})`
         : (allergenQueryText.trim() ? ` ("${allergenQueryText.trim()}")` : '');
       if (waDonovan) {
-        const msgDonovan = `Ciao Donovan, vorrei segnalare un'allergia/intolleranza alimentare${allergenDetailText} per il Gran Cenone di Capodanno 2027.`;
+        const msgDonovan = `Ciao Donovan, vorrei segnalare un'allergia/intolleranza/esigenza alimentare${allergenDetailText} per il Gran Cenone di Capodanno 2027.`;
         waDonovan.href = `https://wa.me/393383633147?text=${encodeURIComponent(msgDonovan)}`;
       }
       if (waPieralba) {
-        const msgPieralba = `Ciao Pieralba, vorrei segnalare un'allergia/intolleranza alimentare${allergenDetailText} per il Gran Cenone di Capodanno 2027.`;
+        const msgPieralba = `Ciao Pieralba, vorrei segnalare un'allergia/intolleranza/esigenza alimentare${allergenDetailText} per il Gran Cenone di Capodanno 2027.`;
         waPieralba.href = `https://wa.me/393475766456?text=${encodeURIComponent(msgPieralba)}`;
       }
 
-      if (activeSet.size === 0 && !allergenQueryText.trim()) {
-        summaryEl.innerHTML = '<span class="text-platano-goldLight font-semibold">Assistente pronto:</span> seleziona uno o più allergeni qui sopra oppure scrivi cosa devi evitare per filtrare automaticamente le portate compatibili.';
-      } else if (activeSet.size === 0 && allergenQueryText.trim()) {
-        summaryEl.innerHTML = '<span class="text-amber-300 font-semibold">Nessun allergene specifico riconosciuto:</span> prova con parole chiave come <em>glutine, celiachia, lattosio, uova, crostacei, pesce, frutta a guscio, sedano, senape</em> o <em>solfiti</em>.';
+      if (!hasAnyCriterion && !allergenQueryText.trim()) {
+        summaryEl.innerHTML = '<span class="text-platano-goldLight font-semibold">Assistente pronto:</span> seleziona uno o più allergeni qui sopra oppure scrivi cosa devi evitare (anche <em>“maiale”</em>) per filtrare automaticamente le portate compatibili.';
+      } else if (!hasAnyCriterion && allergenQueryText.trim()) {
+        summaryEl.innerHTML = '<span class="text-amber-300 font-semibold">Nessun allergene specifico riconosciuto:</span> prova con parole chiave come <em>glutine, celiachia, lattosio, uova, crostacei, frutta a guscio, sedano, senape, solfiti</em> o <em>maiale</em>.';
       } else {
         const labels = activeLabelsList.join(', ');
         const safeCount = enriched.filter((d) => !d.hasConflict).length;
@@ -3772,8 +3891,7 @@
       listEl.innerHTML = '';
       enriched.forEach((dish) => {
         const card = document.createElement('div');
-        const hasFilter = activeSet.size > 0;
-        card.className = hasFilter
+        card.className = hasAnyCriterion
           ? (dish.hasConflict
               ? 'rounded-xl bg-rose-950/35 border border-rose-400/40 p-2.5 sm:p-3 text-xs space-y-1.5'
               : 'rounded-xl bg-emerald-950/30 border border-emerald-400/40 p-2.5 sm:p-3 text-xs space-y-1.5')
@@ -3784,17 +3902,30 @@
 
         const titleBox = document.createElement('div');
         titleBox.className = 'min-w-0';
+        const metaRow = document.createElement('div');
+        metaRow.className = 'flex items-center gap-1.5 flex-wrap';
         const meta = document.createElement('span');
-        meta.className = 'block text-[10px] uppercase tracking-wider text-platano-goldLight font-semibold';
+        meta.className = 'text-[10px] uppercase tracking-wider text-platano-goldLight font-semibold';
         meta.textContent = `${dish.course} • ${dish.audience}`;
+        metaRow.appendChild(meta);
+
+        if (dish.pork) {
+          const porkBadge = document.createElement('span');
+          porkBadge.className = filterPork
+            ? 'px-1.5 py-0.5 rounded bg-rose-500/30 border border-rose-300/60 text-white text-[9.5px] font-bold uppercase'
+            : 'pork-warning-pill';
+          porkBadge.textContent = 'Carne suina';
+          metaRow.appendChild(porkBadge);
+        }
+
         const title = document.createElement('strong');
         title.className = 'block text-white font-semibold text-xs sm:text-[13px] leading-snug mt-0.5';
         title.textContent = dish.name;
-        titleBox.appendChild(meta);
+        titleBox.appendChild(metaRow);
         titleBox.appendChild(title);
         header.appendChild(titleBox);
 
-        if (hasFilter) {
+        if (hasAnyCriterion) {
           const badge = document.createElement('span');
           badge.className = dish.hasConflict
             ? 'px-2 py-0.5 rounded-full bg-rose-500/25 border border-rose-400/50 text-rose-200 text-[10px] font-bold shrink-0 whitespace-nowrap'
@@ -3948,156 +4079,13 @@
       );
     }
 
-    function setMainPopupViewImmediate(viewName, presetTopic, presetMessage) {
-      const morphBody = document.getElementById('morph-body');
-
-      clearMorphTimers();
-      isMorphing = false;
-      morphBody.style.height = '';
-      currentMainView = viewName;
-      syncMainPopupWidth(viewName);
-      syncMainPopupAriaLabel(viewName);
-
-      Object.entries(VIEW_IDS).forEach(([key, id]) => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        const isTarget = key === viewName;
-        el.classList.remove('is-fading-out', 'is-entering');
-        el.classList.toggle('hidden', !isTarget);
-        el.setAttribute('aria-hidden', isTarget ? 'false' : 'true');
-      });
-
-      if (viewName === 'allergens') renderAllergensUI();
-
-      if (viewName === 'write') {
-        const topicSelect = document.getElementById('sender-topic');
-        const messageBox = document.getElementById('sender-message');
-        if (topicSelect && presetTopic) topicSelect.value = presetTopic;
-        if (messageBox && typeof presetMessage === 'string') messageBox.value = presetMessage;
-        configureWriteBackButton(null);
-      } else {
-        configureWriteBackButton(null);
-      }
-    }
-
-    function focusMainModalTarget(viewName) {
-      const card = document.getElementById('main-popup-card');
-      if (card) card.focus({ preventScroll: true });
-
-      if (viewName === 'write') {
-        const isDesktopPointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
-        if (isDesktopPointer) {
-          const nameInput = document.getElementById('sender-name');
-          if (nameInput) nameInput.focus({ preventScroll: true });
-        }
-      }
-    }
-
-    function openMainPopup(viewName, presetTopic, presetMessage) {
-      const popup = document.getElementById('main-popup');
-      if (!popup) return;
-
-      lastFocusedElement = document.activeElement;
-
-      if (modalTimers['main-popup']) {
-        clearTimeout(modalTimers['main-popup']);
-        delete modalTimers['main-popup'];
-      }
-
-      setMainPopupViewImmediate(viewName, presetTopic, presetMessage);
-
-      popup.scrollTop = 0;
-      popup.classList.remove('is-closing');
-      popup.setAttribute('aria-hidden', 'false');
-      void popup.offsetWidth;
-      popup.classList.add('is-open');
-      syncBodyScrollLock();
-      syncUrlHash(viewName);
-      refreshAllScrollFades();
-      setTimeout(() => focusMainModalTarget(viewName), 370);
-    }
-
-    function morphPopupView(targetView, presetTopic, returnToView, presetMessage) {
-      if (isMorphing || currentMainView === targetView || !VIEW_IDS[targetView]) return;
-      isMorphing = true;
-      clearMorphTimers();
-
-      const popup = document.getElementById('main-popup');
-      const morphBody = document.getElementById('morph-body');
-      const outgoing = document.getElementById(VIEW_IDS[currentMainView]);
-      const incoming = document.getElementById(VIEW_IDS[targetView]);
-
-      if (!morphBody || !outgoing || !incoming) {
-        isMorphing = false;
-        return;
-      }
-
-      const originView = currentMainView;
-      const startHeight = morphBody.offsetHeight;
-      morphBody.classList.add('is-morphing-height');
-      morphBody.style.height = `${startHeight}px`;
-      outgoing.classList.add('is-fading-out');
-
-      morphTimerPhase1 = setTimeout(() => {
-        morphTimerPhase1 = null;
-
-        outgoing.classList.add('hidden');
-        outgoing.classList.remove('is-fading-out');
-        outgoing.setAttribute('aria-hidden', 'true');
-
-        if (targetView === 'write') {
-          if (presetTopic) {
-            const topicSelect = document.getElementById('sender-topic');
-            if (topicSelect) topicSelect.value = presetTopic;
-          }
-          if (typeof presetMessage === 'string') {
-            const messageBox = document.getElementById('sender-message');
-            if (messageBox) messageBox.value = presetMessage;
-          }
-          configureWriteBackButton(returnToView || originView);
-        } else {
-          configureWriteBackButton(null);
-        }
-
-        syncMainPopupWidth(targetView);
-        syncMainPopupAriaLabel(targetView);
-
-        incoming.classList.remove('hidden', 'is-fading-out');
-        incoming.classList.add('is-entering');
-        incoming.setAttribute('aria-hidden', 'false');
-
-        if (popup) popup.scrollTop = 0;
-        if (targetView === 'allergens') renderAllergensUI();
-
-        updateScrollFadeMask(document.getElementById('board-scroll-area'));
-        updateScrollFadeMask(document.getElementById('allergens-scroll-area'));
-        updateScrollFadeMask(document.getElementById('archive-scroll-area'));
-
-        const targetHeight = incoming.offsetHeight;
-
-        requestAnimationFrame(() => {
-          morphBody.style.height = `${targetHeight}px`;
-          incoming.classList.remove('is-entering');
-        });
-
-        currentMainView = targetView;
-        syncUrlHash(targetView);
-
-        morphTimerPhase2 = setTimeout(() => {
-          morphTimerPhase2 = null;
-          morphBody.style.height = '';
-          isMorphing = false;
-          focusMainModalTarget(targetView);
-        }, 280);
-      }, 130);
-    }
-
     function openAllergenEmailForm() {
       const parsed = parseAllergenIntent(allergenQueryText);
       const activeLabels = parsed.detectedIds
         .map((id) => ALLERGEN_CATALOG.find((a) => a.id === id)?.label || id);
+      if (parsed.excludePork) activeLabels.push('Senza carne suina');
 
-      let prefilledText = 'Buongiorno,\nvorrei segnalare le seguenti allergie / intolleranze alimentari per il Gran Cenone di Capodanno 2027';
+      let prefilledText = 'Buongiorno,\nvorrei segnalare le seguenti allergie / intolleranze / esigenze alimentari per il Gran Cenone di Capodanno 2027';
       if (activeLabels.length > 0) {
         prefilledText += `:\n• ${activeLabels.join('\n• ')}`;
       } else if (allergenQueryText.trim()) {
